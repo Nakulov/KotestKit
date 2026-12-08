@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>BehaviorSpecOnly:ReadmeSyncSpec.kt:ReadmeSyncSpec : StringSpec</ID>
     <ID>ImportOrdering:JsonExample.kt:import io.github.nakulov.kotestkit.serialization.DefaultTestJson import io.github.nakulov.kotestkit.serialization.withJson import io.kotest.core.spec.style.BehaviorSpec import java.math.BigDecimal import kotlinx.serialization.Contextual import kotlinx.serialization.KSerializer import kotlinx.serialization.Serializable import kotlinx.serialization.descriptors.PrimitiveKind import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor import kotlinx.serialization.encoding.Decoder import kotlinx.serialization.encoding.Encoder import kotlinx.serialization.json.Json import kotlinx.serialization.modules.SerializersModule</ID>
     <ID>MagicNumber:JsonExample.kt:PaymentDtoTest$7</ID>
     <ID>NamedLiteralArgument:JsonExample.kt:BigDecimalSerializer$"BigDecimal"</ID>
@@ -17,15 +16,6 @@
     <ID>NamedLiteralArgument:JsonExample.kt:UserDtoTest$null</ID>
     <ID>NamedLiteralArgument:JsonExample.kt:UserSamplesTest$"dto/user/full.json"</ID>
     <ID>NamedLiteralArgument:JsonExample.kt:UserSamplesTest$"dto/user/without_nickname.json"</ID>
-    <ID>NamedLiteralArgument:ReadmeSyncSpec.kt:ReadmeSyncSpec$"README.md"</ID>
-    <ID>NamedLiteralArgument:ReadmeSyncSpec.kt:ReadmeSyncSpec$"\n"</ID>
-    <ID>NamedLiteralArgument:ReadmeSyncSpec.kt:ReadmeSyncSpec$"```kotlin\\n(.*?)```"</ID>
-    <ID>NamedLiteralArgument:ReadmeSyncSpec.kt:ReadmeSyncSpec$"src/test/kotlin/io/github/nakulov/kotestkit/readme"</ID>
-    <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ it.extension == "kt" &amp;&amp; it.name != "ReadmeSyncSpec.kt" }</ID>
-    <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ it.groupValues[1] }</ID>
-    <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ it.trim() }</ID>
-    <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ normalize(it) in examples }</ID>
-    <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ normalize(it.readText()) }</ID>
     <ID>OneClassPerFile:JsonExample.kt:BigDecimalSerializer : KSerializer</ID>
     <ID>OneClassPerFile:JsonExample.kt:PaymentDto</ID>
     <ID>OneClassPerFile:JsonExample.kt:PaymentDtoTest : BehaviorSpec</ID>

@@ -257,8 +257,8 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 27: первый тест — `Greeter`, `GreeterSpec`
   - [x] Задача 28: вызовы зависимостей — `Order`, `OrderRepository`, `OrderService`, `OrderServiceSpec`
   - [x] Задача 29: `FragmentsExample` и его классы
-  - [ ] Задача 30: `ReadmeSyncSpec`
-  - [ ] Приёмка
+  - [x] Задача 30: `ReadmeSyncSpec`
+  - [x] Приёмка
 - PR 7: примеры JSON в README по стандарту
   - [ ] Задача 31: `JsonExample` — по файлам
   - [ ] Задача 32: бейзлайн test ядра удалён
@@ -2519,9 +2519,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ### Задача 30: `ReadmeSyncSpec`
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/readme/ReadmeSyncSpec.kt` — на `BehaviorSpec`, логика сверки прежняя
 
-- [ ] 1. Падающий тест: не применим — перевод формы без поведения; проверка — 1 тест и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` до перевода — 1 тест.
-- [ ] 3. Минимальный код:
+- [x] 1. Падающий тест: не применим — перевод формы без поведения; проверка — 1 тест и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` до перевода — 1 тест.
+- [x] 3. Минимальный код:
   ```kotlin
   package io.github.nakulov.kotestkit.readme
 
@@ -2555,15 +2555,15 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   private fun normalize(text: String): String =
       "\n" + text.trim().lines().joinToString(separator = "\n") { line -> line.trim() } + "\n"
   ```
-- [ ] 4. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` — `BUILD SUCCESSFUL`, 1.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ReadmeSyncSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «ReadmeSyncSpec на BehaviorSpec».
+- [x] 4. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` — `BUILD SUCCESSFUL`, 1.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ReadmeSyncSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «ReadmeSyncSpec на BehaviorSpec».
 
 ### Приёмка
-- [ ] Блоки README ядра — по одному классу, `ReadmeSyncSpec` зелёный
-- [ ] Число тестов 20 сохранено (`ReadmeSyncSpec` 1, `FragmentsExample` 17, `GreeterSpec` 1, `OrderServiceSpec` 1)
-- [ ] Полный набор тестов зелёный: `./gradlew check`
-- [ ] Документация: `README.md` — обновлён в задачах 27–29
+- [x] Блоки README ядра — по одному классу, `ReadmeSyncSpec` зелёный
+- [x] Число тестов 20 сохранено (`ReadmeSyncSpec` 1, `FragmentsExample` 17, `GreeterSpec` 1, `OrderServiceSpec` 1)
+- [x] Полный набор тестов зелёный: `./gradlew check`
+- [x] Документация: `README.md` — обновлён в задачах 27–29
 
 ## PR 7: примеры JSON в README по стандарту
 **Объём:** `src/test/kotlin/io/github/nakulov/kotestkit/readme/` — `JsonExample.kt` (удалить), `UserDto.kt`, `UserDtoSpec.kt`, `UserSamplesSpec.kt`, `PaymentDto.kt`, `BigDecimalSerializer.kt`, `AppModule.kt`, `PaymentDtoSpec.kt`; `README.md`; `detekt-baseline-test.xml` (удаляется); ≈ 10 файлов.
