@@ -261,7 +261,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Приёмка
 - PR 7: примеры JSON в README по стандарту
   - [x] Задача 31: `JsonExample` — по файлам
-  - [ ] Задача 32: бейзлайн test ядра удалён
+  - [x] Задача 32: бейзлайн test ядра удалён
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2709,12 +2709,12 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ### Задача 32: бейзлайн test ядра удалён
 - Удалить: `detekt-baseline-test.xml`
 
-- [ ] 1. Тест: не применим — файл бейзлайна; проверка — `check` без него.
-- [ ] 2. Запустить `grep -c '<ID>' detekt-baseline-test.xml` — `0`; не `0` — найти файл по ID и вернуться к его задаче.
-- [ ] 3. Удалить `detekt-baseline-test.xml`.
-- [ ] 4. Запустить `./gradlew check` — `BUILD SUCCESSFUL` в обоих модулях.
-- [ ] 5. Запустить `grep -rn '@Suppress' src serialization/src` — только места из списка «Обзор решения».
-- [ ] 6. Коммит — «Бейзлайн test ядра удалён».
+- [x] 1. Тест: не применим — файл бейзлайна; проверка — `check` без него.
+- [x] 2. Запустить `grep -c '<ID>' detekt-baseline-test.xml` — `0`; не `0` — найти файл по ID и вернуться к его задаче.
+- [x] 3. Удалить `detekt-baseline-test.xml`.
+- [x] 4. Запустить `./gradlew check` — `BUILD SUCCESSFUL` в обоих модулях.
+- [x] 5. Запустить `grep -rn '@Suppress' src serialization/src` — только места из списка «Обзор решения».
+- [x] 6. Коммит — «Бейзлайн test ядра удалён».
 
 ### Приёмка
 - [ ] Блоки JSON в README — по одному классу, в форме банка; `ReadmeSyncSpec` зелёный
