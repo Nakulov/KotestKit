@@ -241,7 +241,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - PR 4: спеки `shouldThrow*Test`, `withGivens`, `RunSpec` на `BehaviorSpec`
   - [x] Задача 18: `ShouldThrowTestContainerExtSpec`
   - [x] Задача 19: `ShouldThrowTestOptionsSpec`
-  - [ ] Задача 20: `ShouldThrowTestExtSpec` — корень
+  - [x] Задача 20: `ShouldThrowTestExtSpec` — корень
   - [ ] Задача 21: `GivenExtSpec`
   - [ ] Задача 22: `RunSpecSpec`
   - [ ] Приёмка
@@ -1363,12 +1363,12 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ### Задача 20: `ShouldThrowTestExtSpec` — корень
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestExtSpec.kt` — оставшиеся 9 тестов на `BehaviorSpec`
 
-- [ ] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (9) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до перевода — 9 тестов.
-- [ ] 3. Минимальный код: перевод по шаблону; `throw Exception("x")` в «брошен другой тип…» → `throw IllegalArgumentException(/* s = */ "x")` (не наследник `IllegalStateException` — смысл теста прежний).
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 9.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ShouldThrowTestExtSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «ShouldThrowTestExtSpec на BehaviorSpec».
+- [x] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (9) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до перевода — 9 тестов.
+- [x] 3. Минимальный код: перевод по шаблону; `throw Exception("x")` в «брошен другой тип…» → `throw IllegalArgumentException(/* s = */ "x")` (не наследник `IllegalStateException` — смысл теста прежний).
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 9.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ShouldThrowTestExtSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «ShouldThrowTestExtSpec на BehaviorSpec».
 
 ### Задача 21: `GivenExtSpec`
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/GivenExtSpec.kt` — на `BehaviorSpec`, ожидания из данных

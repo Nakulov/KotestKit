@@ -17,7 +17,6 @@
     <ID>BehaviorSpecOnly:GivenExtSpec.kt:GivenExtSpec : StringSpec</ID>
     <ID>BehaviorSpecOnly:ReadmeSyncSpec.kt:ReadmeSyncSpec : StringSpec</ID>
     <ID>BehaviorSpecOnly:RunSpecSpec.kt:RunSpecSpec : StringSpec</ID>
-    <ID>BehaviorSpecOnly:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec : StringSpec</ID>
     <ID>FunctionLiteral:GivenExtSpec.kt:GivenExtSpec$&lt;anonymous&gt;</ID>
     <ID>ImportOrdering:JsonExample.kt:import io.github.nakulov.kotestkit.serialization.DefaultTestJson import io.github.nakulov.kotestkit.serialization.withJson import io.kotest.core.spec.style.BehaviorSpec import java.math.BigDecimal import kotlinx.serialization.Contextual import kotlinx.serialization.KSerializer import kotlinx.serialization.Serializable import kotlinx.serialization.descriptors.PrimitiveKind import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor import kotlinx.serialization.encoding.Decoder import kotlinx.serialization.encoding.Encoder import kotlinx.serialization.json.Json import kotlinx.serialization.modules.SerializersModule</ID>
     <ID>MagicNumber:FragmentsExample.kt:Discount$100</ID>
@@ -37,15 +36,11 @@
     <ID>MagicNumber:GivenExtSpec.kt:GivenExtSpec$16</ID>
     <ID>MagicNumber:GivenExtSpec.kt:GivenExtSpec$8</ID>
     <ID>MagicNumber:JsonExample.kt:PaymentDtoTest$7</ID>
-    <ID>MagicNumber:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$3</ID>
-    <ID>MagicNumber:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$39</ID>
     <ID>MaxLineLength:GivenExtSpec.kt:GivenExtSpec$withGivens(nameFn = { "$it" }, case("1", "2", "3", "4", "5"), case("p", "q", "r", "s", "t")) { _, _, _, _, _ -&gt; }</ID>
     <ID>MaxLineLength:GivenExtSpec.kt:GivenExtSpec$withGivens(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6"), case("p", "q", "r", "s", "t", "u")) { _, _, _, _, _, _ -&gt; }</ID>
     <ID>MaxLineLength:GivenExtSpec.kt:GivenExtSpec$withGivens(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6", "7"), case("p", "q", "r", "s", "t", "u", "v")) { _, _, _, _, _, _, _ -&gt; }</ID>
     <ID>MaxLineLength:GivenExtSpec.kt:GivenExtSpec$withGivens(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6", "7", "8"), case("p", "q", "r", "s", "t", "u", "v", "w")) { _, _, _, _, _, _, _, _ -&gt; }</ID>
-    <ID>MaxLineLength:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"withGivens: shouldThrowTest и shouldThrowWithMessageTest роняют конечные тесты, а не контейнер, когда блок не бросает"</ID>
     <ID>MaximumLineLength:GivenExtSpec.kt:GivenExtSpec$}</ID>
-    <ID>MaximumLineLength:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${</ID>
     <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("1", "2", "3", "4")</ID>
     <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("1", "2", "3", "4", "5")</ID>
     <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("1", "2", "3", "4", "5", "6")</ID>
@@ -118,16 +113,6 @@
     <ID>NamedLiteralArgument:RunSpecSpec.kt:RunSpecSpec$"g"</ID>
     <ID>NamedLiteralArgument:RunSpecSpec.kt:RunSpecSpec$"t"</ID>
     <ID>NamedLiteralArgument:RunSpecSpec.kt:RunSpecSpec$"w"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$""</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"boom"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"c"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"exactly"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"g"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"x"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$1</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$100</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$3</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$39</ID>
     <ID>NoImplicitIt:FragmentsExample.kt:FragmentsExample${ "цена: ${it.arg2}" }</ID>
     <ID>NoImplicitIt:FragmentsExample.kt:FragmentsExample${ "цена: ${it.arg2}, вес: ${it.arg3}" }</ID>
     <ID>NoImplicitIt:GivenExtSpec.kt:GivenExtSpec${ "$it" }</ID>
@@ -142,13 +127,6 @@
     <ID>NoImplicitIt:RunSpecSpec.kt:RunSpecSpec${ it.prefix }</ID>
     <ID>NoImplicitIt:RunSpecSpec.kt:RunSpecSpec${ it.result.isSuccess }</ID>
     <ID>NoImplicitIt:RunSpecSpec.kt:RunSpecSpec${ it.type }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ "$SPEC_FILE:$it" }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ "${it.fileName}:${it.lineNumber}" }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.name }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.path == listOf("c") }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.result.isFailure }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.result.isSuccess }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.type == TestType.Test }</ID>
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderRepository</ID>
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderService</ID>
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderServiceTest : BehaviorSpec</ID>
@@ -167,7 +145,6 @@
     <ID>RequiredSerialName:JsonExample.kt:UserDto$val id: Long</ID>
     <ID>RequiredSerialName:JsonExample.kt:UserDto$val name: String</ID>
     <ID>RequiredSerialName:JsonExample.kt:UserDto$val nickname: String?</ID>
-    <ID>TooGenericExceptionThrown:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$throw Exception("x")</ID>
     <ID>Wrapping:GivenExtSpec.kt:GivenExtSpec$"$it"</ID>
   </CurrentIssues>
 </SmellBaseline>
