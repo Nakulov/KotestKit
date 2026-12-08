@@ -61,20 +61,25 @@ dependencies {
 }
 ```
 
-Первый тест, файл можно скопировать и запустить:
+Первый тест — два файла, их можно скопировать и запустить. Класс:
+
+```kotlin
+class Greeter {
+
+    fun greet(name: String): String = "Привет, $name!"
+}
+```
+
+Тест:
 
 ```kotlin
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.kotest.core.spec.style.BehaviorSpec
 
-class Greeter {
-    fun greet(name: String): String = "Привет, $name!"
-}
-
-class GreeterTest : BehaviorSpec({
+class GreeterSpec : BehaviorSpec({
     val greeter = Greeter()
 
-    shouldReturnTest("Привет, Аня!") { greeter.greet("Аня") }
+    shouldReturnTest(expected = "Привет, Аня!") { greeter.greet(name = "Аня") }
 })
 ```
 
@@ -110,16 +115,16 @@ class GreeterTest : BehaviorSpec({
 Значение, с заглушкой мока:
 
 ```kotlin
-shouldReturnTest(20, options = TestOptions(name = "налог по ставке страны")) {
-    every { rates.rateFor("RU") } returns 20
-    calculator.tax(100, "RU")
+shouldReturnTest(expected = 20, options = TestOptions(name = "налог по ставке страны")) {
+    every { rates.rateFor(country = "RU") } returns RU_TAX_RATE
+    calculator.tax(price = 100, country = "RU")
 }
 ```
 
 Состояние, которое можно вернуть из блока:
 
 ```kotlin
-shouldReturnTest(1, options = TestOptions(name = "размер после добавления")) {
+shouldReturnTest(expected = 1, options = TestOptions(name = "размер после добавления")) {
     queue.add(task)
     queue.size
 }
@@ -128,17 +133,17 @@ shouldReturnTest(1, options = TestOptions(name = "размер после доб
 Значение со входом. Вход передаётся в блок и попадает в имя теста, здесь `100 -> 90`:
 
 ```kotlin
-shouldReturnTest(90, 100) { price -> discount.apply(price) }
+shouldReturnTest(expected = 90, input = 100) { price -> discount.apply(price) }
 ```
 
 Настройки теста. `TestOptions` задаёт имя и `TestConfig` из Kotest:
 
 ```kotlin
 shouldReturnTest(
-    180,
+    expected = 180,
     options = TestOptions(name = "цена со скидкой", config = TestConfig(timeout = 1.seconds)),
 ) {
-    discount.apply(200)
+    discount.apply(price = 200)
 }
 ```
 
@@ -150,12 +155,43 @@ shouldThrowTest<RuntimeException> { Discount(percent = 150) }
 
 shouldThrowExactlyTest<IllegalArgumentException> { Discount(percent = 150) }
 
-shouldThrowWithMessageTest<IllegalArgumentException>("Скидка должна быть от 0 до 100: 150") {
+shouldThrowWithMessageTest<IllegalArgumentException>(message = "Скидка должна быть от 0 до 100: 150") {
     Discount(percent = 150)
 }
 ```
 
-Вызовы зависимостей, целый файл:
+Вызовы зависимостей — четыре файла. Модель:
+
+```kotlin
+data class Order(
+    val id: Long,
+    val total: Int,
+)
+```
+
+Репозиторий:
+
+```kotlin
+interface OrderRepository {
+
+    suspend fun save(order: Order)
+}
+```
+
+Сервис:
+
+```kotlin
+class OrderService(
+    private val repository: OrderRepository,
+) {
+
+    suspend fun place(order: Order) {
+        repository.save(order)
+    }
+}
+```
+
+Тест:
 
 ```kotlin
 import io.github.nakulov.kotestkit.then
@@ -166,23 +202,13 @@ import io.mockk.coJustRun
 import io.mockk.coVerifySequence
 import io.mockk.mockk
 
-data class Order(val id: Long, val total: Int)
-
-interface OrderRepository {
-    suspend fun save(order: Order)
-}
-
-class OrderService(private val repository: OrderRepository) {
-    suspend fun place(order: Order) = repository.save(order)
-}
-
-class OrderServiceTest : BehaviorSpec({
+class OrderServiceSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     val repository = mockk<OrderRepository>()
     val service = OrderService(repository)
 
-    given("новый заказ") {
+    given(name = "новый заказ") {
         val order = Order(id = 1000L, total = 20)
         coJustRun { repository.save(order) }
         `when` {
@@ -199,7 +225,7 @@ class OrderServiceTest : BehaviorSpec({
 
 ```kotlin
 withGivens(
-    nameFn = { "цена: ${it.arg2}" },
+    nameFn = { case -> "цена: ${case.arg2}" },
     case(arg1 = 270, arg2 = 300),
     case(arg1 = 360, arg2 = 400),
 ) { expected, price ->
@@ -210,10 +236,10 @@ withGivens(
 Общая подготовка:
 
 ```kotlin
-given("скидка 50%") {
+given(name = "скидка 50%") {
     val half = Discount(percent = 50)
-    shouldReturnTest(50) { half.apply(100) }
-    shouldReturnTest(0) { half.apply(0) }
+    shouldReturnTest(expected = 50) { half.apply(price = 100) }
+    shouldReturnTest(expected = 0) { half.apply(price = 0) }
 }
 ```
 
@@ -221,18 +247,21 @@ given("скидка 50%") {
 
 ```kotlin
 withGivens(
-    nameFn = { "цена: ${it.arg2}, вес: ${it.arg3}" },
-    case(2.5, 5.0, 2.0),
+    nameFn = { case -> "цена: ${case.arg2}, вес: ${case.arg3}" },
+    case(arg1 = 2.5, arg2 = 5.0, arg3 = 2.0),
 ) { expected, price, kilos ->
-    shouldReturnTest(expected plusOrMinus 1e-12) { pricePerKilo(price, kilos) }
+    shouldReturnTest(expected plusOrMinus PRICE_TOLERANCE) { getPricePerKilo(price, kilos) }
 }
 ```
 
 Матчер в корне спеки: имя задаём сами:
 
 ```kotlin
-shouldReturnTest(0.333 plusOrMinus 1e-3, options = TestOptions(name = "цена за килограмм")) {
-    pricePerKilo(1.0, 3.0)
+shouldReturnTest(
+    expected = PRICE_PER_KILO plusOrMinus ROUNDED_PRICE_TOLERANCE,
+    options = TestOptions(name = "цена за килограмм"),
+) {
+    getPricePerKilo(price = 1.0, kilos = 3.0)
 }
 ```
 
@@ -240,11 +269,11 @@ shouldReturnTest(0.333 plusOrMinus 1e-3, options = TestOptions(name = "цена 
 
 ```kotlin
 // Вне стандарта: один набор данных на разные given, см. #NN
-withContexts(1, 2) { n ->
-    given("пустой кэш") {
+withContexts(first = 1, second = 2) { n ->
+    given(name = "пустой кэш") {
         shouldReturnTest(n) { n }
     }
-    given("заполненный кэш") {
+    given(name = "заполненный кэш") {
         shouldReturnTest(n) { n }
     }
 }
@@ -259,17 +288,37 @@ withContexts(1, 2) { n ->
 образца и тип, например `dto/user/full.json -> UserDto`. Своё имя и `TestConfig` задаются через `options`, как у
 `shouldReturnTest`.
 
-Целый файл, образцы лежат в `src/test/resources/dto/user/`:
+Два файла, образцы лежат в `src/test/resources/dto/user/`. DTO:
 
 ```kotlin
 @Serializable
-data class UserDto(val id: Long, val name: String, val nickname: String?)
+data class UserDto(
+    @SerialName("id")
+    val id: Long,
+    @SerialName("name")
+    val name: String,
+    @SerialName("nickname")
+    val nickname: String? = null,
+)
+```
 
-class UserDtoTest : BehaviorSpec({
+Тест:
+
+```kotlin
+class UserDtoSpec : BehaviorSpec({
     withJson {
-        shouldDecodeTest("dto/user/full.json", UserDto(1, "Аня", "anya"))
-        shouldDecodeTest("dto/user/without_nickname.json", UserDto(1, "Аня", null))
-        shouldEncodeTest(UserDto(1, "Аня", "anya"), "dto/user/full.json")
+        shouldDecodeTest(
+            resource = "dto/user/full.json",
+            expected = UserDto(id = 1, name = "Аня", nickname = "anya"),
+        )
+        shouldDecodeTest(
+            resource = "dto/user/without_nickname.json",
+            expected = UserDto(id = 1, name = "Аня"),
+        )
+        shouldEncodeTest(
+            value = UserDto(id = 1, name = "Аня", nickname = "anya"),
+            resource = "dto/user/full.json",
+        )
     }
 })
 ```
@@ -290,8 +339,14 @@ class UserDtoTest : BehaviorSpec({
 
 ```kotlin
 withJson(Json(DefaultTestJson) { serializersModule = appModule }) {
-    shouldDecodeTest("dto/payment/card.json", PaymentDto(7, BigDecimal("199.90")))
-    shouldEncodeTest(PaymentDto(7, BigDecimal("199.90")), "dto/payment/card.json")
+    shouldDecodeTest(
+        resource = "dto/payment/card.json",
+        expected = PaymentDto(id = 7, amount = "199.90".toBigDecimal()),
+    )
+    shouldEncodeTest(
+        value = PaymentDto(id = 7, amount = "199.90".toBigDecimal()),
+        resource = "dto/payment/card.json",
+    )
 }
 ```
 
@@ -305,10 +360,10 @@ withJson(Json(DefaultTestJson) { serializersModule = appModule }) {
 тип, например `dto/user/full.json <-> UserDto`.
 
 ```kotlin
-class UserSamplesTest : BehaviorSpec({
+class UserSamplesSpec : BehaviorSpec({
     withJson {
-        shouldRoundTripTest<UserDto>("dto/user/full.json")
-        shouldRoundTripTest<UserDto>("dto/user/without_nickname.json")
+        shouldRoundTripTest<UserDto>(resource = "dto/user/full.json")
+        shouldRoundTripTest<UserDto>(resource = "dto/user/without_nickname.json")
     }
 })
 ```

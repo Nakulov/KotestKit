@@ -12,10 +12,14 @@ fun BehaviorSpecRootScope.withJson(json: Json = DefaultTestJson, block: JsonTest
     JsonTestScope(this, json).block()
 }
 
+// Заглушка @Deprecated(ERROR): параметры нужны только для сигнатуры.
 @Deprecated(WITH_JSON_MESSAGE, level = DeprecationLevel.ERROR)
+@Suppress("UnusedParameter")
 fun ContainerScope.withJson(json: Json = DefaultTestJson, block: JsonTestScope.() -> Unit): Unit =
     throw UnsupportedOperationException(WITH_JSON_MESSAGE)
 
+// Заглушка @Deprecated(ERROR): параметры нужны только для сигнатуры.
 @Deprecated(WITH_JSON_MESSAGE, level = DeprecationLevel.ERROR)
+@Suppress("UnusedParameter")
 fun TestScope.withJson(json: Json = DefaultTestJson, block: JsonTestScope.() -> Unit): Unit =
     throw UnsupportedOperationException(WITH_JSON_MESSAGE)

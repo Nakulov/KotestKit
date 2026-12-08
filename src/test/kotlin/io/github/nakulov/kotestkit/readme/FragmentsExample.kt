@@ -16,32 +16,10 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlin.time.Duration.Companion.seconds
 
-interface TaxRates {
-    fun rateFor(country: String): Int
-}
-
-class TaxCalculator(private val rates: TaxRates) {
-    fun tax(price: Int, country: String): Int = price * rates.rateFor(country) / 100
-}
-
-class TaskQueue {
-    private val tasks = mutableListOf<String>()
-    val size: Int get() = tasks.size
-
-    fun add(task: String) {
-        tasks.add(task)
-    }
-}
-
-class Discount(val percent: Int) {
-    init {
-        require(percent in 0..100) { "Скидка должна быть от 0 до 100: $percent" }
-    }
-
-    fun apply(price: Int): Int = price - price * percent / 100
-}
-
-fun pricePerKilo(price: Double, kilos: Double): Double = price / kilos
+private const val RU_TAX_RATE = 20
+private const val PRICE_TOLERANCE = 1e-12
+private const val PRICE_PER_KILO = 0.333
+private const val ROUNDED_PRICE_TOLERANCE = 1e-3
 
 class FragmentsExample : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
@@ -53,26 +31,26 @@ class FragmentsExample : BehaviorSpec({
     val discount = Discount(percent = 10)
 
     // значение, с заглушкой мока
-    shouldReturnTest(20, options = TestOptions(name = "налог по ставке страны")) {
-        every { rates.rateFor("RU") } returns 20
-        calculator.tax(100, "RU")
+    shouldReturnTest(expected = 20, options = TestOptions(name = "налог по ставке страны")) {
+        every { rates.rateFor(country = "RU") } returns RU_TAX_RATE
+        calculator.tax(price = 100, country = "RU")
     }
 
     // состояние, которое можно вернуть из блока
-    shouldReturnTest(1, options = TestOptions(name = "размер после добавления")) {
+    shouldReturnTest(expected = 1, options = TestOptions(name = "размер после добавления")) {
         queue.add(task)
         queue.size
     }
 
     // значение, вход показан в имени теста
-    shouldReturnTest(90, 100) { price -> discount.apply(price) }
+    shouldReturnTest(expected = 90, input = 100) { price -> discount.apply(price) }
 
     // настройки теста
     shouldReturnTest(
-        180,
+        expected = 180,
         options = TestOptions(name = "цена со скидкой", config = TestConfig(timeout = 1.seconds)),
     ) {
-        discount.apply(200)
+        discount.apply(price = 200)
     }
 
     // исключение
@@ -80,13 +58,13 @@ class FragmentsExample : BehaviorSpec({
 
     shouldThrowExactlyTest<IllegalArgumentException> { Discount(percent = 150) }
 
-    shouldThrowWithMessageTest<IllegalArgumentException>("Скидка должна быть от 0 до 100: 150") {
+    shouldThrowWithMessageTest<IllegalArgumentException>(message = "Скидка должна быть от 0 до 100: 150") {
         Discount(percent = 150)
     }
 
     // набор случаев
     withGivens(
-        nameFn = { "цена: ${it.arg2}" },
+        nameFn = { case -> "цена: ${case.arg2}" },
         case(arg1 = 270, arg2 = 300),
         case(arg1 = 360, arg2 = 400),
     ) { expected, price ->
@@ -94,32 +72,35 @@ class FragmentsExample : BehaviorSpec({
     }
 
     // общая подготовка
-    given("скидка 50%") {
+    given(name = "скидка 50%") {
         val half = Discount(percent = 50)
-        shouldReturnTest(50) { half.apply(100) }
-        shouldReturnTest(0) { half.apply(0) }
+        shouldReturnTest(expected = 50) { half.apply(price = 100) }
+        shouldReturnTest(expected = 0) { half.apply(price = 0) }
     }
 
     // матчер: в наборе случаев имя даёт nameFn
     withGivens(
-        nameFn = { "цена: ${it.arg2}, вес: ${it.arg3}" },
-        case(2.5, 5.0, 2.0),
+        nameFn = { case -> "цена: ${case.arg2}, вес: ${case.arg3}" },
+        case(arg1 = 2.5, arg2 = 5.0, arg3 = 2.0),
     ) { expected, price, kilos ->
-        shouldReturnTest(expected plusOrMinus 1e-12) { pricePerKilo(price, kilos) }
+        shouldReturnTest(expected plusOrMinus PRICE_TOLERANCE) { getPricePerKilo(price, kilos) }
     }
 
     // матчер в корне спеки: имя задаём сами
-    shouldReturnTest(0.333 plusOrMinus 1e-3, options = TestOptions(name = "цена за килограмм")) {
-        pricePerKilo(1.0, 3.0)
+    shouldReturnTest(
+        expected = PRICE_PER_KILO plusOrMinus ROUNDED_PRICE_TOLERANCE,
+        options = TestOptions(name = "цена за килограмм"),
+    ) {
+        getPricePerKilo(price = 1.0, kilos = 3.0)
     }
 
     // случай вне стандарта
     // Вне стандарта: один набор данных на разные given, см. #NN
-    withContexts(1, 2) { n ->
-        given("пустой кэш") {
+    withContexts(first = 1, second = 2) { n ->
+        given(name = "пустой кэш") {
             shouldReturnTest(n) { n }
         }
-        given("заполненный кэш") {
+        given(name = "заполненный кэш") {
             shouldReturnTest(n) { n }
         }
     }
