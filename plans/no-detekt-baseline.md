@@ -110,6 +110,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
     - `` `when` `` в `BehaviorSpecExt` — `FunctionNaming` — груминг 2/6;
     - класс `JsonTestScope` — `TooManyFunctions` (груминг 2/6) и `LargeClass` (изменено при плане, решение пользователя: после переноса параметров по KT-FMT-10 класс ≈ 500 строк при пороге 250, причина та же — заглушки обязаны быть членами);
     - класс `ReturnTestSpec` — `LargeClass` (изменено при плане, решение пользователя 2026-12-08: 8 тестов с проверкой 0–8 входов ≈ 295 строк кода при пороге 250; спеку не делить — тесты проверяют один файл, `ReturnTest.kt`);
+    - класс `JsonTestScopeSpec` — `LargeClass` (изменено при плане, решение пользователя: 17 тестов по шаблону > 250 строк кода; спеку не делить — тесты проверяют один файл, `JsonTestScope.kt`);
     - класс `GivenExtSpec` — `LargeClass` (изменено при плане, решение пользователя: тесты 1–8 входов и заглушек ≈ 300 строк кода при пороге 250; спеку не делить — тесты проверяют один файл, `GivenExt.kt`);
     - `JsonTest`: `decodeTest`, `encodeTest`, два `roundTripTest` с `@PublishedApi` и закрытый `roundTripTest` — `LongParameterList` (изменено при плане, решение пользователя: это не перегрузки по числу входов; сигнатура `@PublishedApi` встроена в код потребителя);
     - `catch` в `JsonTest.register` — `TooGenericExceptionCaught` — груминг 5/6;
@@ -248,7 +249,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Приёмка
 - PR 5: тесты serialization по стандарту
   - [x] Задача 23: тестовые модели по файлам с `@SerialName`
-  - [ ] Задача 24: `JsonTestScopeSpec`
+  - [x] Задача 24: `JsonTestScopeSpec`
   - [ ] Задача 25: `WithJsonSpec`
   - [ ] Задача 26: бейзлайн test serialization удалён
   - [ ] Приёмка
@@ -2045,12 +2046,12 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Изменить: `serialization/src/test/kotlin/io/github/nakulov/kotestkit/serialization/JsonTestScopeSpec.kt` — 17 тестов на `BehaviorSpec`
 - Создать: `serialization/src/test/kotlin/io/github/nakulov/kotestkit/serialization/NextLine.kt`, `FirstFrame.kt` — из закрытых `nextLine`, `firstFrame` спеки, как в задаче 12 (пакет `io.github.nakulov.kotestkit.serialization`)
 
-- [ ] 1. Падающий тест: красная проверка — тесты места вызова `JsonTestScopeSpec` («…первым в стеке место вызова»); перенести `nextLine` в `NextLine.kt` с индексом `[2]`.
-- [ ] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — падает (предполагаю): тесты места вызова получают другую строку, как в задаче 12.
-- [ ] 3. Минимальный код: индекс `[1]` в `NextLine.kt` (зелёные на шаге 2 — оставить `[2]`); 17 тестов по шаблону с «Исправлениями detekt в тестах»; вызовы группы с именами: `shouldDecodeTest(resource = "…", expected = …)`, `shouldEncodeTest(value = …, resource = "…")`, `shouldRoundTripTest<T>(resource = "…")`, `shouldRoundTripTest(resource = "…", serializer = PointAsArray)`; `serializer<T>()` вместо `T.serializer()` (`ReifiedSerializer`).
-- [ ] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`, 17.
-- [ ] 5. Шаг «Detekt задачи», набор serialization `src/test`; файлы `JsonTestScopeSpec`, `NextLine`, `FirstFrame` — `grep -c` → `0`; `LargeClass` нет; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «JsonTestScopeSpec на BehaviorSpec».
+- [x] 1. Падающий тест: красная проверка — тесты места вызова `JsonTestScopeSpec` («…первым в стеке место вызова»); перенести `nextLine` в `NextLine.kt` с индексом `[2]`.
+- [x] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — падает (предполагаю): тесты места вызова получают другую строку, как в задаче 12.
+- [x] 3. Минимальный код: индекс `[1]` в `NextLine.kt` (зелёные на шаге 2 — оставить `[2]`); 17 тестов по шаблону с «Исправлениями detekt в тестах»; вызовы группы с именами: `shouldDecodeTest(resource = "…", expected = …)`, `shouldEncodeTest(value = …, resource = "…")`, `shouldRoundTripTest<T>(resource = "…")`, `shouldRoundTripTest(resource = "…", serializer = PointAsArray)`; `serializer<T>()` вместо `T.serializer()` (`ReifiedSerializer`).
+- [x] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`, 17.
+- [x] 5. Шаг «Detekt задачи», набор serialization `src/test`; файлы `JsonTestScopeSpec`, `NextLine`, `FirstFrame` — `grep -c` → `0`; `LargeClass` у `JsonTestScopeSpec` подавлен согласованным `@Suppress("LargeClass")`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «JsonTestScopeSpec на BehaviorSpec».
 
 ### Задача 25: `WithJsonSpec`
 - Изменить: `serialization/src/test/kotlin/io/github/nakulov/kotestkit/serialization/WithJsonSpec.kt`
