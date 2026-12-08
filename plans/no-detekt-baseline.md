@@ -109,6 +109,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
     - `Case2`…`Case8` — `OneClassPerFile` — груминг 2/6;
     - `` `when` `` в `BehaviorSpecExt` — `FunctionNaming` — груминг 2/6;
     - класс `JsonTestScope` — `TooManyFunctions` (груминг 2/6) и `LargeClass` (изменено при плане, решение пользователя: после переноса параметров по KT-FMT-10 класс ≈ 500 строк при пороге 250, причина та же — заглушки обязаны быть членами);
+    - класс `ReturnTestSpec` — `LargeClass` (изменено при плане, решение пользователя 2026-12-08: 8 тестов с проверкой 0–8 входов ≈ 295 строк кода при пороге 250; спеку не делить — тесты проверяют один файл, `ReturnTest.kt`);
     - `JsonTest`: `decodeTest`, `encodeTest`, два `roundTripTest` с `@PublishedApi` и закрытый `roundTripTest` — `LongParameterList` (изменено при плане, решение пользователя: это не перегрузки по числу входов; сигнатура `@PublishedApi` встроена в код потребителя);
     - `catch` в `JsonTest.register` — `TooGenericExceptionCaught` — груминг 5/6;
     - компилятор, были до задачи, теперь с комментарием-причиной (изменено при плане, ревью В3): `UNCHECKED_CAST` у `encodeTest` и закрытого `roundTripTest` в `JsonTest`, `DEPRECATION` у заглушки `add(test: RootTest)` в `JsonTestScope`.
@@ -148,6 +149,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - `JsonTest` `@PublishedApi`: `// @PublishedApi: сигнатура встроена в код потребителя, сократить параметры — сломать собранные спеки.`
   - `JsonTest` закрытый `roundTripTest`: `// Общая часть двух @PublishedApi перегрузок: параметры приходят из их сигнатур как есть.`
   - `UNCHECKED_CAST` (вторая строка над той же аннотацией): `// UNCHECKED_CAST: сериализатор приходит как KSerializer<*>, тип значения знает только вызывающий код.`
+  - `ReturnTestSpec`: `// Восемь тестов с проверкой 0–8 входов: спека одного файла ReturnTest.kt, делить нельзя.`
   - `catch` в `JsonTest`: `// Ловим и AssertionError: место вызова — к любому падению теста, исключение летит дальше.`
 - **Шаблон спеки на `BehaviorSpec`** (KT-KIT-1, KT-KIT-2; тело проверки не меняется):
   ```kotlin
@@ -231,7 +233,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - PR 3: спеки `shouldReturnTest` на `BehaviorSpec`
   - [x] Задача 12: помощники стека и значения для показа — по файлам
   - [x] Задача 13: `TestReportSpec`
-  - [ ] Задача 14: `ReturnTestSpec`
+  - [x] Задача 14: `ReturnTestSpec`
   - [ ] Задача 15: `ShouldReturnTestContainerExtSpec`
   - [ ] Задача 16: `ShouldReturnTestOptionsSpec`
   - [ ] Задача 17: `ShouldReturnTestExtSpec` — корень
@@ -1129,7 +1131,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 | `ShouldReturnTestOptionsSpec` (5) | «StringSpec, 0–8 входов: options.name и blockingTest доходят до Kotest, тест один и успешный»; «0–8 входов: coroutineTestScope доходит до Kotest как написан»; «все настройки options доходят до Kotest как написаны»; «enabled = false отключает тест»; «расширение из extensions вызывается» |
 | `ShouldReturnTestExtSpec` (8) | «StringSpec, 0–8 входов без options: каждый вызов регистрирует один успешный тест»; «BehaviorSpec, 0 и 1 вход: каждый вызов регистрирует один успешный тест»; «0–8 входов: тест падает при неверном ожидании»; «один вход и лямбда без объявленных параметров: один тест, и он падает»; «BehaviorSpec: тест падает при неверном ожидании»; «withGivens: неверное ожидание роняет конечный тест, а не контейнер»; «матчер plusOrMinus как ожидание: верное значение проходит, неверное падает»; «явные типы и null в ожидании компилируются и работают» |
 
-Итог: `TestReportSpec` 3, `ReturnTestSpec` 8, `ShouldReturnTestContainerExtSpec` 9, `ShouldReturnTestOptionsSpec` 5, `ShouldReturnTestExtSpec` 8 — 33. Каждая спека меньше 250 строк кода (`LargeClass`); больше — ⚠️ и вопрос пользователю.
+Итог: `TestReportSpec` 3, `ReturnTestSpec` 8, `ShouldReturnTestContainerExtSpec` 9, `ShouldReturnTestOptionsSpec` 5, `ShouldReturnTestExtSpec` 8 — 33. Каждая спека меньше 250 строк кода (`LargeClass`), кроме `ReturnTestSpec` (согласованное `@Suppress("LargeClass")`, «Обзор решения»); больше — ⚠️ и вопрос пользователю.
 
 ### Задача 12: помощники стека и значения для показа — по файлам
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/NextLine.kt`, `FirstFrame.kt` — помощники стека, исключение KT-TEST-6
@@ -1225,12 +1227,12 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/ReturnTestSpec.kt` — восемь тестов `ReturnTestSpec` из таблицы; `private const val SPEC_FILE = "ReturnTestSpec.kt"`
 - Изменить: `ShouldReturnTestExtSpec.kt` — восемь тестов и `SPEC_FILE` удалены
 
-- [ ] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (8 + 22) и зелёный запуск, тесты места вызова сверяют строки уже в новом файле.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до переноса — 30 тестов.
-- [ ] 3. Минимальный код: перенос по шаблону; `throw IllegalStateException("x")` → `error(message = "x")` (`UseCheckOrError`); порядок строк «`lines += nextLine()` — проверяемый вызов» сохранить.
-- [ ] 4. Запустить `./gradlew :test --tests '*ReturnTestSpec*' --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`, 8 + 22.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ReturnTestSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «ReturnTestSpec на BehaviorSpec».
+- [x] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (8 + 22) и зелёный запуск, тесты места вызова сверяют строки уже в новом файле.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до переноса — 30 тестов. — ✋ пропущен: 30 тестов зафиксированы задачей 13; запуск после переноса показал 8 + 22.
+- [x] 3. Минимальный код: перенос по шаблону; `throw IllegalStateException("x")` → `error(message = "x")` (`UseCheckOrError`); порядок строк «`lines += nextLine()` — проверяемый вызов» сохранить; литерал `"g"` в `childrenOf(listOf("g"))` — именованным аргументом (`NamedLiteralArgument`); над классом — согласованное подавление: строка-причина `// Восемь тестов с проверкой 0–8 входов: спека одного файла ReturnTest.kt, делить нельзя.` и `@Suppress("LargeClass")`.
+- [x] 4. Запустить `./gradlew :test --tests '*ReturnTestSpec*' --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`, 8 + 22.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ReturnTestSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «ReturnTestSpec на BehaviorSpec».
 
 ### Задача 15: `ShouldReturnTestContainerExtSpec`
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldReturnTestContainerExtSpec.kt` — девять тестов контейнера; закрытая `allForms` (регистрация 9 форм, не данные — остаётся функцией спеки)
@@ -1310,7 +1312,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - [ ] 6. Коммит — «ShouldReturnTestExtSpec на BehaviorSpec».
 
 ### Приёмка
-- [ ] Спеки `shouldReturnTest` на `BehaviorSpec`, каждая < 250 строк кода
+- [ ] Спеки `shouldReturnTest` на `BehaviorSpec`, каждая < 250 строк кода, кроме `ReturnTestSpec` (согласованное `@Suppress("LargeClass")`)
 - [ ] Число тестов 33 сохранено («Число тестов»)
 - [ ] Kover 100%, полный набор тестов зелёный: `./gradlew check`
 

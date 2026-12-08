@@ -97,33 +97,26 @@
     <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("p", "q", "r", "s", "t", "u")</ID>
     <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("p", "q", "r", "s", "t", "u", "v")</ID>
     <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("p", "q", "r", "s", "t", "u", "v", "w")</ID>
-    <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(0, "a", 1, null) { _, _, _ -&gt; 0 }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(2, 1, 1, options = options("2")) { a, b -&gt; a + b }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(2, 1, 1, options = options) { _, _ -&gt; 2 }</ID>
-    <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(3, "a", 1, null) { _, _, _ -&gt; 3 }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(3, 1, 1, 1) { a, b, c -&gt; a + b + c }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(3, 1, 1, 1, options = options("3")) { a, b, c -&gt; a + b + c }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(3, 1, 1, 1, options = options) { _, _, _ -&gt; 3 }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(4, 1, 1, 1, 1) { a, b, c, d -&gt; a + b + c + d }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(4, 1, 1, 1, 1, options = options("4")) { a, b, c, d -&gt; a + b + c + d }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(4, 1, 1, 1, 1, options = options) { _, _, _, _ -&gt; 4 }</ID>
-    <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(4, 1, 2, 3, 4) { _, _, _, _ -&gt; 4 }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(5, 1, 1, 1, 1, 1) { a, b, c, d, e -&gt; a + b + c + d + e }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(5, 1, 1, 1, 1, 1, options = options("5")) { a, b, c, d, e -&gt; a + b + c + d + e }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(5, 1, 1, 1, 1, 1, options = options) { _, _, _, _, _ -&gt; 5 }</ID>
-    <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(5, 1, 2, 3, 4, 5) { _, _, _, _, _ -&gt; 5 }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(6, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f -&gt; a + b + c + d + e + f }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(6, 1, 1, 1, 1, 1, 1, options = options("6")) { a, b, c, d, e, f -&gt; a + b + c + d + e + f }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(6, 1, 1, 1, 1, 1, 1, options = options) { _, _, _, _, _, _ -&gt; 6 }</ID>
-    <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(6, 1, 2, 3, 4, 5, 6) { _, _, _, _, _, _ -&gt; 6 }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(7, 1, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f, g -&gt; a + b + c + d + e + f + g }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(7, 1, 1, 1, 1, 1, 1, 1, options = options("7")) { a, b, c, d, e, f, g -&gt; a + b + c + d + e + f + g }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(7, 1, 1, 1, 1, 1, 1, 1, options = options) { _, _, _, _, _, _, _ -&gt; 7 }</ID>
-    <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(7, 1, 2, 3, 4, 5, 6, 7) { _, _, _, _, _, _, _ -&gt; 7 }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(8, 1, 1, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f, g, h -&gt; a + b + c + d + e + f + g + h }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(8, 1, 1, 1, 1, 1, 1, 1, 1, options = options("8")) { a, b, c, d, e, f, g, h -&gt; a + b + c + d + e + f + g + h }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(8, 1, 1, 1, 1, 1, 1, 1, 1, options = options) { _, _, _, _, _, _, _, _ -&gt; 8 }</ID>
-    <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(8, 1, 2, 3, 4, 5, 6, 7, 8) { _, _, _, _, _, _, _, _ -&gt; 8 }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(999, 1, 1, 1) { a, b, c -&gt; a + b + c }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(999, 1, 1, 1, 1) { a, b, c, d -&gt; a + b + c + d }</ID>
     <ID>NamedArguments:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$shouldReturnTest(999, 1, 1, 1, 1, 1) { a, b, c, d, e -&gt; a + b + c + d + e }</ID>
@@ -237,17 +230,11 @@
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"7"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"8"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"a"</ID>
-    <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"ab"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"b"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"c"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"g"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"name"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"tag"</ID>
-    <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"x"</ID>
-    <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"исключение в контейнере"</ID>
-    <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"исключение в корне"</ID>
-    <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"проверка в контейнере"</ID>
-    <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"проверка в корне"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"следующая"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"упавшая"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$0</ID>
@@ -297,22 +284,18 @@
     <ID>NoImplicitIt:RunSpecSpec.kt:RunSpecSpec${ it.prefix }</ID>
     <ID>NoImplicitIt:RunSpecSpec.kt:RunSpecSpec${ it.result.isSuccess }</ID>
     <ID>NoImplicitIt:RunSpecSpec.kt:RunSpecSpec${ it.type }</ID>
-    <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ "$SPEC_FILE:$it" }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ "$it" }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ TestOptions("$it") }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it + 2 }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.config?.blockingTest }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.config?.coroutineDebugProbes }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.config?.coroutineTestScope }</ID>
-    <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.firstFrame() }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.length }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.name }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.path == listOf("c") }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.prefix }</ID>
-    <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.result.isErrorOrFailure }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.result.isFailure }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.result.isSuccess }</ID>
-    <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.type == TestType.Test }</ID>
     <ID>NoImplicitIt:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec${ it.type }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ "$SPEC_FILE:$it" }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ "${it.fileName}:${it.lineNumber}" }</ID>
@@ -347,7 +330,6 @@
     <ID>TooGenericExceptionThrown:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$throw Exception("x")</ID>
     <ID>UnsafeCallOnNullableType:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$test.config!!</ID>
     <ID>UnsafeCallOnNullableType:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$test.config!!</ID>
-    <ID>UseCheckOrError:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$throw IllegalStateException("x")</ID>
     <ID>Wrapping:GivenExtSpec.kt:GivenExtSpec$"$it"</ID>
   </CurrentIssues>
 </SmellBaseline>

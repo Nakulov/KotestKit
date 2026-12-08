@@ -86,42 +86,6 @@ class ShouldReturnTestExtSpec : StringSpec({
         run.tests.map { it.result.isSuccess } shouldBe List(4) { true }
     }
 
-    "корень, 0–8 входов: имя по умолчанию показывает значения, порядок входов сохранён" {
-        val run = runStringSpec {
-            shouldReturnTest(0) { 0 }
-            shouldReturnTest(1, "a") { 1 }
-            shouldReturnTest(2, "a", 1) { _, _ -> 2 }
-            shouldReturnTest(3, "a", 1, null) { _, _, _ -> 3 }
-            shouldReturnTest(4, 1, 2, 3, 4) { _, _, _, _ -> 4 }
-            shouldReturnTest(5, 1, 2, 3, 4, 5) { _, _, _, _, _ -> 5 }
-            shouldReturnTest(6, 1, 2, 3, 4, 5, 6) { _, _, _, _, _, _ -> 6 }
-            shouldReturnTest(7, 1, 2, 3, 4, 5, 6, 7) { _, _, _, _, _, _, _ -> 7 }
-            shouldReturnTest(8, 1, 2, 3, 4, 5, 6, 7, 8) { _, _, _, _, _, _, _, _ -> 8 }
-        }
-
-        run.tests.map { it.name } shouldBe listOf(
-            "expected 0",
-            "\"a\" -> 1",
-            "(\"a\", 1) -> 2",
-            "(\"a\", 1, <null>) -> 3",
-            "(1, 2, 3, 4) -> 4",
-            "(1, 2, 3, 4, 5) -> 5",
-            "(1, 2, 3, 4, 5, 6) -> 6",
-            "(1, 2, 3, 4, 5, 6, 7) -> 7",
-            "(1, 2, 3, 4, 5, 6, 7, 8) -> 8",
-        )
-    }
-
-    "TestOptions без имени оставляет имя по умолчанию" {
-        val run = runStringSpec {
-            shouldReturnTest(0, options = TestOptions(config = TestConfig(blockingTest = true))) { 0 }
-        }
-
-        val test = run.tests.single()
-        test.name shouldBe "expected 0"
-        test.config?.blockingTest shouldBe true
-    }
-
     "0–8 входов: тест падает при неверном ожидании" {
         val run = runStringSpec {
             shouldReturnTest(999) { 0 }
@@ -275,16 +239,6 @@ class ShouldReturnTestExtSpec : StringSpec({
         }
     }
 
-    "контейнер: имя по умолчанию показывает значения входов, null как <null>" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldReturnTest(0, "a", 1, null) { _, _, _ -> 0 }
-            }
-        }
-
-        run.childrenOf(listOf("g")).single().name shouldBe "(\"a\", 1, <null>) -> 0"
-    }
-
     "контейнер, 0–8 входов: options.name заменяет имя" {
         val run = runBehaviorSpec {
             Given("g") {
@@ -389,120 +343,6 @@ class ShouldReturnTestExtSpec : StringSpec({
         }
     }
 
-    "корень и контейнер: разные значения в одном скоупе не дают номеров" {
-        val run = runBehaviorSpec {
-            shouldReturnTest(1, "a") { it.length }
-            shouldReturnTest(1, "b") { it.length }
-            Given("g") {
-                shouldReturnTest(1, "a") { it.length }
-                shouldReturnTest(2, "ab") { it.length }
-            }
-        }
-
-        run.tests.filter { it.type == TestType.Test }.map { it.name } shouldBe listOf(
-            "\"a\" -> 1",
-            "\"b\" -> 1",
-            "\"a\" -> 1",
-            "\"ab\" -> 2",
-        )
-    }
-
-    "полностью одинаковые вызовы сохраняют номер от Kotest" {
-        val run = runStringSpec {
-            shouldReturnTest(1, "a") { it.length }
-            shouldReturnTest(1, "a") { it.length }
-        }
-
-        run.tests.map { it.name } shouldBe listOf("\"a\" -> 1", "(1) \"a\" -> 1")
-    }
-
-    "падение в корне, 0–8 входов: первый кадр стека — файл спеки и строка вызова" {
-        val lines = mutableListOf<Int>()
-
-        val run = runStringSpec {
-            lines += nextLine()
-            shouldReturnTest(999) { 0 }
-            lines += nextLine()
-            shouldReturnTest(999, 1) { a -> a }
-            lines += nextLine()
-            shouldReturnTest(999, 1, 1) { a, b -> a + b }
-            lines += nextLine()
-            shouldReturnTest(999, 1, 1, 1) { a, b, c -> a + b + c }
-            lines += nextLine()
-            shouldReturnTest(999, 1, 1, 1, 1) { a, b, c, d -> a + b + c + d }
-            lines += nextLine()
-            shouldReturnTest(999, 1, 1, 1, 1, 1) { a, b, c, d, e -> a + b + c + d + e }
-            lines += nextLine()
-            shouldReturnTest(999, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f -> a + b + c + d + e + f }
-            lines += nextLine()
-            shouldReturnTest(999, 1, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f, g -> a + b + c + d + e + f + g }
-            lines += nextLine()
-            shouldReturnTest(999, 1, 1, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f, g, h -> a + b + c + d + e + f + g + h }
-        }
-
-        run.tests.map { it.firstFrame() } shouldBe lines.map { "$SPEC_FILE:$it" }
-    }
-
-    "падение в контейнере, 0–8 входов: первый кадр стека — файл спеки и строка вызова" {
-        val lines = mutableListOf<Int>()
-
-        val run = runBehaviorSpec {
-            Given("g") {
-                lines += nextLine()
-                shouldReturnTest(999) { 0 }
-                lines += nextLine()
-                shouldReturnTest(999, 1) { a -> a }
-                lines += nextLine()
-                shouldReturnTest(999, 1, 1) { a, b -> a + b }
-                lines += nextLine()
-                shouldReturnTest(999, 1, 1, 1) { a, b, c -> a + b + c }
-                lines += nextLine()
-                shouldReturnTest(999, 1, 1, 1, 1) { a, b, c, d -> a + b + c + d }
-                lines += nextLine()
-                shouldReturnTest(999, 1, 1, 1, 1, 1) { a, b, c, d, e -> a + b + c + d + e }
-                lines += nextLine()
-                shouldReturnTest(999, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f -> a + b + c + d + e + f }
-                lines += nextLine()
-                shouldReturnTest(999, 1, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f, g -> a + b + c + d + e + f + g }
-                lines += nextLine()
-                shouldReturnTest(999, 1, 1, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f, g, h -> a + b + c + d + e + f + g + h }
-            }
-        }
-
-        run.childrenOf(listOf("g")).map { it.firstFrame() } shouldBe lines.map { "$SPEC_FILE:$it" }
-    }
-
-    "своя проверка и другое исключение в блоке: первой идёт настоящая строка в блоке" {
-        val lines = mutableListOf<Int>()
-
-        val run = runBehaviorSpec {
-            shouldReturnTest(0, options = TestOptions("проверка в корне")) {
-                lines += nextLine()
-                1 shouldBe 2
-                0
-            }
-            shouldReturnTest(0, options = TestOptions("исключение в корне")) {
-                lines += nextLine()
-                throw IllegalStateException("x")
-            }
-            Given("g") {
-                shouldReturnTest(0, options = TestOptions("проверка в контейнере")) {
-                    lines += nextLine()
-                    1 shouldBe 2
-                    0
-                }
-                shouldReturnTest(0, options = TestOptions("исключение в контейнере")) {
-                    lines += nextLine()
-                    throw IllegalStateException("x")
-                }
-            }
-        }
-
-        val tests = run.tests.filter { it.type == TestType.Test }
-        tests.map { it.result.isErrorOrFailure } shouldBe List(4) { true }
-        tests.map { it.firstFrame() } shouldBe lines.map { "$SPEC_FILE:$it" }
-    }
-
     "явные типы и null в ожидании компилируются и работают" {
         val run = runStringSpec {
             shouldReturnTest<Int, String>(1, "a") { it.length }
@@ -525,8 +365,6 @@ class ShouldReturnTestExtSpec : StringSpec({
         run.childrenOf(listOf("g")).map { it.result.isSuccess } shouldBe listOf(true, true)
     }
 })
-
-private const val SPEC_FILE = "ShouldReturnTestExtSpec.kt"
 
 private val DEFAULT_NAMES = listOf(
     "expected <empty string>",
