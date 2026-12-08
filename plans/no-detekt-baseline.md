@@ -110,6 +110,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
     - `` `when` `` в `BehaviorSpecExt` — `FunctionNaming` — груминг 2/6;
     - класс `JsonTestScope` — `TooManyFunctions` (груминг 2/6) и `LargeClass` (изменено при плане, решение пользователя: после переноса параметров по KT-FMT-10 класс ≈ 500 строк при пороге 250, причина та же — заглушки обязаны быть членами);
     - класс `ReturnTestSpec` — `LargeClass` (изменено при плане, решение пользователя 2026-12-08: 8 тестов с проверкой 0–8 входов ≈ 295 строк кода при пороге 250; спеку не делить — тесты проверяют один файл, `ReturnTest.kt`);
+    - класс `GivenExtSpec` — `LargeClass` (изменено при плане, решение пользователя: тесты 1–8 входов и заглушек ≈ 300 строк кода при пороге 250; спеку не делить — тесты проверяют один файл, `GivenExt.kt`);
     - `JsonTest`: `decodeTest`, `encodeTest`, два `roundTripTest` с `@PublishedApi` и закрытый `roundTripTest` — `LongParameterList` (изменено при плане, решение пользователя: это не перегрузки по числу входов; сигнатура `@PublishedApi` встроена в код потребителя);
     - `catch` в `JsonTest.register` — `TooGenericExceptionCaught` — груминг 5/6;
     - компилятор, были до задачи, теперь с комментарием-причиной (изменено при плане, ревью В3): `UNCHECKED_CAST` у `encodeTest` и закрытого `roundTripTest` в `JsonTest`, `DEPRECATION` у заглушки `add(test: RootTest)` в `JsonTestScope`.
@@ -239,12 +240,12 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 17: `ShouldReturnTestExtSpec` — корень
   - [x] Приёмка
 - PR 4: спеки `shouldThrow*Test`, `withGivens`, `RunSpec` на `BehaviorSpec`
-  - [ ] Задача 18: `ShouldThrowTestContainerExtSpec`
-  - [ ] Задача 19: `ShouldThrowTestOptionsSpec`
-  - [ ] Задача 20: `ShouldThrowTestExtSpec` — корень
-  - [ ] Задача 21: `GivenExtSpec`
-  - [ ] Задача 22: `RunSpecSpec`
-  - [ ] Приёмка
+  - [x] Задача 18: `ShouldThrowTestContainerExtSpec`
+  - [x] Задача 19: `ShouldThrowTestOptionsSpec`
+  - [x] Задача 20: `ShouldThrowTestExtSpec` — корень
+  - [x] Задача 21: `GivenExtSpec`
+  - [x] Задача 22: `RunSpecSpec`
+  - [x] Приёмка
 - PR 5: тесты serialization по стандарту
   - [ ] Задача 23: тестовые модели по файлам с `@SerialName`
   - [ ] Задача 24: `JsonTestScopeSpec`
@@ -1331,21 +1332,21 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestContainerExtSpec.kt` — девять тестов контейнера
 - Изменить: `ShouldThrowTestExtSpec.kt` — девять тестов удалены
 
-- [ ] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (9 + 15) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до переноса — 24 теста.
-- [ ] 3. Минимальный код: перенос по шаблону с «Исправлениями detekt в тестах».
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestContainerExtSpec*' --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 9 + 15.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ShouldThrowTestContainerExtSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «ShouldThrowTestContainerExtSpec на BehaviorSpec».
+- [x] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (9 + 15) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до переноса — 24 теста.
+- [x] 3. Минимальный код: перенос по шаблону с «Исправлениями detekt в тестах».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestContainerExtSpec*' --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 9 + 15.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ShouldThrowTestContainerExtSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «ShouldThrowTestContainerExtSpec на BehaviorSpec».
 
 ### Задача 19: `ShouldThrowTestOptionsSpec`
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestOptionsSpec.kt` — шесть тестов опций
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestOptionsSpecData.kt`
 - Изменить: `ShouldThrowTestExtSpec.kt` — шесть тестов удалены
 
-- [ ] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (6 + 9) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до переноса — 15 тестов.
-- [ ] 3. Минимальный код. `ShouldThrowTestOptionsSpecData.kt`:
+- [x] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (6 + 9) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до переноса — 15 тестов. — ✋ пропущен: 15 тестов зафиксированы задачей 18; запуск после переноса показал 6 + 9.
+- [x] 3. Минимальный код. `ShouldThrowTestOptionsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.kotestkit
 
@@ -1356,38 +1357,50 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   }
   ```
   Вложенная `fun options` удаляется, `options("0")` → `makeThrowTestOptions(name = "0")`; `test.config!!` → `test.config.shouldNotBeNull()`; тесты — по шаблону.
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestOptionsSpec*' --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 6 + 9.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `ShouldThrowTestOptionsSpec`, `ShouldThrowTestOptionsSpecData` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «ShouldThrowTestOptionsSpec на BehaviorSpec».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestOptionsSpec*' --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 6 + 9.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `ShouldThrowTestOptionsSpec`, `ShouldThrowTestOptionsSpecData` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «ShouldThrowTestOptionsSpec на BehaviorSpec».
 
 ### Задача 20: `ShouldThrowTestExtSpec` — корень
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestExtSpec.kt` — оставшиеся 9 тестов на `BehaviorSpec`
 
-- [ ] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (9) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до перевода — 9 тестов.
-- [ ] 3. Минимальный код: перевод по шаблону; `throw Exception("x")` в «брошен другой тип…» → `throw IllegalArgumentException(/* s = */ "x")` (не наследник `IllegalStateException` — смысл теста прежний).
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 9.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ShouldThrowTestExtSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «ShouldThrowTestExtSpec на BehaviorSpec».
+- [x] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (9) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до перевода — 9 тестов.
+- [x] 3. Минимальный код: перевод по шаблону; `throw Exception("x")` в «брошен другой тип…» → `throw IllegalArgumentException(/* s = */ "x")` (не наследник `IllegalStateException` — смысл теста прежний).
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 9.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ShouldThrowTestExtSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «ShouldThrowTestExtSpec на BehaviorSpec».
 
 ### Задача 21: `GivenExtSpec`
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/GivenExtSpec.kt` — на `BehaviorSpec`, ожидания из данных
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/GivenExtSpecData.kt` — ожидаемые аргументы и имена литералами (вместо `EXPECTED_NAMES`, `caseName`, `(1..8).map(Int::toString)`)
 
-- [ ] 1. Падающий тест: данные и спека:
+- [x] 1. Падающий тест: данные и спека:
   ```kotlin
   // GivenExtSpecData.kt
   package io.github.nakulov.kotestkit
 
   fun makeSeenArgs(): List<List<String>> {
+      return makeSeenArgsOneToThree() + makeSeenArgsFourToFive() + makeSeenArgsSixToEight()
+  }
+
+  fun makeSeenArgsOneToThree(): List<List<String>> {
       return listOf(
-          listOf("1"),
-          listOf("1", "2"),
+          listOf(element = "1"),
+          listOf(
+              "1",
+              "2",
+          ),
           listOf(
               "1",
               "2",
               "3",
           ),
+      )
+  }
+
+  fun makeSeenArgsFourToFive(): List<List<String>> {
+      return listOf(
           listOf(
               "1",
               "2",
@@ -1401,6 +1414,11 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
               "4",
               "5",
           ),
+      )
+  }
+
+  fun makeSeenArgsSixToEight(): List<List<String>> {
+      return listOf(
           listOf(
               "1",
               "2",
@@ -1460,6 +1478,8 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   import io.kotest.core.spec.style.BehaviorSpec
   import io.kotest.matchers.shouldBe
 
+  // Тесты 1–8 входов и заглушек: спека одного файла GivenExt.kt, делить нельзя.
+  @Suppress("LargeClass")
   class GivenExtSpec : BehaviorSpec({
       given(name = "1–8 входов: все аргументы доходят до блока в своём порядке") {
           val seen = mutableListOf<List<String>>()
@@ -1722,19 +1742,19 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       }
   })
   ```
-  `GivenExtSpec` больше 250 строк кода — ⚠️ и вопрос пользователю (оценка ≈ 230).
-- [ ] 2. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — падает только при расхождении литерала `makeCaseNames()` с выводом `Case…toString()`: расхождение — опечатка в литерале, сверить с текстом падения, не менять код.
-- [ ] 3. Минимальный код: код шага 1; старые `EXPECTED_NAMES`, `caseName` удалены.
-- [ ] 4. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — `BUILD SUCCESSFUL`, 2.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `GivenExtSpec`, `GivenExtSpecData` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «GivenExtSpec на BehaviorSpec».
+  `GivenExtSpec` больше 250 строк кода — согласованное `@Suppress("LargeClass")` («Обзор решения»).
+- [x] 2. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — падает только при расхождении литерала `makeCaseNames()` с выводом `Case…toString()`: расхождение — опечатка в литерале, сверить с текстом падения, не менять код.
+- [x] 3. Минимальный код: код шага 1; старые `EXPECTED_NAMES`, `caseName` удалены.
+- [x] 4. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — `BUILD SUCCESSFUL`, 2.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `GivenExtSpec`, `GivenExtSpecData` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «GivenExtSpec на BehaviorSpec».
 
 ### Задача 22: `RunSpecSpec`
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/testing/RunSpecSpec.kt`
 
-- [ ] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (8) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*RunSpecSpec*'` до перевода — 8 тестов.
-- [ ] 3. Минимальный код:
+- [x] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (8) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*RunSpecSpec*'` до перевода — 8 тестов.
+- [x] 3. Минимальный код:
   ```kotlin
   package io.github.nakulov.kotestkit.testing
 
@@ -1864,14 +1884,14 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       }
   })
   ```
-- [ ] 4. Запустить `./gradlew :test --tests '*RunSpecSpec*'` — `BUILD SUCCESSFUL`, 8.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `RunSpecSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «RunSpecSpec на BehaviorSpec».
+- [x] 4. Запустить `./gradlew :test --tests '*RunSpecSpec*'` — `BUILD SUCCESSFUL`, 8.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `RunSpecSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «RunSpecSpec на BehaviorSpec».
 
 ### Приёмка
-- [ ] Спеки на `BehaviorSpec`, каждая < 250 строк кода
-- [ ] Число тестов 34 сохранено (24 + 2 + 8)
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Спеки на `BehaviorSpec`, каждая < 250 строк кода, кроме `GivenExtSpec` (согласованное `@Suppress("LargeClass")`)
+- [x] Число тестов 34 сохранено (24 + 2 + 8)
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 5: тесты serialization по стандарту
 **Объём:** `serialization/src/test/kotlin/io/github/nakulov/kotestkit/serialization/` — `UserDto.kt`, `Profile.kt`, `Role.kt`, `SizeDto.kt`, `TagsDto.kt`, `Component.kt`, `Text.kt`, `UnknownComponent.kt`, `Point.kt`, `PointAsArray.kt`, `JsonTestScopeSpecData.kt`, `NextLine.kt`, `FirstFrame.kt`, `JsonTestScopeSpec.kt`, `WithJsonSpec.kt`; `serialization/detekt-baseline-test.xml` (удаляется); ≈ 16 файлов (разрешено сверх лимита: одна цель — тесты serialization).
