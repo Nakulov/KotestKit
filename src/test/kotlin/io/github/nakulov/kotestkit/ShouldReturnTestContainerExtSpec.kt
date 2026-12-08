@@ -1,6 +1,5 @@
 package io.github.nakulov.kotestkit
 
-import io.github.nakulov.kotestkit.testing.BEHAVIOR_CONTAINERS
 import io.github.nakulov.kotestkit.testing.inEachContainer
 import io.github.nakulov.kotestkit.testing.runBehaviorSpec
 import io.github.nakulov.kotestkit.testing.runDescribeSpec
@@ -12,7 +11,6 @@ import io.github.nakulov.kotestkit.testing.runShouldSpec
 import io.github.nakulov.kotestkit.testing.runWordSpec
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.core.spec.style.scopes.ContainerScope
-import io.kotest.core.test.TestType
 import io.kotest.core.test.config.TestConfig
 import io.kotest.matchers.shouldBe
 
@@ -24,13 +22,10 @@ class ShouldReturnTestContainerExtSpec : BehaviorSpec({
             }
 
             then {
-                BEHAVIOR_CONTAINERS.forEach { path ->
-                    val tests = run.childrenOf(path)
-                    tests.map { test -> test.name } shouldBe makeDefaultNames()
-                    tests.map { test -> test.result.isSuccess } shouldBe List(size = 9) { true }
-                    tests.map { test -> test.type } shouldBe List(size = 9) { TestType.Test }
-                    tests.map { test -> test.prefix } shouldBe List(size = 9) { null }
-                }
+                run.getChildSnapshots(path = listOf(element = "withGivens")) shouldBe makeDefaultSnapshots()
+                run.getChildSnapshots(path = listOf(element = "Context")) shouldBe makeDefaultSnapshots()
+                run.getChildSnapshots(path = listOf(element = "Given")) shouldBe makeDefaultSnapshots()
+                run.getChildSnapshots(path = listOf("g", "When")) shouldBe makeDefaultSnapshots()
             }
         }
     }
@@ -39,13 +34,12 @@ class ShouldReturnTestContainerExtSpec : BehaviorSpec({
         `when` {
             val run = runBehaviorSpec {
                 Given(name = "g") {
-                    allForms { index -> TestOptions(name = "$index") }
+                    allForms(options = TestOptions(name = "named"))
                 }
             }
 
             then {
-                run.childrenOf(path = listOf(element = "g")).map { test -> test.name } shouldBe
-                    List(size = 9) { index -> "$index" }
+                run.getChildNames(path = listOf(element = "g")) shouldBe makeNamedOptionNames()
             }
         }
     }
@@ -107,8 +101,7 @@ class ShouldReturnTestContainerExtSpec : BehaviorSpec({
             }
 
             then {
-                run.childrenOf(path = listOf(element = "g")).map { test -> test.result.isFailure } shouldBe
-                    List(size = 9) { true }
+                run.getChildFailures(path = listOf(element = "g")) shouldBe makeNineFailures()
             }
         }
     }
@@ -131,8 +124,7 @@ class ShouldReturnTestContainerExtSpec : BehaviorSpec({
             }
 
             then {
-                run.childrenOf(path = listOf(element = "c")).map { test -> test.result.isSuccess } shouldBe
-                    listOf(true, true)
+                run.getChildSuccesses(path = listOf(element = "c")) shouldBe listOf(true, true)
                 names shouldBe listOf("expected 0", "1 -> 1")
             }
         }
@@ -148,10 +140,9 @@ class ShouldReturnTestContainerExtSpec : BehaviorSpec({
             }
 
             then {
-                val tests = run.childrenOf(path = listOf(element = "g"))
-                tests.map { test -> test.name } shouldBe listOf("упавшая", "следующая")
-                tests.map { test -> test.result.isFailure } shouldBe listOf(true, false)
-                tests.map { test -> test.result.isSuccess } shouldBe listOf(false, true)
+                run.getChildNames(path = listOf(element = "g")) shouldBe listOf("упавшая", "следующая")
+                run.getChildFailures(path = listOf(element = "g")) shouldBe listOf(true, false)
+                run.getChildSuccesses(path = listOf(element = "g")) shouldBe listOf(false, true)
             }
         }
     }
@@ -168,9 +159,8 @@ class ShouldReturnTestContainerExtSpec : BehaviorSpec({
             }
 
             then {
-                val test = run.childrenOf(path = listOf(element = "g")).single()
-                test.config?.enabled shouldBe false
-                test.result.isIgnored shouldBe true
+                run.getChildEnabledFlags(path = listOf(element = "g")) shouldBe listOf(element = false)
+                run.getChildIgnoredFlags(path = listOf(element = "g")) shouldBe listOf(element = true)
             }
         }
     }
@@ -187,7 +177,7 @@ class ShouldReturnTestContainerExtSpec : BehaviorSpec({
             }
 
             then {
-                run.childrenOf(path = listOf(element = "g")).single().config?.blockingTest shouldBe true
+                run.getChildBlockingFlags(path = listOf(element = "g")) shouldBe listOf(element = true)
             }
         }
     }
@@ -205,13 +195,7 @@ class ShouldReturnTestContainerExtSpec : BehaviorSpec({
             )
 
             then {
-                runs.forEach { run ->
-                    val test = run.childrenOf(path = listOf(element = "c")).single()
-                    test.name shouldBe "expected 0"
-                    test.result.isSuccess shouldBe true
-                    test.type shouldBe TestType.Test
-                    test.prefix shouldBe null
-                }
+                runs.getChildSnapshots(path = listOf(element = "c")) shouldBe makeSevenSingleSnapshots()
             }
         }
     }
@@ -226,41 +210,38 @@ class ShouldReturnTestContainerExtSpec : BehaviorSpec({
             }
 
             then {
-                run.childrenOf(path = listOf(element = "g")).map { test -> test.result.isSuccess } shouldBe
-                    listOf(true, true)
+                run.getChildSuccesses(path = listOf(element = "g")) shouldBe listOf(true, true)
             }
         }
     }
 })
 
-/** Все формы с 0–8 входами: конкатенация в ожидании заодно проверяет порядок входов. */
-private suspend fun ContainerScope.allForms(optionsFunction: (index: Int) -> TestOptions = { TestOptions() }) {
-    formsWithUpTo2Inputs(optionsFunction = optionsFunction)
-    formsWith3To4Inputs(optionsFunction = optionsFunction)
-    formsWith5To6Inputs(optionsFunction = optionsFunction)
-    formsWith7To8Inputs(optionsFunction = optionsFunction)
+// Все формы с 0–8 входами: конкатенация в ожидании заодно проверяет порядок входов.
+private suspend fun ContainerScope.allForms(options: TestOptions = TestOptions()) {
+    formsWithUpTo2Inputs(options)
+    formsWith3To4Inputs(options)
+    formsWith5To6Inputs(options)
+    formsWith7To8Inputs(options)
 }
 
-private fun ((Int) -> TestOptions).optionsAt(index: Int): TestOptions = this(index)
-
-private suspend fun ContainerScope.formsWithUpTo2Inputs(optionsFunction: (index: Int) -> TestOptions) {
-    shouldReturnTest(expected = "", options = optionsFunction.optionsAt(index = 0)) { "" }
-    shouldReturnTest(expected = "1", input = "1", options = optionsFunction.optionsAt(index = 1)) { a -> a }
+private suspend fun ContainerScope.formsWithUpTo2Inputs(options: TestOptions) {
+    shouldReturnTest(expected = "", options = options) { "" }
+    shouldReturnTest(expected = "1", input = "1", options = options) { a -> a }
     shouldReturnTest(
         expected = "12",
         input1 = "1",
         input2 = "2",
-        options = optionsFunction.optionsAt(index = 2),
+        options = options,
     ) { a, b -> a + b }
 }
 
-private suspend fun ContainerScope.formsWith3To4Inputs(optionsFunction: (index: Int) -> TestOptions) {
+private suspend fun ContainerScope.formsWith3To4Inputs(options: TestOptions) {
     shouldReturnTest(
         expected = "123",
         input1 = "1",
         input2 = "2",
         input3 = "3",
-        options = optionsFunction.optionsAt(index = 3),
+        options = options,
     ) { a, b, c -> a + b + c }
     shouldReturnTest(
         expected = "1234",
@@ -268,11 +249,11 @@ private suspend fun ContainerScope.formsWith3To4Inputs(optionsFunction: (index: 
         input2 = "2",
         input3 = "3",
         input4 = "4",
-        options = optionsFunction.optionsAt(index = 4),
+        options = options,
     ) { a, b, c, d -> a + b + c + d }
 }
 
-private suspend fun ContainerScope.formsWith5To6Inputs(optionsFunction: (index: Int) -> TestOptions) {
+private suspend fun ContainerScope.formsWith5To6Inputs(options: TestOptions) {
     shouldReturnTest(
         expected = "12345",
         input1 = "1",
@@ -280,7 +261,7 @@ private suspend fun ContainerScope.formsWith5To6Inputs(optionsFunction: (index: 
         input3 = "3",
         input4 = "4",
         input5 = "5",
-        options = optionsFunction.optionsAt(index = 5),
+        options = options,
     ) { a, b, c, d, e -> a + b + c + d + e }
     shouldReturnTest(
         expected = "123456",
@@ -290,11 +271,11 @@ private suspend fun ContainerScope.formsWith5To6Inputs(optionsFunction: (index: 
         input4 = "4",
         input5 = "5",
         input6 = "6",
-        options = optionsFunction.optionsAt(index = 6),
+        options = options,
     ) { a, b, c, d, e, f -> a + b + c + d + e + f }
 }
 
-private suspend fun ContainerScope.formsWith7To8Inputs(optionsFunction: (index: Int) -> TestOptions) {
+private suspend fun ContainerScope.formsWith7To8Inputs(options: TestOptions) {
     shouldReturnTest(
         expected = "1234567",
         input1 = "1",
@@ -304,7 +285,7 @@ private suspend fun ContainerScope.formsWith7To8Inputs(optionsFunction: (index: 
         input5 = "5",
         input6 = "6",
         input7 = "7",
-        options = optionsFunction.optionsAt(index = 7),
+        options = options,
     ) { a, b, c, d, e, f, g -> a + b + c + d + e + f + g }
     shouldReturnTest(
         expected = "12345678",
@@ -316,6 +297,6 @@ private suspend fun ContainerScope.formsWith7To8Inputs(optionsFunction: (index: 
         input6 = "6",
         input7 = "7",
         input8 = "8",
-        options = optionsFunction.optionsAt(index = 8),
+        options = options,
     ) { a, b, c, d, e, f, g, h -> a + b + c + d + e + f + g + h }
 }

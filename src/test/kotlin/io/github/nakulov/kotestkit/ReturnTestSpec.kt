@@ -3,9 +3,10 @@ package io.github.nakulov.kotestkit
 import io.github.nakulov.kotestkit.testing.runBehaviorSpec
 import io.github.nakulov.kotestkit.testing.runStringSpec
 import io.kotest.core.spec.style.BehaviorSpec
-import io.kotest.core.test.TestType
 import io.kotest.core.test.config.TestConfig
 import io.kotest.matchers.shouldBe
+
+private const val SPEC_FILE = "ReturnTestSpec.kt"
 
 // Восемь тестов с проверкой 0–8 входов: спека одного файла ReturnTest.kt, делить нельзя.
 @Suppress("LargeClass")
@@ -59,7 +60,7 @@ class ReturnTestSpec : BehaviorSpec({
             }
 
             then {
-                run.tests.map { test -> test.name } shouldBe listOf(
+                run.getTestNames() shouldBe listOf(
                     "expected 0",
                     "\"a\" -> 1",
                     "(\"a\", 1) -> 2",
@@ -84,9 +85,8 @@ class ReturnTestSpec : BehaviorSpec({
             }
 
             then {
-                val test = run.tests.single()
-                test.name shouldBe "expected 0"
-                test.config?.blockingTest shouldBe true
+                run.getChildNames(path = emptyList()) shouldBe listOf(element = "expected 0")
+                run.getChildBlockingFlags(path = emptyList()) shouldBe listOf(element = true)
             }
         }
     }
@@ -100,7 +100,7 @@ class ReturnTestSpec : BehaviorSpec({
             }
 
             then {
-                run.childrenOf(path = listOf(element = "g")).single().name shouldBe "(\"a\", 1, <null>) -> 0"
+                run.getChildNames(path = listOf(element = "g")) shouldBe listOf(element = "(\"a\", 1, <null>) -> 0")
             }
         }
     }
@@ -117,7 +117,7 @@ class ReturnTestSpec : BehaviorSpec({
             }
 
             then {
-                run.tests.filter { test -> test.type == TestType.Test }.map { test -> test.name } shouldBe listOf(
+                run.getLeafNames() shouldBe listOf(
                     "\"a\" -> 1",
                     "\"b\" -> 1",
                     "\"a\" -> 1",
@@ -135,25 +135,25 @@ class ReturnTestSpec : BehaviorSpec({
             }
 
             then {
-                run.tests.map { test -> test.name } shouldBe listOf("\"a\" -> 1", "(1) \"a\" -> 1")
+                run.getTestNames() shouldBe listOf("\"a\" -> 1", "(1) \"a\" -> 1")
             }
         }
     }
 
     given(name = "падение в корне, 0–8 входов: первый кадр стека — файл спеки и строка вызова") {
-        val lines = mutableListOf<Int>()
+        val frames = mutableListOf<String>()
 
         `when` {
             val run = runStringSpec {
-                lines += nextLine()
+                frames += nextFrame(fileName = SPEC_FILE)
                 shouldReturnTest(expected = 999) { 0 }
-                lines += nextLine()
+                frames += nextFrame(fileName = SPEC_FILE)
                 shouldReturnTest(expected = 999, input = 1) { a -> a }
-                lines += nextLine()
+                frames += nextFrame(fileName = SPEC_FILE)
                 shouldReturnTest(expected = 999, input1 = 1, input2 = 1) { a, b -> a + b }
-                lines += nextLine()
+                frames += nextFrame(fileName = SPEC_FILE)
                 shouldReturnTest(expected = 999, input1 = 1, input2 = 1, input3 = 1) { a, b, c -> a + b + c }
-                lines += nextLine()
+                frames += nextFrame(fileName = SPEC_FILE)
                 shouldReturnTest(
                     expected = 999,
                     input1 = 1,
@@ -161,7 +161,7 @@ class ReturnTestSpec : BehaviorSpec({
                     input3 = 1,
                     input4 = 1,
                 ) { a, b, c, d -> a + b + c + d }
-                lines += nextLine()
+                frames += nextFrame(fileName = SPEC_FILE)
                 shouldReturnTest(
                     expected = 999,
                     input1 = 1,
@@ -170,7 +170,7 @@ class ReturnTestSpec : BehaviorSpec({
                     input4 = 1,
                     input5 = 1,
                 ) { a, b, c, d, e -> a + b + c + d + e }
-                lines += nextLine()
+                frames += nextFrame(fileName = SPEC_FILE)
                 shouldReturnTest(
                     expected = 999,
                     input1 = 1,
@@ -180,7 +180,7 @@ class ReturnTestSpec : BehaviorSpec({
                     input5 = 1,
                     input6 = 1,
                 ) { a, b, c, d, e, f -> a + b + c + d + e + f }
-                lines += nextLine()
+                frames += nextFrame(fileName = SPEC_FILE)
                 shouldReturnTest(
                     expected = 999,
                     input1 = 1,
@@ -191,7 +191,7 @@ class ReturnTestSpec : BehaviorSpec({
                     input6 = 1,
                     input7 = 1,
                 ) { a, b, c, d, e, f, g -> a + b + c + d + e + f + g }
-                lines += nextLine()
+                frames += nextFrame(fileName = SPEC_FILE)
                 shouldReturnTest(
                     expected = 999,
                     input1 = 1,
@@ -206,31 +206,31 @@ class ReturnTestSpec : BehaviorSpec({
             }
 
             then {
-                run.tests.map { test -> test.firstFrame() } shouldBe lines.map { line -> "$SPEC_FILE:$line" }
+                run.getChildFirstFrames(path = emptyList()) shouldBe frames
             }
         }
     }
 
     given(name = "падение в контейнере, 0–8 входов: первый кадр стека — файл спеки и строка вызова") {
-        val lines = mutableListOf<Int>()
+        val frames = mutableListOf<String>()
 
         `when` {
             val run = runBehaviorSpec {
                 Given(name = "g") {
-                    lines += nextLine()
+                    frames += nextFrame(fileName = SPEC_FILE)
                     shouldReturnTest(expected = 999) { 0 }
-                    lines += nextLine()
+                    frames += nextFrame(fileName = SPEC_FILE)
                     shouldReturnTest(expected = 999, input = 1) { a -> a }
-                    lines += nextLine()
+                    frames += nextFrame(fileName = SPEC_FILE)
                     shouldReturnTest(expected = 999, input1 = 1, input2 = 1) { a, b -> a + b }
-                    lines += nextLine()
+                    frames += nextFrame(fileName = SPEC_FILE)
                     shouldReturnTest(
                         expected = 999,
                         input1 = 1,
                         input2 = 1,
                         input3 = 1,
                     ) { a, b, c -> a + b + c }
-                    lines += nextLine()
+                    frames += nextFrame(fileName = SPEC_FILE)
                     shouldReturnTest(
                         expected = 999,
                         input1 = 1,
@@ -238,7 +238,7 @@ class ReturnTestSpec : BehaviorSpec({
                         input3 = 1,
                         input4 = 1,
                     ) { a, b, c, d -> a + b + c + d }
-                    lines += nextLine()
+                    frames += nextFrame(fileName = SPEC_FILE)
                     shouldReturnTest(
                         expected = 999,
                         input1 = 1,
@@ -247,7 +247,7 @@ class ReturnTestSpec : BehaviorSpec({
                         input4 = 1,
                         input5 = 1,
                     ) { a, b, c, d, e -> a + b + c + d + e }
-                    lines += nextLine()
+                    frames += nextFrame(fileName = SPEC_FILE)
                     shouldReturnTest(
                         expected = 999,
                         input1 = 1,
@@ -257,7 +257,7 @@ class ReturnTestSpec : BehaviorSpec({
                         input5 = 1,
                         input6 = 1,
                     ) { a, b, c, d, e, f -> a + b + c + d + e + f }
-                    lines += nextLine()
+                    frames += nextFrame(fileName = SPEC_FILE)
                     shouldReturnTest(
                         expected = 999,
                         input1 = 1,
@@ -268,7 +268,7 @@ class ReturnTestSpec : BehaviorSpec({
                         input6 = 1,
                         input7 = 1,
                     ) { a, b, c, d, e, f, g -> a + b + c + d + e + f + g }
-                    lines += nextLine()
+                    frames += nextFrame(fileName = SPEC_FILE)
                     shouldReturnTest(
                         expected = 999,
                         input1 = 1,
@@ -284,46 +284,42 @@ class ReturnTestSpec : BehaviorSpec({
             }
 
             then {
-                run.childrenOf(path = listOf(element = "g")).map { test -> test.firstFrame() } shouldBe
-                    lines.map { line -> "$SPEC_FILE:$line" }
+                run.getChildFirstFrames(path = listOf(element = "g")) shouldBe frames
             }
         }
     }
 
     given(name = "своя проверка и другое исключение в блоке: первой идёт настоящая строка в блоке") {
-        val lines = mutableListOf<Int>()
+        val frames = mutableListOf<String>()
 
         `when` {
             val run = runBehaviorSpec {
                 shouldReturnTest(expected = 0, options = TestOptions(name = "проверка в корне")) {
-                    lines += nextLine()
+                    frames += nextFrame(fileName = SPEC_FILE)
                     1 shouldBe 2
                     0
                 }
                 shouldReturnTest(expected = 0, options = TestOptions(name = "исключение в корне")) {
-                    lines += nextLine()
+                    frames += nextFrame(fileName = SPEC_FILE)
                     error(message = "x")
                 }
                 Given(name = "g") {
                     shouldReturnTest(expected = 0, options = TestOptions(name = "проверка в контейнере")) {
-                        lines += nextLine()
+                        frames += nextFrame(fileName = SPEC_FILE)
                         1 shouldBe 2
                         0
                     }
                     shouldReturnTest(expected = 0, options = TestOptions(name = "исключение в контейнере")) {
-                        lines += nextLine()
+                        frames += nextFrame(fileName = SPEC_FILE)
                         error(message = "x")
                     }
                 }
             }
 
             then {
-                val tests = run.tests.filter { test -> test.type == TestType.Test }
-                tests.map { test -> test.result.isErrorOrFailure } shouldBe List(size = 4) { true }
-                tests.map { test -> test.firstFrame() } shouldBe lines.map { line -> "$SPEC_FILE:$line" }
+                run.getLeafFailures() shouldBe listOf(true, true, true, true)
+                run.getLeafFirstFrames() shouldBe frames
             }
         }
     }
 })
-
-private const val SPEC_FILE = "ReturnTestSpec.kt"
