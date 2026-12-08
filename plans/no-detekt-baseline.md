@@ -234,7 +234,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 12: помощники стека и значения для показа — по файлам
   - [x] Задача 13: `TestReportSpec`
   - [x] Задача 14: `ReturnTestSpec`
-  - [ ] Задача 15: `ShouldReturnTestContainerExtSpec`
+  - [x] Задача 15: `ShouldReturnTestContainerExtSpec`
   - [ ] Задача 16: `ShouldReturnTestOptionsSpec`
   - [ ] Задача 17: `ShouldReturnTestExtSpec` — корень
   - [ ] Приёмка
@@ -1239,9 +1239,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldReturnTestContainerExtSpecData.kt` — имена по умолчанию литералом
 - Изменить: `ShouldReturnTestExtSpec.kt` — девять тестов, `DEFAULT_NAMES`, `allForms` удалены
 
-- [ ] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (9 + 13) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до переноса — 22 теста.
-- [ ] 3. Минимальный код. `ShouldReturnTestContainerExtSpecData.kt`:
+- [x] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (9 + 13) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до переноса — 22 теста.
+- [x] 3. Минимальный код. `ShouldReturnTestContainerExtSpecData.kt`:
   ```kotlin
   package io.github.nakulov.kotestkit
 
@@ -1275,9 +1275,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   }
   ```
   Вызовы `allForms { TestOptions("$it") }` → `allForms { index -> TestOptions(name = "$index") }`. Тесты — по шаблону.
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestContainerExtSpec*' --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`, 9 + 13.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `ShouldReturnTestContainerExtSpec`, `ShouldReturnTestContainerExtSpecData` — `grep -c` → `0`; `LargeClass` нет; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «ShouldReturnTestContainerExtSpec на BehaviorSpec».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestContainerExtSpec*' --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`, 9 + 13.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `ShouldReturnTestContainerExtSpec`, `ShouldReturnTestContainerExtSpecData` — `grep -c` → `0`; `LargeClass` нет; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «ShouldReturnTestContainerExtSpec на BehaviorSpec».
 
 ### Задача 16: `ShouldReturnTestOptionsSpec`
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldReturnTestOptionsSpec.kt` — пять тестов опций

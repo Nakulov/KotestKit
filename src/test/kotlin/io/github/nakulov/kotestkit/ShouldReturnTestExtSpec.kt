@@ -1,26 +1,15 @@
 package io.github.nakulov.kotestkit
 
-import io.github.nakulov.kotestkit.testing.BEHAVIOR_CONTAINERS
-import io.github.nakulov.kotestkit.testing.inEachContainer
 import io.github.nakulov.kotestkit.testing.runBehaviorSpec
-import io.github.nakulov.kotestkit.testing.runDescribeSpec
-import io.github.nakulov.kotestkit.testing.runExpectSpec
-import io.github.nakulov.kotestkit.testing.runFeatureSpec
-import io.github.nakulov.kotestkit.testing.runFreeSpec
-import io.github.nakulov.kotestkit.testing.runFunSpec
-import io.github.nakulov.kotestkit.testing.runShouldSpec
 import io.github.nakulov.kotestkit.testing.runStringSpec
-import io.github.nakulov.kotestkit.testing.runWordSpec
 import io.kotest.core.NamedTag
 import io.kotest.core.extensions.TestCaseExtension
 import io.kotest.core.spec.style.StringSpec
-import io.kotest.core.spec.style.scopes.ContainerScope
 import io.kotest.core.test.Enabled
 import io.kotest.core.test.EnabledIf
 import io.kotest.core.test.EnabledOrReasonIf
 import io.kotest.core.test.TestCase
 import io.kotest.core.test.TestCaseSeverityLevel
-import io.kotest.core.test.TestType
 import io.kotest.core.test.config.TestConfig
 import io.kotest.engine.test.TestResult
 import io.kotest.matchers.doubles.plusOrMinus
@@ -225,124 +214,6 @@ class ShouldReturnTestExtSpec : StringSpec({
         run.tests.last().result.isFailure shouldBe true
     }
 
-    "контейнеры BehaviorSpec, 0–8 входов: каждый вызов создаёт один успешный конечный тест" {
-        val run = runBehaviorSpec {
-            inEachContainer { allForms() }
-        }
-
-        BEHAVIOR_CONTAINERS.forEach { path ->
-            val tests = run.childrenOf(path)
-            tests.map { it.name } shouldBe DEFAULT_NAMES
-            tests.map { it.result.isSuccess } shouldBe List(9) { true }
-            tests.map { it.type } shouldBe List(9) { TestType.Test }
-            tests.map { it.prefix } shouldBe List(9) { null }
-        }
-    }
-
-    "контейнер, 0–8 входов: options.name заменяет имя" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                allForms { TestOptions("$it") }
-            }
-        }
-
-        run.childrenOf(listOf("g")).map { it.name } shouldBe List(9) { "$it" }
-    }
-
-    "контейнер, 0–8 входов: тест падает при неверном ожидании" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldReturnTest(999) { 0 }
-                shouldReturnTest(999, 1) { a -> a }
-                shouldReturnTest(999, 1, 1) { a, b -> a + b }
-                shouldReturnTest(999, 1, 1, 1) { a, b, c -> a + b + c }
-                shouldReturnTest(999, 1, 1, 1, 1) { a, b, c, d -> a + b + c + d }
-                shouldReturnTest(999, 1, 1, 1, 1, 1) { a, b, c, d, e -> a + b + c + d + e }
-                shouldReturnTest(999, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f -> a + b + c + d + e + f }
-                shouldReturnTest(999, 1, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f, g -> a + b + c + d + e + f + g }
-                shouldReturnTest(999, 1, 1, 1, 1, 1, 1, 1, 1) { a, b, c, d, e, f, g, h -> a + b + c + d + e + f + g + h }
-            }
-        }
-
-        run.childrenOf(listOf("g")).map { it.result.isFailure } shouldBe List(9) { true }
-    }
-
-    "контейнер, 0 и 1 вход: testCase в блоке — сам тест, а не контейнер" {
-        val names = mutableListOf<String>()
-
-        val run = runFunSpec {
-            context("c") {
-                shouldReturnTest(0) {
-                    names += testCase.name.name
-                    0
-                }
-                shouldReturnTest(1, 1) { a ->
-                    names += testCase.name.name
-                    a
-                }
-            }
-        }
-
-        run.childrenOf(listOf("c")).map { it.result.isSuccess } shouldBe listOf(true, true)
-        names shouldBe listOf("expected 0", "1 -> 1")
-    }
-
-    "контейнер: падение проверки не отменяет следующую" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldReturnTest(999, options = TestOptions("упавшая")) { 0 }
-                shouldReturnTest(0, options = TestOptions("следующая")) { 0 }
-            }
-        }
-
-        val tests = run.childrenOf(listOf("g"))
-        tests.map { it.name } shouldBe listOf("упавшая", "следующая")
-        tests.map { it.result.isFailure } shouldBe listOf(true, false)
-        tests.map { it.result.isSuccess } shouldBe listOf(false, true)
-    }
-
-    "контейнер: enabled = false отключает тест" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldReturnTest(999, options = TestOptions(config = TestConfig(enabled = false))) { 0 }
-            }
-        }
-
-        val test = run.childrenOf(listOf("g")).single()
-        test.config?.enabled shouldBe false
-        test.result.isIgnored shouldBe true
-    }
-
-    "контейнер: blockingTest доходит до Kotest" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldReturnTest(0, options = TestOptions(config = TestConfig(blockingTest = true))) { 0 }
-            }
-        }
-
-        run.childrenOf(listOf("g")).single().config?.blockingTest shouldBe true
-    }
-
-    "контейнер любого стиля: вызов создаёт один успешный конечный тест" {
-        val runs = listOf(
-            runFunSpec { context("c") { shouldReturnTest(0) { 0 } } },
-            runDescribeSpec { describe("c") { shouldReturnTest(0) { 0 } } },
-            runFreeSpec { "c" - { shouldReturnTest(0) { 0 } } },
-            runWordSpec { "c" should { shouldReturnTest(0) { 0 } } },
-            runShouldSpec { context("c") { shouldReturnTest(0) { 0 } } },
-            runExpectSpec { context("c") { shouldReturnTest(0) { 0 } } },
-            runFeatureSpec { feature("c") { shouldReturnTest(0) { 0 } } },
-        )
-
-        runs.forEach { run ->
-            val test = run.childrenOf(listOf("c")).single()
-            test.name shouldBe "expected 0"
-            test.result.isSuccess shouldBe true
-            test.type shouldBe TestType.Test
-            test.prefix shouldBe null
-        }
-    }
-
     "явные типы и null в ожидании компилируются и работают" {
         val run = runStringSpec {
             shouldReturnTest<Int, String>(1, "a") { it.length }
@@ -353,46 +224,4 @@ class ShouldReturnTestExtSpec : StringSpec({
         run.tests.map { it.name } shouldBe listOf("\"a\" -> 1", "\"b\" -> <null>", "\"c\" -> <null>")
         run.tests.map { it.result.isSuccess } shouldBe List(3) { true }
     }
-
-    "контейнер: явные типы и null в ожидании компилируются и работают" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldReturnTest<Int, String>(1, "a") { it.length }
-                shouldReturnTest(null, "b") { _ -> null }
-            }
-        }
-
-        run.childrenOf(listOf("g")).map { it.result.isSuccess } shouldBe listOf(true, true)
-    }
 })
-
-private val DEFAULT_NAMES = listOf(
-    "expected <empty string>",
-    "\"1\" -> \"1\"",
-    "(\"1\", \"2\") -> \"12\"",
-    "(\"1\", \"2\", \"3\") -> \"123\"",
-    "(\"1\", \"2\", \"3\", \"4\") -> \"1234\"",
-    "(\"1\", \"2\", \"3\", \"4\", \"5\") -> \"12345\"",
-    "(\"1\", \"2\", \"3\", \"4\", \"5\", \"6\") -> \"123456\"",
-    "(\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\") -> \"1234567\"",
-    "(\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\") -> \"12345678\"",
-)
-
-/** Все формы с 0–8 входами: конкатенация в ожидании заодно проверяет порядок входов. */
-private suspend fun ContainerScope.allForms(options: (Int) -> TestOptions = { TestOptions() }) {
-    shouldReturnTest("", options = options(0)) { "" }
-    shouldReturnTest("1", "1", options = options(1)) { a -> a }
-    shouldReturnTest("12", "1", "2", options = options(2)) { a, b -> a + b }
-    shouldReturnTest("123", "1", "2", "3", options = options(3)) { a, b, c -> a + b + c }
-    shouldReturnTest("1234", "1", "2", "3", "4", options = options(4)) { a, b, c, d -> a + b + c + d }
-    shouldReturnTest("12345", "1", "2", "3", "4", "5", options = options(5)) { a, b, c, d, e -> a + b + c + d + e }
-    shouldReturnTest("123456", "1", "2", "3", "4", "5", "6", options = options(6)) { a, b, c, d, e, f ->
-        a + b + c + d + e + f
-    }
-    shouldReturnTest("1234567", "1", "2", "3", "4", "5", "6", "7", options = options(7)) { a, b, c, d, e, f, g ->
-        a + b + c + d + e + f + g
-    }
-    shouldReturnTest("12345678", "1", "2", "3", "4", "5", "6", "7", "8", options = options(8)) { a, b, c, d, e, f, g, h ->
-        a + b + c + d + e + f + g + h
-    }
-}
