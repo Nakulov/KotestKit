@@ -1,7 +1,6 @@
 package io.github.nakulov.kotestkit
 
 import io.github.nakulov.kotestkit.testing.BEHAVIOR_CONTAINERS
-import io.github.nakulov.kotestkit.testing.RanTest
 import io.github.nakulov.kotestkit.testing.inEachContainer
 import io.github.nakulov.kotestkit.testing.runBehaviorSpec
 import io.github.nakulov.kotestkit.testing.runDescribeSpec
@@ -425,10 +424,10 @@ class ShouldReturnTestExtSpec : StringSpec({
             "abc" to "\"abc\"",
             3 to "3",
             Color.RED to "RED",
-            User(1) to "User(id=1)",
+            User(id = 1) to "User(id=1)",
             listOf(1, 2) to "[1, 2]",
             Repo() to "Repo",
-            Holder(Repo()) to "Holder(repo=Repo)",
+            Holder(repo = Repo()) to "Holder(repo=Repo)",
             listOf(Repo()) to "[Repo]",
             object {} to "<anonymous>",
             lambda to "<lambda>",
@@ -596,29 +595,7 @@ class ShouldReturnTestExtSpec : StringSpec({
 
 private const val SPEC_FILE = "ShouldReturnTestExtSpec.kt"
 
-private enum class Color { RED }
-
-private data class User(val id: Int)
-
-private class Repo
-
-private data class Holder(val repo: Repo)
-
-private class ThrowingToString {
-    override fun toString(): String = error("x")
-}
-
-private class CyclicToString {
-    override fun toString(): String = "$this"
-}
-
 private fun same(value: Int): Int = value
-
-/** Номер строки, следующей за вызовом. Кадры: сама функция, её синтетический `access$`, вызвавшая лямбда. */
-private fun nextLine(): Int = Throwable().stackTrace[2].lineNumber + 1
-
-private fun RanTest.firstFrame(): String? =
-    result.errorOrNull?.stackTrace?.first()?.let { "${it.fileName}:${it.lineNumber}" }
 
 private val DEFAULT_NAMES = listOf(
     "expected <empty string>",

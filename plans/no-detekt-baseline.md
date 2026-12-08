@@ -229,7 +229,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 11: бейзлайн main serialization удалён
   - [x] Приёмка
 - PR 3: спеки `shouldReturnTest` на `BehaviorSpec`
-  - [ ] Задача 12: помощники стека и значения для показа — по файлам
+  - [x] Задача 12: помощники стека и значения для показа — по файлам
   - [ ] Задача 13: `TestReportSpec`
   - [ ] Задача 14: `ReturnTestSpec`
   - [ ] Задача 15: `ShouldReturnTestContainerExtSpec`
@@ -1136,7 +1136,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/Color.kt`, `User.kt`, `Repo.kt`, `Holder.kt`, `ThrowingToString.kt`, `CyclicToString.kt` — классы из конца `ShouldReturnTestExtSpec.kt`
 - Изменить: `ShouldReturnTestExtSpec.kt`, `ShouldThrowTestExtSpec.kt` — закрытые `nextLine`, `firstFrame` и классы удалены
 
-- [ ] 1. Падающий тест: красная проверка — существующие тесты места вызова «падение в корне, 0–8 входов…», «падение в контейнере…», «своя проверка и другое исключение в блоке…» (`ShouldReturnTestExtSpec`), «брошен другой тип, блок в одну строку…», «блок бросил AssertionError…» (`ShouldThrowTestExtSpec`). Перенести `nextLine` как есть (индекс `[2]`):
+- [x] 1. Падающий тест: красная проверка — существующие тесты места вызова «падение в корне, 0–8 входов…», «падение в контейнере…», «своя проверка и другое исключение в блоке…» (`ShouldReturnTestExtSpec`), «брошен другой тип, блок в одну строку…», «блок бросил AssertionError…» (`ShouldThrowTestExtSpec`). Перенести `nextLine` как есть (индекс `[2]`):
   ```kotlin
   // NextLine.kt
   package io.github.nakulov.kotestkit
@@ -1200,15 +1200,15 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   }
   ```
   В `ShouldReturnTestExtSpec.kt` `User(1)` → `User(id = 1)`, `Holder(Repo())` → `Holder(repo = Repo())` (KT-CLASS-8).
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*' --tests '*ShouldThrowTestExtSpec*'` — падает (предполагаю): тесты места вызова ждут `…Spec.kt:N`, получают другую строку — у `internal` функции из другого файла нет синтетического `access$nextLine`, кадр `[2]` — не лямбда спеки.
-- [ ] 3. Минимальный код: в `NextLine.kt` индекс `[1]` и KDoc «Кадры: сама функция, вызвавшая лямбда»:
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*' --tests '*ShouldThrowTestExtSpec*'` — падает (предполагаю): тесты места вызова ждут `…Spec.kt:N`, получают другую строку — у `internal` функции из другого файла нет синтетического `access$nextLine`, кадр `[2]` — не лямбда спеки.
+- [x] 3. Минимальный код: в `NextLine.kt` индекс `[1]` и KDoc «Кадры: сама функция, вызвавшая лямбда»:
   ```kotlin
   internal fun nextLine(): Int = Throwable(/* message = */ "x").stackTrace[1].lineNumber + 1
   ```
   Если на шаге 2 тесты зелёные — индекс `[2]` верен, шаг 3 отмечается «не понадобился» (⚠️ не нужен), KDoc описывает три кадра.
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*' --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 33 + 24.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `NextLine`, `FirstFrame`, `Color`, `User`, `Repo`, `Holder`, `ThrowingToString`, `CyclicToString` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «Помощники стека и значения для показа — по своим файлам».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*' --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 33 + 24.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `NextLine`, `FirstFrame`, `Color`, `User`, `Repo`, `Holder`, `ThrowingToString`, `CyclicToString` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «Помощники стека и значения для показа — по своим файлам».
 
 ### Задача 13: `TestReportSpec`
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/TestReportSpec.kt` — три теста `TestReportSpec` из таблицы; закрытая `fun same(value: Int): Int = value` переезжает сюда (её ссылка `::same` — проверяемое значение, не вызов чужой функции)
