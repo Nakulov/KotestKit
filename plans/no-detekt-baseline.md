@@ -214,7 +214,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: публичный API ядра без находок detekt
-  - [ ] Задача 1: `shouldReturnTest` — по файлам получателя
+  - [x] Задача 1: `shouldReturnTest` — по файлам получателя
   - [ ] Задача 2: `withGivens` — заглушки в отдельный файл
   - [ ] Задача 3: `shouldThrow*Test` — по файлам получателя
   - [ ] Задача 4: `Case`, `case`, `` `when` `` — согласованные подавления
@@ -274,7 +274,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `src/main/kotlin/io/github/nakulov/kotestkit/ShouldReturnTestForbiddenExt.kt` — заглушки
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/TestReport.kt:9-13` — фасады в `LIBRARY_CLASSES`
 
-- [ ] 1. Падающий тест: нового теста нет — красная проверка существующая: тесты `ShouldReturnTestExtSpec` «падение в корне, 0–8 входов: первый кадр стека — файл спеки и строка вызова» и «падение в контейнере, 0–8 входов: …» ловят устаревший `LIBRARY_CLASSES`. Перенести код по файлам (код шага 3, кроме `TestReport.kt`).
+- [x] 1. Падающий тест: нового теста нет — красная проверка существующая: тесты `ShouldReturnTestExtSpec` «падение в корне, 0–8 входов: первый кадр стека — файл спеки и строка вызова» и «падение в контейнере, 0–8 входов: …» ловят устаревший `LIBRARY_CLASSES`. Перенести код по файлам (код шага 3, кроме `TestReport.kt`).
   `ReturnTest.kt`:
   ```kotlin
   package io.github.nakulov.kotestkit
@@ -408,8 +408,8 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   ): Unit = error(message = "unreachable")
   ```
   1–2 входа — так же; 3–8 входов — `@Suppress("UnusedParameter", "LongParameterList")` и комментарий заглушки с 6+ параметрами («Технические детали»).
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — падает: два теста места вызова, первый кадр `ReturnTest.kt:<строка>` или `ShouldReturnTestContainerExt.kt:<строка>` вместо `ShouldReturnTestExtSpec.kt:<строка>`.
-- [ ] 3. Минимальный код: фасады в `TestReport.kt:9-13`:
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — падает: два теста места вызова, первый кадр `ReturnTest.kt:<строка>` или `ShouldReturnTestContainerExt.kt:<строка>` вместо `ShouldReturnTestExtSpec.kt:<строка>`.
+- [x] 3. Минимальный код: фасады в `TestReport.kt:9-13`:
   ```kotlin
   /** Классы библиотеки на пути от вызова до регистрации. Сравниваются точно: спеки лежат в тех же пакетах. */
   private val LIBRARY_CLASSES = setOf(
@@ -419,9 +419,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       "io.github.nakulov.kotestkit.ShouldReturnTestContainerExtKt",
   )
   ```
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `ReturnTest`, `ShouldReturnTestExt`, `ShouldReturnTestContainerExt`, `ShouldReturnTestForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «shouldReturnTest разнесён по файлам получателя».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `ReturnTest`, `ShouldReturnTestExt`, `ShouldReturnTestContainerExt`, `ShouldReturnTestForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «shouldReturnTest разнесён по файлам получателя».
 
 ### Задача 2: `withGivens` — заглушки в отдельный файл
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/GivenExt.kt` — только 8 рабочих перегрузок
