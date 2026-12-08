@@ -423,6 +423,3 @@ class ShouldThrowTestExtSpec : StringSpec({
 })
 
 private const val SPEC_FILE = "ShouldThrowTestExtSpec.kt"
-
-/** Номер строки, следующей за вызовом. Кадры: сама функция, её синтетический `access$`, вызвавшая лямбда. */
-private fun nextLine(): Int = Throwable().stackTrace[2].lineNumber + 1
