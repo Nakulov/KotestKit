@@ -220,7 +220,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 4: `Case`, `case`, `` `when` `` — согласованные подавления
   - [x] Задача 5: `TestReport` — стек через `StackWalker`
   - [x] Задача 6: бейзлайн main ядра удалён
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: API serialization без находок detekt
   - [ ] Задача 7: `JsonTestScope` — подавления, именованные аргументы
   - [ ] Задача 8: `JsonTest` — подавления, именованные литералы
@@ -709,10 +709,10 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - [x] 6. Коммит — «Бейзлайн main ядра удалён».
 
 ### Приёмка
-- [ ] Публичный API ядра прежний: `./gradlew :test` зелёный без правки тестов; smoke зелёный («Технические детали»)
-- [ ] Крайние случаи: место вызова в корне и в контейнере ведёт к строке спеки (тесты места вызова `ShouldReturnTestExtSpec`)
-- [ ] `@Suppress` в PR — только из списка: `grep -rn '@Suppress' src/main` — заглушки, перегрузки, `Case2`…`Case8`, `` `when` ``
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Публичный API ядра прежний: `./gradlew :test` зелёный без правки тестов; smoke зелёный («Технические детали»)
+- [x] Крайние случаи: место вызова в корне и в контейнере ведёт к строке спеки (тесты места вызова `ShouldReturnTestExtSpec`)
+- [x] `@Suppress` в PR — только из списка: `grep -rn '@Suppress' src/main` — заглушки, перегрузки, `Case2`…`Case8`, `` `when` ``
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 2: API serialization без находок detekt
 **Объём:** `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/` — `JsonTestScope.kt`, `JsonTest.kt`, `CallSite.kt`, `WithJson.kt`, `DefaultTestJson.kt`; `serialization/detekt-baseline-main.xml` (удаляется); ≈ 6 файлов.
