@@ -2,46 +2,11 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>FinalNewline:BehaviorSpecExt.kt:io.github.nakulov.kotestkit.BehaviorSpecExt.kt</ID>
-    <ID>FinalNewline:Case.kt:io.github.nakulov.kotestkit.Case.kt</ID>
-    <ID>FinalNewline:CaseExt.kt:io.github.nakulov.kotestkit.CaseExt.kt</ID>
-    <ID>FunctionNaming:BehaviorSpecExt.kt:suspend fun BehaviorSpecGivenContainerScope.`when`</ID>
-    <ID>FunctionSignature:BehaviorSpecExt.kt:suspend fun BehaviorSpecGivenContainerScope.`when`</ID>
-    <ID>FunctionSignature:BehaviorSpecExt.kt:suspend fun BehaviorSpecWhenContainerScope.then</ID>
-    <ID>FunctionSignature:CaseExt.kt:fun &lt;A1, A2&gt; case: Case2&lt;A1, A2&gt;</ID>
-    <ID>FunctionSignature:CaseExt.kt:fun &lt;A1&gt; case: Case1&lt;A1&gt;</ID>
-    <ID>LongParameterList:CaseExt.kt:fun &lt;A1, A2, A3, A4, A5, A6, A7, A8&gt; case: Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;</ID>
-    <ID>LongParameterList:CaseExt.kt:fun &lt;A1, A2, A3, A4, A5, A6, A7&gt; case: Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;</ID>
-    <ID>LongParameterList:CaseExt.kt:fun &lt;A1, A2, A3, A4, A5, A6&gt; case: Case6&lt;A1, A2, A3, A4, A5, A6&gt;</ID>
-    <ID>NamedArguments:CaseExt.kt:Case4(arg1, arg2, arg3, arg4)</ID>
-    <ID>NamedArguments:CaseExt.kt:Case5(arg1, arg2, arg3, arg4, arg5)</ID>
-    <ID>NamedArguments:CaseExt.kt:Case6(arg1, arg2, arg3, arg4, arg5, arg6)</ID>
-    <ID>NamedArguments:CaseExt.kt:Case7(arg1, arg2, arg3, arg4, arg5, arg6, arg7)</ID>
-    <ID>NamedArguments:CaseExt.kt:Case8(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)</ID>
-    <ID>NamedLiteralArgument:BehaviorSpecExt.kt:"call test class"</ID>
-    <ID>NamedLiteralArgument:BehaviorSpecExt.kt:"should verify result"</ID>
     <ID>NamedLiteralArgument:TestReport.kt:"""\b(?:[a-z_]\w*\.)+([A-Z][\w$]*)(?:/0x[0-9a-f]+)?@[0-9a-f]+\b"""</ID>
     <ID>NamedLiteralArgument:TestReport.kt:'$'</ID>
-    <ID>NewLineAtEndOfFile:BehaviorSpecExt.kt:io.github.nakulov.kotestkit.BehaviorSpecExt.kt</ID>
-    <ID>NewLineAtEndOfFile:Case.kt:io.github.nakulov.kotestkit.Case.kt</ID>
-    <ID>NewLineAtEndOfFile:CaseExt.kt:io.github.nakulov.kotestkit.CaseExt.kt</ID>
     <ID>NoImplicitIt:TestReport.kt:{ it.className.substringBefore('$') !in LIBRARY_CLASSES }</ID>
     <ID>NoImplicitIt:TestReport.kt:{ it::class.simpleName }</ID>
     <ID>NoImplicitIt:TestReport.kt:{ shortClassName(it.groupValues[1]) }</ID>
-    <ID>OneClassPerFile:Case.kt:Case2&lt;A1, A2&gt;</ID>
-    <ID>OneClassPerFile:Case.kt:Case3&lt;A1, A2, A3&gt;</ID>
-    <ID>OneClassPerFile:Case.kt:Case4&lt;A1, A2, A3, A4&gt;</ID>
-    <ID>OneClassPerFile:Case.kt:Case5&lt;A1, A2, A3, A4, A5&gt;</ID>
-    <ID>OneClassPerFile:Case.kt:Case6&lt;A1, A2, A3, A4, A5, A6&gt;</ID>
-    <ID>OneClassPerFile:Case.kt:Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;</ID>
-    <ID>OneClassPerFile:Case.kt:Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:TestReport.kt:Throwable()</ID>
-    <ID>TrailingCommaOnDeclarationSite:BehaviorSpecExt.kt:( test: suspend BehaviorSpecWhenContainerScope.() -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:BehaviorSpecExt.kt:( test: suspend TestScope.() -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:Case.kt:Case1$( val arg1: A1 )</ID>
-    <ID>TrailingCommaOnDeclarationSite:Case.kt:Case5$( val arg1: A1, val arg2: A2, val arg3: A3, val arg4: A4, val arg5: A5 )</ID>
-    <ID>TrailingCommaOnDeclarationSite:CaseExt.kt:( arg1: A1 )</ID>
-    <ID>TrailingCommaOnDeclarationSite:CaseExt.kt:( arg1: A1, arg2: A2 )</ID>
-    <ID>TrailingCommaOnDeclarationSite:CaseExt.kt:( arg1: A1, arg2: A2, arg3: A3 )</ID>
   </CurrentIssues>
 </SmellBaseline>

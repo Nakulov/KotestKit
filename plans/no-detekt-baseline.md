@@ -217,7 +217,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 1: `shouldReturnTest` — по файлам получателя
   - [x] Задача 2: `withGivens` — заглушки в отдельный файл
   - [x] Задача 3: `shouldThrow*Test` — по файлам получателя
-  - [ ] Задача 4: `Case`, `case`, `` `when` `` — согласованные подавления
+  - [x] Задача 4: `Case`, `case`, `` `when` `` — согласованные подавления
   - [ ] Задача 5: `TestReport` — стек через `StackWalker`
   - [ ] Задача 6: бейзлайн main ядра удалён
   - [ ] Приёмка
@@ -562,9 +562,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/CaseExt.kt` — подавления, именованные аргументы, сигнатуры по KT-FMT-10
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/BehaviorSpecExt.kt` — подавление, именованные литералы
 
-- [ ] 1. Падающий тест: не применим — подавления и форма без поведения; проверка — существующие `GivenExtSpec` (`case` 1–8) и полный `:test` (`` `when` ``, `then`).
-- [ ] 2. Запустить `./gradlew :test` до правки — `BUILD SUCCESSFUL`.
-- [ ] 3. Минимальный код. `Case.kt`:
+- [x] 1. Падающий тест: не применим — подавления и форма без поведения; проверка — существующие `GivenExtSpec` (`case` 1–8) и полный `:test` (`` `when` ``, `then`).
+- [x] 2. Запустить `./gradlew :test` до правки — `BUILD SUCCESSFUL`.
+- [x] 3. Минимальный код. `Case.kt`:
   ```kotlin
   package io.github.nakulov.kotestkit
 
@@ -644,9 +644,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       Then(name = "should verify result", test)
   }
   ```
-- [ ] 4. Запустить `./gradlew :test` — `BUILD SUCCESSFUL`.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `Case`, `CaseExt`, `BehaviorSpecExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «Case, case и when — согласованные подавления».
+- [x] 4. Запустить `./gradlew :test` — `BUILD SUCCESSFUL`.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `Case`, `CaseExt`, `BehaviorSpecExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «Case, case и when — согласованные подавления».
 
 ### Задача 5: `TestReport` — стек через `StackWalker`
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/TestReport.kt:7`, `:16-41` — `StackWalker`, именованные литералы, имена параметров лямбд
