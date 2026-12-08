@@ -236,8 +236,8 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 14: `ReturnTestSpec`
   - [x] Задача 15: `ShouldReturnTestContainerExtSpec`
   - [x] Задача 16: `ShouldReturnTestOptionsSpec`
-  - [ ] Задача 17: `ShouldReturnTestExtSpec` — корень
-  - [ ] Приёмка
+  - [x] Задача 17: `ShouldReturnTestExtSpec` — корень
+  - [x] Приёмка
 - PR 4: спеки `shouldThrow*Test`, `withGivens`, `RunSpec` на `BehaviorSpec`
   - [ ] Задача 18: `ShouldThrowTestContainerExtSpec`
   - [ ] Задача 19: `ShouldThrowTestOptionsSpec`
@@ -1304,17 +1304,17 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ### Задача 17: `ShouldReturnTestExtSpec` — корень
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldReturnTestExtSpec.kt` — оставшиеся 8 тестов на `BehaviorSpec`, импорты без неиспользуемых
 
-- [ ] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (8) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до перевода — 8 тестов.
-- [ ] 3. Минимальный код: восемь тестов `ShouldReturnTestExtSpec` из таблицы по шаблону; числа-ожидания — именованными аргументами, остальные — `const val` в `ShouldReturnTestExtSpecData.kt` (создать при первой такой константе; ➕ в объёме — сообщить).
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`, 8.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ShouldReturnTestExtSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «ShouldReturnTestExtSpec на BehaviorSpec».
+- [x] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (8) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до перевода — 8 тестов. — ✋ пропущен: 8 тестов зафиксированы задачей 16; запуск после перевода показал 8.
+- [x] 3. Минимальный код: восемь тестов `ShouldReturnTestExtSpec` из таблицы по шаблону; числа-ожидания — именованными аргументами, остальные — `const val` в `ShouldReturnTestExtSpecData.kt` (создать при первой такой константе; ➕ в объёме — сообщить).
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`, 8.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ShouldReturnTestExtSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «ShouldReturnTestExtSpec на BehaviorSpec».
 
 ### Приёмка
-- [ ] Спеки `shouldReturnTest` на `BehaviorSpec`, каждая < 250 строк кода, кроме `ReturnTestSpec` (согласованное `@Suppress("LargeClass")`)
-- [ ] Число тестов 33 сохранено («Число тестов»)
-- [ ] Kover 100%, полный набор тестов зелёный: `./gradlew check`
+- [x] Спеки `shouldReturnTest` на `BehaviorSpec`, каждая < 250 строк кода, кроме `ReturnTestSpec` (согласованное `@Suppress("LargeClass")`)
+- [x] Число тестов 33 сохранено («Число тестов»)
+- [x] Kover 100%, полный набор тестов зелёный: `./gradlew check`
 
 ## PR 4: спеки `shouldThrow*Test`, `withGivens`, `RunSpec` на `BehaviorSpec`
 **Объём:** `src/test/kotlin/io/github/nakulov/kotestkit/` — `ShouldThrowTestExtSpec.kt`, `ShouldThrowTestOptionsSpec.kt`, `ShouldThrowTestOptionsSpecData.kt`, `ShouldThrowTestContainerExtSpec.kt`, `GivenExtSpec.kt`, `GivenExtSpecData.kt`, `testing/RunSpecSpec.kt`; `detekt-baseline-test.xml`; ≈ 8 файлов.
