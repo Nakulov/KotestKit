@@ -10,14 +10,12 @@ import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldStartWith
 import kotlinx.serialization.SerializationException
 
-private val ANYA = UserDto(1, "Аня", "anya", Role.ADMIN, Profile("Москва"))
-
 class JsonTestScopeSpec : StringSpec({
     "shouldDecodeTest и shouldEncodeTest: каждый вызов регистрирует один успешный тест с именем по умолчанию" {
         val run = runBehaviorSpec {
             withJson {
-                shouldDecodeTest("dto/user/full.json", ANYA)
-                shouldEncodeTest(ANYA, "dto/user/full.json")
+                shouldDecodeTest("dto/user/full.json", makeFullUser())
+                shouldEncodeTest(makeFullUser(), "dto/user/full.json")
             }
         }
 
@@ -28,7 +26,7 @@ class JsonTestScopeSpec : StringSpec({
 
     "shouldEncodeTest: порядок ключей и пробелы в образце не важны" {
         val run = runBehaviorSpec {
-            withJson { shouldEncodeTest(ANYA, "dto/user/reordered.json") }
+            withJson { shouldEncodeTest(makeFullUser(), "dto/user/reordered.json") }
         }
 
         run.tests.single().result.isSuccess shouldBe true
@@ -36,7 +34,7 @@ class JsonTestScopeSpec : StringSpec({
 
     "ведущий / в пути ресурса допускается" {
         val run = runBehaviorSpec {
-            withJson { shouldDecodeTest("/dto/user/full.json", ANYA) }
+            withJson { shouldDecodeTest("/dto/user/full.json", makeFullUser()) }
         }
 
         run.tests.single().result.isSuccess shouldBe true
@@ -55,7 +53,7 @@ class JsonTestScopeSpec : StringSpec({
         val run = runBehaviorSpec {
             withJson {
                 line = nextLine()
-                shouldDecodeTest("dto/user/full.json", ANYA.copy(name = "Оля"))
+                shouldDecodeTest("dto/user/full.json", makeFullUser().copy(name = "Оля"))
             }
         }
 
@@ -69,7 +67,7 @@ class JsonTestScopeSpec : StringSpec({
         val run = runBehaviorSpec {
             withJson {
                 line = nextLine()
-                shouldEncodeTest(ANYA.copy(profile = Profile("Казань")), "dto/user/full.json")
+                shouldEncodeTest(makeFullUser().copy(profile = Profile("Казань")), "dto/user/full.json")
             }
         }
 
@@ -80,7 +78,7 @@ class JsonTestScopeSpec : StringSpec({
 
     "shouldDecodeTest: неразбираемый JSON падает с исключением kotlinx и путём поля" {
         val run = runBehaviorSpec {
-            withJson { shouldDecodeTest("dto/user/broken.json", ANYA) }
+            withJson { shouldDecodeTest("dto/user/broken.json", makeFullUser()) }
         }
 
         val error = run.tests.single().result.errorOrNull
@@ -91,8 +89,8 @@ class JsonTestScopeSpec : StringSpec({
     "отсутствующий ресурс: тест падает с путём ресурса" {
         val run = runBehaviorSpec {
             withJson {
-                shouldDecodeTest("dto/missing.json", ANYA)
-                shouldEncodeTest(ANYA, "dto/missing.json")
+                shouldDecodeTest("dto/missing.json", makeFullUser())
+                shouldEncodeTest(makeFullUser(), "dto/missing.json")
             }
         }
 
@@ -102,8 +100,16 @@ class JsonTestScopeSpec : StringSpec({
     "options: имя и настройки доходят до Kotest" {
         val run = runBehaviorSpec {
             withJson {
-                shouldDecodeTest("dto/user/full.json", ANYA, TestOptions("decode", TestConfig(enabled = false)))
-                shouldEncodeTest(ANYA, "dto/user/full.json", TestOptions("encode", TestConfig(enabled = false)))
+                shouldDecodeTest(
+                    "dto/user/full.json",
+                    makeFullUser(),
+                    TestOptions("decode", TestConfig(enabled = false)),
+                )
+                shouldEncodeTest(
+                    makeFullUser(),
+                    "dto/user/full.json",
+                    TestOptions("encode", TestConfig(enabled = false)),
+                )
             }
         }
 
@@ -142,7 +148,7 @@ class JsonTestScopeSpec : StringSpec({
 
     "shouldRoundTripTest: полиморфный корень через serializersModule и явный сериализатор" {
         val run = runBehaviorSpec {
-            withJson(ComponentJson) {
+            withJson(makeComponentJson()) {
                 shouldRoundTripTest<Component>("samples/component/text.json")
                 shouldRoundTripTest("samples/point.json", PointAsArray)
             }
@@ -168,7 +174,7 @@ class JsonTestScopeSpec : StringSpec({
 
     "shouldRoundTripTest: другой вариант и разная длина массива падают с путём" {
         val run = runBehaviorSpec {
-            withJson(ComponentJson) {
+            withJson(makeComponentJson()) {
                 shouldRoundTripTest<Component>("samples/component/video.json")
                 shouldRoundTripTest<TagsDto>("samples/tags.json")
             }

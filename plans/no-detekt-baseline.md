@@ -247,7 +247,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 22: `RunSpecSpec`
   - [x] Приёмка
 - PR 5: тесты serialization по стандарту
-  - [ ] Задача 23: тестовые модели по файлам с `@SerialName`
+  - [x] Задача 23: тестовые модели по файлам с `@SerialName`
   - [ ] Задача 24: `JsonTestScopeSpec`
   - [ ] Задача 25: `WithJsonSpec`
   - [ ] Задача 26: бейзлайн test serialization удалён
@@ -1901,9 +1901,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Изменить: `JsonTestScopeSpecData.kt` — `makeComponentJson()`, `makeFullUser()`
 - Изменить: `JsonTestScopeSpec.kt` — `ComponentJson` → `makeComponentJson()`, `ANYA` → `makeFullUser()`
 
-- [ ] 1. Падающий тест: не применим — перенос и аннотации без изменения формата (ключи `@SerialName` равны именам свойств); проверка — 20 тестов serialization.
-- [ ] 2. Запустить `./gradlew :serialization:test` до правки — `BUILD SUCCESSFUL`, 20.
-- [ ] 3. Минимальный код (каждый файл — `package io.github.nakulov.kotestkit.serialization` и свои импорты `SerialName`, `Serializable`):
+- [x] 1. Падающий тест: не применим — перенос и аннотации без изменения формата (ключи `@SerialName` равны именам свойств); проверка — 20 тестов serialization. — ✋ вручную: не применим, проверка 20 тестами
+- [x] 2. Запустить `./gradlew :serialization:test` до правки — `BUILD SUCCESSFUL`, 20.
+- [x] 3. Минимальный код (каждый файл — `package io.github.nakulov.kotestkit.serialization` и свои импорты `SerialName`, `Serializable`):
   ```kotlin
   // UserDto.kt — nickname без `= null`: см. «Обзор решения», отступление от KT-CLASS-7
   @Serializable
@@ -2037,9 +2037,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   }
   ```
   В `JsonTestScopeSpec.kt`: `ComponentJson` → `makeComponentJson()`, `ANYA` → `makeFullUser()`, `private val ANYA` удалить.
-- [ ] 4. Запустить `./gradlew :serialization:test` — `BUILD SUCCESSFUL`, 20.
-- [ ] 5. Шаг «Detekt задачи», набор serialization `src/test`; файлы моделей и `JsonTestScopeSpecData` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «Тестовые модели serialization по файлам».
+- [x] 4. Запустить `./gradlew :serialization:test` — `BUILD SUCCESSFUL`, 20.
+- [x] 5. Шаг «Detekt задачи», набор serialization `src/test`; файлы моделей и `JsonTestScopeSpecData` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «Тестовые модели serialization по файлам».
 
 ### Задача 24: `JsonTestScopeSpec`
 - Изменить: `serialization/src/test/kotlin/io/github/nakulov/kotestkit/serialization/JsonTestScopeSpec.kt` — 17 тестов на `BehaviorSpec`
