@@ -3,7 +3,7 @@ kotlin = "2.4.21"
 kotest = "6.2.6"
 kotlinx-coroutines = "1.10.2"
 mockk = "1.14.9"
-kover = "0.9.11"
+standards = "1.0.2"
 # Минимум для потребителя: inline reified встраивает вызовы kotlinx в его код, выше поднимать нельзя.
 kotlinx-serialization = "1.9.0"
 
@@ -20,5 +20,5 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
-kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

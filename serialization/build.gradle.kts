@@ -2,7 +2,7 @@ plugins {
     // Версии плагинов задаёт корневой build.gradle.kts.
     id("org.jetbrains.kotlin.jvm")
     id("org.jetbrains.kotlin.plugin.serialization")
-    id("org.jetbrains.kotlinx.kover")
+    id("standards.kotlin")
     `maven-publish`
 }
 
@@ -33,12 +33,8 @@ tasks.test {
     useJUnitPlatform()
 }
 
-kover {
-    reports {
-        verify {
-            rule { minBound(100) }
-        }
-    }
+standards {
+    coverageMinBound = 100
 }
 
 publishing {
