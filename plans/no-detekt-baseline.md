@@ -224,7 +224,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - PR 2: API serialization без находок detekt
   - [x] Задача 7: `JsonTestScope` — подавления, именованные аргументы
   - [x] Задача 8: `JsonTest` — подавления, именованные литералы
-  - [ ] Задача 9: `CallSite` — `StackWalker`, именованные группы
+  - [x] Задача 9: `CallSite` — `StackWalker`, именованные группы
   - [ ] Задача 10: `WithJson`, `DefaultTestJson`
   - [ ] Задача 11: бейзлайн main serialization удалён
   - [ ] Приёмка
@@ -1009,9 +1009,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ### Задача 9: `CallSite` — `StackWalker`, именованные группы
 - Изменить: `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/CallSite.kt:10-38`
 
-- [ ] 1. Падающий тест: не применим — замена способа чтения стека и разбора записи без поведения (груминг 5/6); проверка — тесты места вызова `JsonTestScopeSpec` («…первым в стеке место вызова») и Kover 100%.
-- [ ] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` до правки — `BUILD SUCCESSFUL`.
-- [ ] 3. Минимальный код:
+- [x] 1. Падающий тест: не применим — замена способа чтения стека и разбора записи без поведения (груминг 5/6); проверка — тесты места вызова `JsonTestScopeSpec` («…первым в стеке место вызова») и Kover 100%.
+- [x] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` до правки — `BUILD SUCCESSFUL`.
+- [x] 3. Минимальный код:
   ```kotlin
   /** `72#1:132,3` из раздела KotlinDebug: строки 132–134 класса — встроенный код вызова со строки 72. */
   private val KOTLIN_DEBUG_LINE = Regex(
@@ -1061,9 +1061,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   /** Число из именованной группы; `null` у необязательной группы без совпадения. */
   private fun MatchResult.numberOf(group: String): Int? = groups[group]?.value?.toInt()
   ```
-- [ ] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Шаг «Detekt задачи», набор serialization `src/main`; файл `CallSite` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`, Kover 100%.
-- [ ] 6. Коммит — «Строка вызова serialization через StackWalker».
+- [x] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Шаг «Detekt задачи», набор serialization `src/main`; файл `CallSite` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`, Kover 100%.
+- [x] 6. Коммит — «Строка вызова serialization через StackWalker».
 
 ### Задача 10: `WithJson`, `DefaultTestJson`
 - Изменить: `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/WithJson.kt:15-21` — подавление заглушек

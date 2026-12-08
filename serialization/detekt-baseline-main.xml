@@ -2,34 +2,8 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ArgumentListWrapping:CallSite.kt:("*E")</ID>
-    <ID>ArgumentListWrapping:CallSite.kt:("*L\n")</ID>
-    <ID>ArgumentListWrapping:CallSite.kt:("*S KotlinDebug", "")</ID>
-    <ID>ArgumentListWrapping:CallSite.kt:(frame.lineNumber)</ID>
-    <ID>ArgumentListWrapping:CallSite.kt:(it.trim())</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:CallSite.kt:val (inputStart, repeat, outputStart, increment) = destructured</ID>
-    <ID>FunctionLiteral:CallSite.kt:&lt;anonymous&gt;</ID>
-    <ID>MaxLineLength:CallSite.kt:*</ID>
-    <ID>MaxLineLength:CallSite.kt:return section.lineSequence().firstNotNullOfOrNull { KOTLIN_DEBUG_LINE.matchEntire(it.trim())?.inputLine(frame.lineNumber) }</ID>
-    <ID>MaxLineLength:CallSite.kt:val section = classFile.use { it.readBytes().decodeToString() }.substringAfter("*S KotlinDebug", "").substringAfter("*L\n").substringBefore("*E")</ID>
-    <ID>MaximumLineLength:CallSite.kt:)</ID>
-    <ID>MaximumLineLength:CallSite.kt:}</ID>
-    <ID>NamedLiteralArgument:CallSite.kt:""</ID>
-    <ID>NamedLiteralArgument:CallSite.kt:"""(\d+)#\d+(?:,(\d+))?:(\d+)(?:,(\d+))?"""</ID>
-    <ID>NamedLiteralArgument:CallSite.kt:"*E"</ID>
-    <ID>NamedLiteralArgument:CallSite.kt:"*L\n"</ID>
-    <ID>NamedLiteralArgument:CallSite.kt:"*S KotlinDebug"</ID>
-    <ID>NamedLiteralArgument:CallSite.kt:'$'</ID>
-    <ID>NamedLiteralArgument:CallSite.kt:'.'</ID>
-    <ID>NamedLiteralArgument:CallSite.kt:'/'</ID>
-    <ID>NoImplicitIt:CallSite.kt:{ KOTLIN_DEBUG_LINE.matchEntire(it.trim())?.inputLine(frame.lineNumber) }</ID>
-    <ID>NoImplicitIt:CallSite.kt:{ it.className.substringBefore('$') !in LIBRARY_CLASSES }</ID>
-    <ID>NoImplicitIt:CallSite.kt:{ it.readBytes().decodeToString() }</ID>
     <ID>NoMultipleSpaces:DefaultTestJson.kt: </ID>
-    <ID>ThrowingExceptionsWithoutMessageOrCause:CallSite.kt:Throwable()</ID>
     <ID>UnusedParameter:WithJson.kt:block: JsonTestScope.() -&gt; Unit</ID>
     <ID>UnusedParameter:WithJson.kt:json: Json = DefaultTestJson</ID>
-    <ID>Wrapping:CallSite.kt:KOTLIN_DEBUG_LINE.matchEntire(it.trim())?.inputLine(frame.lineNumber)</ID>
-    <ID>Wrapping:CallSite.kt:it.readBytes().decodeToString()</ID>
   </CurrentIssues>
 </SmellBaseline>
