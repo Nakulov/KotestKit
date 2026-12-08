@@ -254,7 +254,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 26: бейзлайн test serialization удалён
   - [x] Приёмка
 - PR 6: примеры ядра в README по стандарту
-  - [ ] Задача 27: первый тест — `Greeter`, `GreeterSpec`
+  - [x] Задача 27: первый тест — `Greeter`, `GreeterSpec`
   - [ ] Задача 28: вызовы зависимостей — `Order`, `OrderRepository`, `OrderService`, `OrderServiceSpec`
   - [ ] Задача 29: `FragmentsExample` и его классы
   - [ ] Задача 30: `ReadmeSyncSpec`
@@ -2149,7 +2149,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `readme/Greeter.kt`, `readme/GreeterSpec.kt`
 - Изменить: `README.md` — блок после «Первый тест, файл можно скопировать и запустить:» → два блока с подписями
 
-- [ ] 1. Падающий тест: правка README — абзац «Первый тест, файл можно скопировать и запустить:» и блок под ним заменяются на:
+- [x] 1. Падающий тест: правка README — абзац «Первый тест, файл можно скопировать и запустить:» и блок под ним заменяются на:
   ````markdown
   Первый тест — два файла, их можно скопировать и запустить. Класс:
 
@@ -2173,11 +2173,11 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   })
   ```
   ````
-- [ ] 2. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` — падает: `shouldBeEmpty` перечисляет два новых блока.
-- [ ] 3. Минимальный код: `readme/Greeter.kt` — `package io.github.nakulov.kotestkit.readme` и блок «Класс»; `readme/GreeterSpec.kt` — `package io.github.nakulov.kotestkit.readme` и блок «Тест»; `FirstTestExample.kt` удалить.
-- [ ] 4. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*' --tests '*GreeterSpec*'` — `BUILD SUCCESSFUL`, 1 + 1.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `Greeter`, `GreeterSpec` — `grep -c` → `0`; записей `FirstTestExample.kt` нет; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «Первый тест README — файл на класс».
+- [x] 2. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` — падает: `shouldBeEmpty` перечисляет два новых блока.
+- [x] 3. Минимальный код: `readme/Greeter.kt` — `package io.github.nakulov.kotestkit.readme` и блок «Класс»; `readme/GreeterSpec.kt` — `package io.github.nakulov.kotestkit.readme` и блок «Тест»; `FirstTestExample.kt` удалить.
+- [x] 4. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*' --tests '*GreeterSpec*'` — `BUILD SUCCESSFUL`, 1 + 1.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `Greeter`, `GreeterSpec` — `grep -c` → `0`; записей `FirstTestExample.kt` нет; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «Первый тест README — файл на класс».
 
 ### Задача 28: вызовы зависимостей — `Order`, `OrderRepository`, `OrderService`, `OrderServiceSpec`
 - Удалить: `readme/DependencyCallsExample.kt`

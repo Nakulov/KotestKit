@@ -61,20 +61,25 @@ dependencies {
 }
 ```
 
-Первый тест, файл можно скопировать и запустить:
+Первый тест — два файла, их можно скопировать и запустить. Класс:
+
+```kotlin
+class Greeter {
+
+    fun greet(name: String): String = "Привет, $name!"
+}
+```
+
+Тест:
 
 ```kotlin
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.kotest.core.spec.style.BehaviorSpec
 
-class Greeter {
-    fun greet(name: String): String = "Привет, $name!"
-}
-
-class GreeterTest : BehaviorSpec({
+class GreeterSpec : BehaviorSpec({
     val greeter = Greeter()
 
-    shouldReturnTest("Привет, Аня!") { greeter.greet("Аня") }
+    shouldReturnTest(expected = "Привет, Аня!") { greeter.greet(name = "Аня") }
 })
 ```
 

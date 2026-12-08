@@ -20,8 +20,6 @@
     <ID>MagicNumber:FragmentsExample.kt:TaxCalculator$100</ID>
     <ID>MagicNumber:JsonExample.kt:PaymentDtoTest$7</ID>
     <ID>NamedLiteralArgument:DependencyCallsExample.kt:OrderServiceTest$"новый заказ"</ID>
-    <ID>NamedLiteralArgument:FirstTestExample.kt:GreeterTest$"Аня"</ID>
-    <ID>NamedLiteralArgument:FirstTestExample.kt:GreeterTest$"Привет, Аня!"</ID>
     <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$"RU"</ID>
     <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$"Скидка должна быть от 0 до 100: 150"</ID>
     <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$"заполненный кэш"</ID>
@@ -67,7 +65,6 @@
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderRepository</ID>
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderService</ID>
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderServiceTest : BehaviorSpec</ID>
-    <ID>OneClassPerFile:FirstTestExample.kt:GreeterTest : BehaviorSpec</ID>
     <ID>OneClassPerFile:FragmentsExample.kt:Discount</ID>
     <ID>OneClassPerFile:FragmentsExample.kt:FragmentsExample : BehaviorSpec</ID>
     <ID>OneClassPerFile:FragmentsExample.kt:TaskQueue</ID>
