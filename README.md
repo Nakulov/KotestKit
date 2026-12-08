@@ -160,7 +160,38 @@ shouldThrowWithMessageTest<IllegalArgumentException>("Скидка должна 
 }
 ```
 
-Вызовы зависимостей, целый файл:
+Вызовы зависимостей — четыре файла. Модель:
+
+```kotlin
+data class Order(
+    val id: Long,
+    val total: Int,
+)
+```
+
+Репозиторий:
+
+```kotlin
+interface OrderRepository {
+
+    suspend fun save(order: Order)
+}
+```
+
+Сервис:
+
+```kotlin
+class OrderService(
+    private val repository: OrderRepository,
+) {
+
+    suspend fun place(order: Order) {
+        repository.save(order)
+    }
+}
+```
+
+Тест:
 
 ```kotlin
 import io.github.nakulov.kotestkit.then
@@ -171,23 +202,13 @@ import io.mockk.coJustRun
 import io.mockk.coVerifySequence
 import io.mockk.mockk
 
-data class Order(val id: Long, val total: Int)
-
-interface OrderRepository {
-    suspend fun save(order: Order)
-}
-
-class OrderService(private val repository: OrderRepository) {
-    suspend fun place(order: Order) = repository.save(order)
-}
-
-class OrderServiceTest : BehaviorSpec({
+class OrderServiceSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     val repository = mockk<OrderRepository>()
     val service = OrderService(repository)
 
-    given("новый заказ") {
+    given(name = "новый заказ") {
         val order = Order(id = 1000L, total = 20)
         coJustRun { repository.save(order) }
         `when` {

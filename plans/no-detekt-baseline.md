@@ -255,7 +255,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Приёмка
 - PR 6: примеры ядра в README по стандарту
   - [x] Задача 27: первый тест — `Greeter`, `GreeterSpec`
-  - [ ] Задача 28: вызовы зависимостей — `Order`, `OrderRepository`, `OrderService`, `OrderServiceSpec`
+  - [x] Задача 28: вызовы зависимостей — `Order`, `OrderRepository`, `OrderService`, `OrderServiceSpec`
   - [ ] Задача 29: `FragmentsExample` и его классы
   - [ ] Задача 30: `ReadmeSyncSpec`
   - [ ] Приёмка
@@ -2184,7 +2184,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `readme/Order.kt`, `readme/OrderRepository.kt`, `readme/OrderService.kt`, `readme/OrderServiceSpec.kt`
 - Изменить: `README.md` — блок после «Вызовы зависимостей, целый файл:» → четыре блока с подписями
 
-- [ ] 1. Падающий тест: правка README — абзац «Вызовы зависимостей, целый файл:» и блок под ним заменяются формой банка (KT-KIT-2):
+- [x] 1. Падающий тест: правка README — абзац «Вызовы зависимостей, целый файл:» и блок под ним заменяются формой банка (KT-KIT-2):
   ````markdown
   Вызовы зависимостей — четыре файла. Модель:
 
@@ -2247,11 +2247,11 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   })
   ```
   ````
-- [ ] 2. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` — падает: четыре новых блока не найдены.
-- [ ] 3. Минимальный код: четыре файла `readme/` — `package io.github.nakulov.kotestkit.readme` и свой блок; `DependencyCallsExample.kt` удалить.
-- [ ] 4. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*' --tests '*OrderServiceSpec*'` — `BUILD SUCCESSFUL`, 1 + 1.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; четыре файла — `grep -c` → `0`; записей `DependencyCallsExample.kt` нет; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «Вызовы зависимостей README — файл на класс».
+- [x] 2. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` — падает: четыре новых блока не найдены.
+- [x] 3. Минимальный код: четыре файла `readme/` — `package io.github.nakulov.kotestkit.readme` и свой блок; `DependencyCallsExample.kt` удалить.
+- [x] 4. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*' --tests '*OrderServiceSpec*'` — `BUILD SUCCESSFUL`, 1 + 1.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; четыре файла — `grep -c` → `0`; записей `DependencyCallsExample.kt` нет; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «Вызовы зависимостей README — файл на класс».
 
 ### Задача 29: `FragmentsExample` и его классы
 - Создать: `readme/TaxRates.kt`, `readme/TaxCalculator.kt`, `readme/TaskQueue.kt`, `readme/Discount.kt`, `readme/GetPricePerKilo.kt` — объявления из начала `FragmentsExample.kt`
