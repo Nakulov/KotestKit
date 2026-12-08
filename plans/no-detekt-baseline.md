@@ -226,7 +226,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 8: `JsonTest` — подавления, именованные литералы
   - [x] Задача 9: `CallSite` — `StackWalker`, именованные группы
   - [x] Задача 10: `WithJson`, `DefaultTestJson`
-  - [ ] Задача 11: бейзлайн main serialization удалён
+  - [x] Задача 11: бейзлайн main serialization удалён
   - [ ] Приёмка
 - PR 3: спеки `shouldReturnTest` на `BehaviorSpec`
   - [ ] Задача 12: помощники стека и значения для показа — по файлам
@@ -1103,12 +1103,12 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ### Задача 11: бейзлайн main serialization удалён
 - Удалить: `serialization/detekt-baseline-main.xml`
 
-- [ ] 1. Тест: не применим — файл бейзлайна; проверка — `check` без него.
-- [ ] 2. Запустить `grep -c '<ID>' serialization/detekt-baseline-main.xml` — `0`.
-- [ ] 3. Удалить `serialization/detekt-baseline-main.xml`.
-- [ ] 4. Запустить `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
-- [ ] 5. Проверки языка — не применимы.
-- [ ] 6. Коммит — «Бейзлайн main serialization удалён».
+- [x] 1. Тест: не применим — файл бейзлайна; проверка — `check` без него.
+- [x] 2. Запустить `grep -c '<ID>' serialization/detekt-baseline-main.xml` — `0`.
+- [x] 3. Удалить `serialization/detekt-baseline-main.xml`.
+- [x] 4. Запустить `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
+- [x] 5. Проверки языка — не применимы.
+- [x] 6. Коммит — «Бейзлайн main serialization удалён».
 
 ### Приёмка
 - [ ] API serialization прежний: `./gradlew :serialization:test` зелёный без правки тестов; smoke зелёный
