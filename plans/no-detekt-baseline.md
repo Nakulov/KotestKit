@@ -214,13 +214,13 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: публичный API ядра без находок detekt
-  - [ ] Задача 1: `shouldReturnTest` — по файлам получателя
-  - [ ] Задача 2: `withGivens` — заглушки в отдельный файл
-  - [ ] Задача 3: `shouldThrow*Test` — по файлам получателя
-  - [ ] Задача 4: `Case`, `case`, `` `when` `` — согласованные подавления
-  - [ ] Задача 5: `TestReport` — стек через `StackWalker`
-  - [ ] Задача 6: бейзлайн main ядра удалён
-  - [ ] Приёмка
+  - [x] Задача 1: `shouldReturnTest` — по файлам получателя
+  - [x] Задача 2: `withGivens` — заглушки в отдельный файл
+  - [x] Задача 3: `shouldThrow*Test` — по файлам получателя
+  - [x] Задача 4: `Case`, `case`, `` `when` `` — согласованные подавления
+  - [x] Задача 5: `TestReport` — стек через `StackWalker`
+  - [x] Задача 6: бейзлайн main ядра удалён
+  - [x] Приёмка
 - PR 2: API serialization без находок detekt
   - [ ] Задача 7: `JsonTestScope` — подавления, именованные аргументы
   - [ ] Задача 8: `JsonTest` — подавления, именованные литералы
@@ -274,7 +274,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `src/main/kotlin/io/github/nakulov/kotestkit/ShouldReturnTestForbiddenExt.kt` — заглушки
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/TestReport.kt:9-13` — фасады в `LIBRARY_CLASSES`
 
-- [ ] 1. Падающий тест: нового теста нет — красная проверка существующая: тесты `ShouldReturnTestExtSpec` «падение в корне, 0–8 входов: первый кадр стека — файл спеки и строка вызова» и «падение в контейнере, 0–8 входов: …» ловят устаревший `LIBRARY_CLASSES`. Перенести код по файлам (код шага 3, кроме `TestReport.kt`).
+- [x] 1. Падающий тест: нового теста нет — красная проверка существующая: тесты `ShouldReturnTestExtSpec` «падение в корне, 0–8 входов: первый кадр стека — файл спеки и строка вызова» и «падение в контейнере, 0–8 входов: …» ловят устаревший `LIBRARY_CLASSES`. Перенести код по файлам (код шага 3, кроме `TestReport.kt`).
   `ReturnTest.kt`:
   ```kotlin
   package io.github.nakulov.kotestkit
@@ -408,8 +408,8 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   ): Unit = error(message = "unreachable")
   ```
   1–2 входа — так же; 3–8 входов — `@Suppress("UnusedParameter", "LongParameterList")` и комментарий заглушки с 6+ параметрами («Технические детали»).
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — падает: два теста места вызова, первый кадр `ReturnTest.kt:<строка>` или `ShouldReturnTestContainerExt.kt:<строка>` вместо `ShouldReturnTestExtSpec.kt:<строка>`.
-- [ ] 3. Минимальный код: фасады в `TestReport.kt:9-13`:
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — падает: два теста места вызова, первый кадр `ReturnTest.kt:<строка>` или `ShouldReturnTestContainerExt.kt:<строка>` вместо `ShouldReturnTestExtSpec.kt:<строка>`.
+- [x] 3. Минимальный код: фасады в `TestReport.kt:9-13`:
   ```kotlin
   /** Классы библиотеки на пути от вызова до регистрации. Сравниваются точно: спеки лежат в тех же пакетах. */
   private val LIBRARY_CLASSES = setOf(
@@ -419,17 +419,17 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       "io.github.nakulov.kotestkit.ShouldReturnTestContainerExtKt",
   )
   ```
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `ReturnTest`, `ShouldReturnTestExt`, `ShouldReturnTestContainerExt`, `ShouldReturnTestForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «shouldReturnTest разнесён по файлам получателя».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `ReturnTest`, `ShouldReturnTestExt`, `ShouldReturnTestContainerExt`, `ShouldReturnTestForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «shouldReturnTest разнесён по файлам получателя».
 
 ### Задача 2: `withGivens` — заглушки в отдельный файл
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/GivenExt.kt` — только 8 рабочих перегрузок
 - Создать: `src/main/kotlin/io/github/nakulov/kotestkit/GivenForbiddenExt.kt` — 8 заглушек и `WITH_GIVENS_MESSAGE`
 
-- [ ] 1. Падающий тест: не применим — перенос без поведения; проверка — существующий `GivenExtSpec` (2 теста) и `grep` шага 5.
-- [ ] 2. Запустить `./gradlew :test --tests '*GivenExtSpec*'` до правки — `BUILD SUCCESSFUL`, 2 теста.
-- [ ] 3. Минимальный код. `GivenExt.kt` — импорты `BehaviorSpecGivenContainerScope`, `BehaviorSpecRootScope`, `io.kotest.datatest.withGivens`; 8 перегрузок `BehaviorSpecRootScope.withGivens` с висячими запятыми; 1 аргумент:
+- [x] 1. Падающий тест: не применим — перенос без поведения; проверка — существующий `GivenExtSpec` (2 теста) и `grep` шага 5.
+- [x] 2. Запустить `./gradlew :test --tests '*GivenExtSpec*'` до правки — `BUILD SUCCESSFUL`, 2 теста.
+- [x] 3. Минимальный код. `GivenExt.kt` — импорты `BehaviorSpecGivenContainerScope`, `BehaviorSpecRootScope`, `io.kotest.datatest.withGivens`; 8 перегрузок `BehaviorSpecRootScope.withGivens` с висячими запятыми; 1 аргумент:
   ```kotlin
   fun <A1> BehaviorSpecRootScope.withGivens(
       nameFn: (Case1<A1>) -> String,
@@ -476,18 +476,18 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   ): Unit = error(message = "unreachable")
   ```
   2–8 аргументов — так же, тип `test` у 7–8 — столбцом, как выше.
-- [ ] 4. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — `BUILD SUCCESSFUL`, 2 теста.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `GivenExt`, `GivenForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «Заглушки withGivens в отдельном файле».
+- [x] 4. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — `BUILD SUCCESSFUL`, 2 теста.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `GivenExt`, `GivenForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «Заглушки withGivens в отдельном файле».
 
 ### Задача 3: `shouldThrow*Test` — по файлам получателя
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestExt.kt` — построители `throws*Test` и перегрузки `AbstractSpec`
 - Создать: `src/main/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestContainerExt.kt` — перегрузки `ContainerScope`
 - Создать: `src/main/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestForbiddenExt.kt` — заглушки
 
-- [ ] 1. Падающий тест: не применим — перенос без поведения; проверка — существующий `ShouldThrowTestExtSpec` (24 теста) и `grep` шага 5.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до правки — `BUILD SUCCESSFUL`, 24 теста.
-- [ ] 3. Минимальный код. `ShouldThrowTestExt.kt`:
+- [x] 1. Падающий тест: не применим — перенос без поведения; проверка — существующий `ShouldThrowTestExtSpec` (24 теста) и `grep` шага 5.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до правки — `BUILD SUCCESSFUL`, 24 теста.
+- [x] 3. Минимальный код. `ShouldThrowTestExt.kt`:
   ```kotlin
   @PublishedApi
   internal inline fun <reified T : Throwable> throwsTest(
@@ -553,18 +553,18 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   ): Unit = error(message = "unreachable")
   ```
   `shouldThrowWithMessageTest`, `shouldThrowExactlyTest` — так же.
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 24 теста.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `ShouldThrowTestExt`, `ShouldThrowTestContainerExt`, `ShouldThrowTestForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «shouldThrow*Test разнесён по файлам получателя».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 24 теста.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `ShouldThrowTestExt`, `ShouldThrowTestContainerExt`, `ShouldThrowTestForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «shouldThrow*Test разнесён по файлам получателя».
 
 ### Задача 4: `Case`, `case`, `` `when` `` — согласованные подавления
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/Case.kt` — подавления, висячие запятые, перевод строки в конце
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/CaseExt.kt` — подавления, именованные аргументы, сигнатуры по KT-FMT-10
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/BehaviorSpecExt.kt` — подавление, именованные литералы
 
-- [ ] 1. Падающий тест: не применим — подавления и форма без поведения; проверка — существующие `GivenExtSpec` (`case` 1–8) и полный `:test` (`` `when` ``, `then`).
-- [ ] 2. Запустить `./gradlew :test` до правки — `BUILD SUCCESSFUL`.
-- [ ] 3. Минимальный код. `Case.kt`:
+- [x] 1. Падающий тест: не применим — подавления и форма без поведения; проверка — существующие `GivenExtSpec` (`case` 1–8) и полный `:test` (`` `when` ``, `then`).
+- [x] 2. Запустить `./gradlew :test` до правки — `BUILD SUCCESSFUL`.
+- [x] 3. Минимальный код. `Case.kt`:
   ```kotlin
   package io.github.nakulov.kotestkit
 
@@ -644,16 +644,16 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       Then(name = "should verify result", test)
   }
   ```
-- [ ] 4. Запустить `./gradlew :test` — `BUILD SUCCESSFUL`.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `Case`, `CaseExt`, `BehaviorSpecExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «Case, case и when — согласованные подавления».
+- [x] 4. Запустить `./gradlew :test` — `BUILD SUCCESSFUL`.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `Case`, `CaseExt`, `BehaviorSpecExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «Case, case и when — согласованные подавления».
 
 ### Задача 5: `TestReport` — стек через `StackWalker`
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/TestReport.kt:7`, `:16-41` — `StackWalker`, именованные литералы, имена параметров лямбд
 
-- [ ] 1. Падающий тест: не применим — замена способа чтения стека без поведения (груминг 5/6: проверка — существующие тесты строки вызова и Kover).
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до правки — `BUILD SUCCESSFUL`.
-- [ ] 3. Минимальный код:
+- [x] 1. Падающий тест: не применим — замена способа чтения стека без поведения (груминг 5/6: проверка — существующие тесты строки вызова и Kover).
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до правки — `BUILD SUCCESSFUL`.
+- [x] 3. Минимальный код:
   ```kotlin
   private val OBJECT_ADDRESS = Regex(pattern = """\b(?:[a-z_]\w*\.)+([A-Z][\w$]*)(?:/0x[0-9a-f]+)?@[0-9a-f]+\b""")
 
@@ -694,25 +694,28 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
               .toStackTraceElement()
       }
   ```
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/main`; файл `TestReport` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`, Kover 100%.
-- [ ] 6. Коммит — «Строка вызова ядра через StackWalker».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/main`; файл `TestReport` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`, Kover 100%.
+- [x] 6. Коммит — «Строка вызова ядра через StackWalker».
 
 ### Задача 6: бейзлайн main ядра удалён
 - Удалить: `detekt-baseline-main.xml`
 
-- [ ] 1. Тест: не применим — файл бейзлайна; проверка — `check` без него.
-- [ ] 2. Запустить `grep -c '<ID>' detekt-baseline-main.xml` — `0`; не `0` — найти файл по ID и вернуться к его задаче.
-- [ ] 3. Удалить `detekt-baseline-main.xml`.
-- [ ] 4. Запустить `./gradlew :check` — `BUILD SUCCESSFUL`; ошибка «файл бейзлайна не найден» — ⚠️ и вопрос пользователю (банк требует удалять пустой бейзлайн).
-- [ ] 5. Проверки языка — не применимы.
-- [ ] 6. Коммит — «Бейзлайн main ядра удалён».
+- [x] 1. Тест: не применим — файл бейзлайна; проверка — `check` без него.
+- [x] 2. Запустить `grep -c '<ID>' detekt-baseline-main.xml` — `0`; не `0` — найти файл по ID и вернуться к его задаче.
+- [x] 3. Удалить `detekt-baseline-main.xml`.
+- [x] 4. Запустить `./gradlew :check` — `BUILD SUCCESSFUL`; ошибка «файл бейзлайна не найден» — ⚠️ и вопрос пользователю (банк требует удалять пустой бейзлайн).
+- [x] 5. Проверки языка — не применимы.
+- [x] 6. Коммит — «Бейзлайн main ядра удалён».
+
+### Сверх плана: CI для PR в long-ветку
+`.github/workflows/build.yml` — `pull_request.branches: [dev, 'long/**']`: правило репозитория требует `check` и для long-веток, а workflow запускался только для PR в `dev` — PR блока висел без проверки. Точечная правка в PR 1; общее исправление — задачей engineering-standards с раскаткой на все проекты.
 
 ### Приёмка
-- [ ] Публичный API ядра прежний: `./gradlew :test` зелёный без правки тестов; smoke зелёный («Технические детали»)
-- [ ] Крайние случаи: место вызова в корне и в контейнере ведёт к строке спеки (тесты места вызова `ShouldReturnTestExtSpec`)
-- [ ] `@Suppress` в PR — только из списка: `grep -rn '@Suppress' src/main` — заглушки, перегрузки, `Case2`…`Case8`, `` `when` ``
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Публичный API ядра прежний: `./gradlew :test` зелёный без правки тестов; smoke зелёный («Технические детали»)
+- [x] Крайние случаи: место вызова в корне и в контейнере ведёт к строке спеки (тесты места вызова `ShouldReturnTestExtSpec`)
+- [x] `@Suppress` в PR — только из списка: `grep -rn '@Suppress' src/main` — заглушки, перегрузки, `Case2`…`Case8`, `` `when` ``
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 2: API serialization без находок detekt
 **Объём:** `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/` — `JsonTestScope.kt`, `JsonTest.kt`, `CallSite.kt`, `WithJson.kt`, `DefaultTestJson.kt`; `serialization/detekt-baseline-main.xml` (удаляется); ≈ 6 файлов.
