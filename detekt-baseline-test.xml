@@ -3,7 +3,6 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>BehaviorSpecOnly:ReadmeSyncSpec.kt:ReadmeSyncSpec : StringSpec</ID>
-    <ID>BehaviorSpecOnly:RunSpecSpec.kt:RunSpecSpec : StringSpec</ID>
     <ID>ImportOrdering:JsonExample.kt:import io.github.nakulov.kotestkit.serialization.DefaultTestJson import io.github.nakulov.kotestkit.serialization.withJson import io.kotest.core.spec.style.BehaviorSpec import java.math.BigDecimal import kotlinx.serialization.Contextual import kotlinx.serialization.KSerializer import kotlinx.serialization.Serializable import kotlinx.serialization.descriptors.PrimitiveKind import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor import kotlinx.serialization.encoding.Decoder import kotlinx.serialization.encoding.Encoder import kotlinx.serialization.json.Json import kotlinx.serialization.modules.SerializersModule</ID>
     <ID>MagicNumber:FragmentsExample.kt:Discount$100</ID>
     <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$0.333</ID>
@@ -58,10 +57,6 @@
     <ID>NamedLiteralArgument:ReadmeSyncSpec.kt:ReadmeSyncSpec$"\n"</ID>
     <ID>NamedLiteralArgument:ReadmeSyncSpec.kt:ReadmeSyncSpec$"```kotlin\\n(.*?)```"</ID>
     <ID>NamedLiteralArgument:ReadmeSyncSpec.kt:ReadmeSyncSpec$"src/test/kotlin/io/github/nakulov/kotestkit/readme"</ID>
-    <ID>NamedLiteralArgument:RunSpecSpec.kt:RunSpecSpec$"boom"</ID>
-    <ID>NamedLiteralArgument:RunSpecSpec.kt:RunSpecSpec$"g"</ID>
-    <ID>NamedLiteralArgument:RunSpecSpec.kt:RunSpecSpec$"t"</ID>
-    <ID>NamedLiteralArgument:RunSpecSpec.kt:RunSpecSpec$"w"</ID>
     <ID>NoImplicitIt:FragmentsExample.kt:FragmentsExample${ "цена: ${it.arg2}" }</ID>
     <ID>NoImplicitIt:FragmentsExample.kt:FragmentsExample${ "цена: ${it.arg2}, вес: ${it.arg3}" }</ID>
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ it.extension == "kt" &amp;&amp; it.name != "ReadmeSyncSpec.kt" }</ID>
@@ -69,10 +64,6 @@
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ it.trim() }</ID>
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ normalize(it) in examples }</ID>
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ normalize(it.readText()) }</ID>
-    <ID>NoImplicitIt:RunSpecSpec.kt:RunSpecSpec${ it.path }</ID>
-    <ID>NoImplicitIt:RunSpecSpec.kt:RunSpecSpec${ it.prefix }</ID>
-    <ID>NoImplicitIt:RunSpecSpec.kt:RunSpecSpec${ it.result.isSuccess }</ID>
-    <ID>NoImplicitIt:RunSpecSpec.kt:RunSpecSpec${ it.type }</ID>
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderRepository</ID>
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderService</ID>
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderServiceTest : BehaviorSpec</ID>

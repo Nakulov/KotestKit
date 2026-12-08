@@ -244,8 +244,8 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 19: `ShouldThrowTestOptionsSpec`
   - [x] Задача 20: `ShouldThrowTestExtSpec` — корень
   - [x] Задача 21: `GivenExtSpec`
-  - [ ] Задача 22: `RunSpecSpec`
-  - [ ] Приёмка
+  - [x] Задача 22: `RunSpecSpec`
+  - [x] Приёмка
 - PR 5: тесты serialization по стандарту
   - [ ] Задача 23: тестовые модели по файлам с `@SerialName`
   - [ ] Задача 24: `JsonTestScopeSpec`
@@ -1752,9 +1752,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ### Задача 22: `RunSpecSpec`
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/testing/RunSpecSpec.kt`
 
-- [ ] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (8) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*RunSpecSpec*'` до перевода — 8 тестов.
-- [ ] 3. Минимальный код:
+- [x] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (8) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*RunSpecSpec*'` до перевода — 8 тестов.
+- [x] 3. Минимальный код:
   ```kotlin
   package io.github.nakulov.kotestkit.testing
 
@@ -1884,14 +1884,14 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       }
   })
   ```
-- [ ] 4. Запустить `./gradlew :test --tests '*RunSpecSpec*'` — `BUILD SUCCESSFUL`, 8.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `RunSpecSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «RunSpecSpec на BehaviorSpec».
+- [x] 4. Запустить `./gradlew :test --tests '*RunSpecSpec*'` — `BUILD SUCCESSFUL`, 8.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `RunSpecSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «RunSpecSpec на BehaviorSpec».
 
 ### Приёмка
-- [ ] Спеки на `BehaviorSpec`, каждая < 250 строк кода
-- [ ] Число тестов 34 сохранено (24 + 2 + 8)
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Спеки на `BehaviorSpec`, каждая < 250 строк кода, кроме `GivenExtSpec` (согласованное `@Suppress("LargeClass")`)
+- [x] Число тестов 34 сохранено (24 + 2 + 8)
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 5: тесты serialization по стандарту
 **Объём:** `serialization/src/test/kotlin/io/github/nakulov/kotestkit/serialization/` — `UserDto.kt`, `Profile.kt`, `Role.kt`, `SizeDto.kt`, `TagsDto.kt`, `Component.kt`, `Text.kt`, `UnknownComponent.kt`, `Point.kt`, `PointAsArray.kt`, `JsonTestScopeSpecData.kt`, `NextLine.kt`, `FirstFrame.kt`, `JsonTestScopeSpec.kt`, `WithJsonSpec.kt`; `serialization/detekt-baseline-test.xml` (удаляется); ≈ 16 файлов (разрешено сверх лимита: одна цель — тесты serialization).
