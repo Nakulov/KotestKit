@@ -16,9 +16,6 @@
     <ID>LongParameterList:CaseExt.kt:fun &lt;A1, A2, A3, A4, A5, A6, A7, A8&gt; case: Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;</ID>
     <ID>LongParameterList:CaseExt.kt:fun &lt;A1, A2, A3, A4, A5, A6, A7&gt; case: Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;</ID>
     <ID>LongParameterList:CaseExt.kt:fun &lt;A1, A2, A3, A4, A5, A6&gt; case: Case6&lt;A1, A2, A3, A4, A5, A6&gt;</ID>
-    <ID>MaxLineLength:GivenExt.kt:test: suspend BehaviorSpecGivenContainerScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7) -&gt; Unit</ID>
-    <ID>MaxLineLength:GivenExt.kt:test: suspend BehaviorSpecGivenContainerScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7, arg8: A8) -&gt; Unit</ID>
-    <ID>MaximumLineLength:GivenExt.kt:Unit</ID>
     <ID>NamedArguments:CaseExt.kt:Case4(arg1, arg2, arg3, arg4)</ID>
     <ID>NamedArguments:CaseExt.kt:Case5(arg1, arg2, arg3, arg4, arg5)</ID>
     <ID>NamedArguments:CaseExt.kt:Case6(arg1, arg2, arg3, arg4, arg5, arg6)</ID>
@@ -26,7 +23,6 @@
     <ID>NamedArguments:CaseExt.kt:Case8(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)</ID>
     <ID>NamedLiteralArgument:BehaviorSpecExt.kt:"call test class"</ID>
     <ID>NamedLiteralArgument:BehaviorSpecExt.kt:"should verify result"</ID>
-    <ID>NamedLiteralArgument:GivenExt.kt:"unreachable"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExt.kt:"unreachable"</ID>
     <ID>NamedLiteralArgument:TestReport.kt:"""\b(?:[a-z_]\w*\.)+([A-Z][\w$]*)(?:/0x[0-9a-f]+)?@[0-9a-f]+\b"""</ID>
     <ID>NamedLiteralArgument:TestReport.kt:'$'</ID>
@@ -43,15 +39,8 @@
     <ID>OneClassPerFile:Case.kt:Case6&lt;A1, A2, A3, A4, A5, A6&gt;</ID>
     <ID>OneClassPerFile:Case.kt:Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;</ID>
     <ID>OneClassPerFile:Case.kt:Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;</ID>
-    <ID>ParameterListWrapping:GivenExt.kt:(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7)</ID>
-    <ID>ParameterListWrapping:GivenExt.kt:(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7, arg8: A8)</ID>
-    <ID>ParameterWrapping:GivenExt.kt:test: suspend BehaviorSpecGivenContainerScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7) -&gt; Unit</ID>
-    <ID>ParameterWrapping:GivenExt.kt:test: suspend BehaviorSpecGivenContainerScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7, arg8: A8) -&gt; Unit</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:TestReport.kt:Throwable()</ID>
-    <ID>TooManyFunctions:GivenExt.kt:io.github.nakulov.kotestkit.GivenExt.kt</ID>
     <ID>TooManyFunctions:ShouldThrowTestExt.kt:io.github.nakulov.kotestkit.ShouldThrowTestExt.kt</ID>
-    <ID>TrailingCommaOnCallSite:GivenExt.kt:( case.arg1, case.arg2, case.arg3, case.arg4, case.arg5, case.arg6, case.arg7, case.arg8 )</ID>
-    <ID>TrailingCommaOnCallSite:GivenExt.kt:( ts = cases.toList(), nameFn = nameFn )</ID>
     <ID>TrailingCommaOnDeclarationSite:BehaviorSpecExt.kt:( test: suspend BehaviorSpecWhenContainerScope.() -&gt; Unit )</ID>
     <ID>TrailingCommaOnDeclarationSite:BehaviorSpecExt.kt:( test: suspend TestScope.() -&gt; Unit )</ID>
     <ID>TrailingCommaOnDeclarationSite:Case.kt:Case1$( val arg1: A1 )</ID>
@@ -59,46 +48,6 @@
     <ID>TrailingCommaOnDeclarationSite:CaseExt.kt:( arg1: A1 )</ID>
     <ID>TrailingCommaOnDeclarationSite:CaseExt.kt:( arg1: A1, arg2: A2 )</ID>
     <ID>TrailingCommaOnDeclarationSite:CaseExt.kt:( arg1: A1, arg2: A2, arg3: A3 )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case1&lt;A1&gt;) -&gt; String, vararg cases: Case1&lt;A1&gt;, test: suspend BehaviorSpecGivenContainerScope.(arg1: A1) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case1&lt;A1&gt;) -&gt; String, vararg cases: Case1&lt;A1&gt;, test: suspend TestScope.(arg1: A1) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case2&lt;A1, A2&gt;) -&gt; String, vararg cases: Case2&lt;A1, A2&gt;, test: suspend BehaviorSpecGivenContainerScope.(arg1: A1, arg2: A2) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case2&lt;A1, A2&gt;) -&gt; String, vararg cases: Case2&lt;A1, A2&gt;, test: suspend TestScope.(arg1: A1, arg2: A2) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case3&lt;A1, A2, A3&gt;) -&gt; String, vararg cases: Case3&lt;A1, A2, A3&gt;, test: suspend BehaviorSpecGivenContainerScope.(arg1: A1, arg2: A2, arg3: A3) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case3&lt;A1, A2, A3&gt;) -&gt; String, vararg cases: Case3&lt;A1, A2, A3&gt;, test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case4&lt;A1, A2, A3, A4&gt;) -&gt; String, vararg cases: Case4&lt;A1, A2, A3, A4&gt;, test: suspend BehaviorSpecGivenContainerScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case4&lt;A1, A2, A3, A4&gt;) -&gt; String, vararg cases: Case4&lt;A1, A2, A3, A4&gt;, test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case5&lt;A1, A2, A3, A4, A5&gt;) -&gt; String, vararg cases: Case5&lt;A1, A2, A3, A4, A5&gt;, test: suspend BehaviorSpecGivenContainerScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case5&lt;A1, A2, A3, A4, A5&gt;) -&gt; String, vararg cases: Case5&lt;A1, A2, A3, A4, A5&gt;, test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case6&lt;A1, A2, A3, A4, A5, A6&gt;) -&gt; String, vararg cases: Case6&lt;A1, A2, A3, A4, A5, A6&gt;, test: suspend BehaviorSpecGivenContainerScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case6&lt;A1, A2, A3, A4, A5, A6&gt;) -&gt; String, vararg cases: Case6&lt;A1, A2, A3, A4, A5, A6&gt;, test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;) -&gt; String, vararg cases: Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;, test: suspend BehaviorSpecGivenContainerScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;) -&gt; String, vararg cases: Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;, test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;) -&gt; String, vararg cases: Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;, test: suspend BehaviorSpecGivenContainerScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7, arg8: A8) -&gt; Unit )</ID>
-    <ID>TrailingCommaOnDeclarationSite:GivenExt.kt:( nameFn: (Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;) -&gt; String, vararg cases: Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;, test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7, arg8: A8) -&gt; Unit )</ID>
-    <ID>UnusedParameter:GivenExt.kt:nameFn: (Case1&lt;A1&gt;) -&gt; String</ID>
-    <ID>UnusedParameter:GivenExt.kt:nameFn: (Case2&lt;A1, A2&gt;) -&gt; String</ID>
-    <ID>UnusedParameter:GivenExt.kt:nameFn: (Case3&lt;A1, A2, A3&gt;) -&gt; String</ID>
-    <ID>UnusedParameter:GivenExt.kt:nameFn: (Case4&lt;A1, A2, A3, A4&gt;) -&gt; String</ID>
-    <ID>UnusedParameter:GivenExt.kt:nameFn: (Case5&lt;A1, A2, A3, A4, A5&gt;) -&gt; String</ID>
-    <ID>UnusedParameter:GivenExt.kt:nameFn: (Case6&lt;A1, A2, A3, A4, A5, A6&gt;) -&gt; String</ID>
-    <ID>UnusedParameter:GivenExt.kt:nameFn: (Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;) -&gt; String</ID>
-    <ID>UnusedParameter:GivenExt.kt:nameFn: (Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;) -&gt; String</ID>
-    <ID>UnusedParameter:GivenExt.kt:test: suspend TestScope.(arg1: A1) -&gt; Unit</ID>
-    <ID>UnusedParameter:GivenExt.kt:test: suspend TestScope.(arg1: A1, arg2: A2) -&gt; Unit</ID>
-    <ID>UnusedParameter:GivenExt.kt:test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3) -&gt; Unit</ID>
-    <ID>UnusedParameter:GivenExt.kt:test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4) -&gt; Unit</ID>
-    <ID>UnusedParameter:GivenExt.kt:test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5) -&gt; Unit</ID>
-    <ID>UnusedParameter:GivenExt.kt:test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6) -&gt; Unit</ID>
-    <ID>UnusedParameter:GivenExt.kt:test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7) -&gt; Unit</ID>
-    <ID>UnusedParameter:GivenExt.kt:test: suspend TestScope.(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5, arg6: A6, arg7: A7, arg8: A8) -&gt; Unit</ID>
-    <ID>UnusedParameter:GivenExt.kt:vararg cases: Case1&lt;A1&gt;</ID>
-    <ID>UnusedParameter:GivenExt.kt:vararg cases: Case2&lt;A1, A2&gt;</ID>
-    <ID>UnusedParameter:GivenExt.kt:vararg cases: Case3&lt;A1, A2, A3&gt;</ID>
-    <ID>UnusedParameter:GivenExt.kt:vararg cases: Case4&lt;A1, A2, A3, A4&gt;</ID>
-    <ID>UnusedParameter:GivenExt.kt:vararg cases: Case5&lt;A1, A2, A3, A4, A5&gt;</ID>
-    <ID>UnusedParameter:GivenExt.kt:vararg cases: Case6&lt;A1, A2, A3, A4, A5, A6&gt;</ID>
-    <ID>UnusedParameter:GivenExt.kt:vararg cases: Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;</ID>
-    <ID>UnusedParameter:GivenExt.kt:vararg cases: Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;</ID>
     <ID>UnusedParameter:ShouldThrowTestExt.kt:block: suspend TestScope.() -&gt; Any?</ID>
     <ID>UnusedParameter:ShouldThrowTestExt.kt:message: String</ID>
     <ID>UnusedParameter:ShouldThrowTestExt.kt:options: TestOptions = TestOptions()</ID>

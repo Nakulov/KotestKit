@@ -215,7 +215,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: публичный API ядра без находок detekt
   - [x] Задача 1: `shouldReturnTest` — по файлам получателя
-  - [ ] Задача 2: `withGivens` — заглушки в отдельный файл
+  - [x] Задача 2: `withGivens` — заглушки в отдельный файл
   - [ ] Задача 3: `shouldThrow*Test` — по файлам получателя
   - [ ] Задача 4: `Case`, `case`, `` `when` `` — согласованные подавления
   - [ ] Задача 5: `TestReport` — стек через `StackWalker`
@@ -427,9 +427,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/GivenExt.kt` — только 8 рабочих перегрузок
 - Создать: `src/main/kotlin/io/github/nakulov/kotestkit/GivenForbiddenExt.kt` — 8 заглушек и `WITH_GIVENS_MESSAGE`
 
-- [ ] 1. Падающий тест: не применим — перенос без поведения; проверка — существующий `GivenExtSpec` (2 теста) и `grep` шага 5.
-- [ ] 2. Запустить `./gradlew :test --tests '*GivenExtSpec*'` до правки — `BUILD SUCCESSFUL`, 2 теста.
-- [ ] 3. Минимальный код. `GivenExt.kt` — импорты `BehaviorSpecGivenContainerScope`, `BehaviorSpecRootScope`, `io.kotest.datatest.withGivens`; 8 перегрузок `BehaviorSpecRootScope.withGivens` с висячими запятыми; 1 аргумент:
+- [x] 1. Падающий тест: не применим — перенос без поведения; проверка — существующий `GivenExtSpec` (2 теста) и `grep` шага 5.
+- [x] 2. Запустить `./gradlew :test --tests '*GivenExtSpec*'` до правки — `BUILD SUCCESSFUL`, 2 теста.
+- [x] 3. Минимальный код. `GivenExt.kt` — импорты `BehaviorSpecGivenContainerScope`, `BehaviorSpecRootScope`, `io.kotest.datatest.withGivens`; 8 перегрузок `BehaviorSpecRootScope.withGivens` с висячими запятыми; 1 аргумент:
   ```kotlin
   fun <A1> BehaviorSpecRootScope.withGivens(
       nameFn: (Case1<A1>) -> String,
@@ -476,9 +476,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   ): Unit = error(message = "unreachable")
   ```
   2–8 аргументов — так же, тип `test` у 7–8 — столбцом, как выше.
-- [ ] 4. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — `BUILD SUCCESSFUL`, 2 теста.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `GivenExt`, `GivenForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «Заглушки withGivens в отдельном файле».
+- [x] 4. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — `BUILD SUCCESSFUL`, 2 теста.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `GivenExt`, `GivenForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «Заглушки withGivens в отдельном файле».
 
 ### Задача 3: `shouldThrow*Test` — по файлам получателя
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestExt.kt` — построители `throws*Test` и перегрузки `AbstractSpec`
