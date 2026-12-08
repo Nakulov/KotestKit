@@ -1,15 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>BehaviorSpecOnly:WithJsonSpec.kt:WithJsonSpec : StringSpec</ID>
-    <ID>BinaryExpressionWrapping:WithJsonSpec.kt:WithJsonSpec$run.tests.single().result.errorOrNull?.message shouldContain "does not contain element with name 'OWNER' at path $.role"</ID>
-    <ID>MaxLineLength:WithJsonSpec.kt:WithJsonSpec$run.tests.single().result.errorOrNull?.message shouldContain "does not contain element with name 'OWNER' at path $.role"</ID>
-    <ID>MaximumLineLength:WithJsonSpec.kt:WithJsonSpec$"</ID>
-    <ID>NamedLiteralArgument:WithJsonSpec.kt:WithJsonSpec$"dto/user/new_server_fields.json -&gt; UserDto"</ID>
-    <ID>NamedLiteralArgument:WithJsonSpec.kt:WithJsonSpec$"dto/user/new_server_fields.json"</ID>
-    <ID>NamedLiteralArgument:WithJsonSpec.kt:WithJsonSpec$"Аня"</ID>
-    <ID>NamedLiteralArgument:WithJsonSpec.kt:WithJsonSpec$1</ID>
-    <ID>NamedLiteralArgument:WithJsonSpec.kt:WithJsonSpec$null</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>

@@ -250,7 +250,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - PR 5: тесты serialization по стандарту
   - [x] Задача 23: тестовые модели по файлам с `@SerialName`
   - [x] Задача 24: `JsonTestScopeSpec`
-  - [ ] Задача 25: `WithJsonSpec`
+  - [x] Задача 25: `WithJsonSpec`
   - [ ] Задача 26: бейзлайн test serialization удалён
   - [ ] Приёмка
 - PR 6: примеры ядра в README по стандарту
@@ -2056,9 +2056,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ### Задача 25: `WithJsonSpec`
 - Изменить: `serialization/src/test/kotlin/io/github/nakulov/kotestkit/serialization/WithJsonSpec.kt`
 
-- [ ] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (3) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` до перевода — 3 теста.
-- [ ] 3. Минимальный код:
+- [x] 1. Падающий тест: не применим — перевод формы без поведения; проверка — число тестов (3) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` до перевода — 3 теста.
+- [x] 3. Минимальный код:
   ```kotlin
   package io.github.nakulov.kotestkit.serialization
 
@@ -2122,9 +2122,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       }
   })
   ```
-- [ ] 4. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` — `BUILD SUCCESSFUL`, 3.
-- [ ] 5. Шаг «Detekt задачи», набор serialization `src/test`; файл `WithJsonSpec` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «WithJsonSpec на BehaviorSpec».
+- [x] 4. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` — `BUILD SUCCESSFUL`, 3.
+- [x] 5. Шаг «Detekt задачи», набор serialization `src/test`; файл `WithJsonSpec` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «WithJsonSpec на BehaviorSpec».
 
 ### Задача 26: бейзлайн test serialization удалён
 - Удалить: `serialization/detekt-baseline-test.xml`
