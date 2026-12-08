@@ -256,7 +256,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - PR 6: примеры ядра в README по стандарту
   - [x] Задача 27: первый тест — `Greeter`, `GreeterSpec`
   - [x] Задача 28: вызовы зависимостей — `Order`, `OrderRepository`, `OrderService`, `OrderServiceSpec`
-  - [ ] Задача 29: `FragmentsExample` и его классы
+  - [x] Задача 29: `FragmentsExample` и его классы
   - [ ] Задача 30: `ReadmeSyncSpec`
   - [ ] Приёмка
 - PR 7: примеры JSON в README по стандарту
@@ -2258,7 +2258,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Изменить: `readme/FragmentsExample.kt` — именованные литералы, константы, имена параметров лямбд, `getPricePerKilo`
 - Изменить: `README.md` — фрагменты раздела «Примеры» (блоки после подписей «Значение, с заглушкой мока:» … «Случай вне стандарта:», кроме «Вызовы зависимостей»)
 
-- [ ] 1. Падающий тест: блоки README заменяются (по подписи перед блоком):
+- [x] 1. Падающий тест: блоки README заменяются (по подписи перед блоком):
   «Значение, с заглушкой мока:»
   ```kotlin
   shouldReturnTest(expected = 20, options = TestOptions(name = "налог по ставке страны")) {
@@ -2344,8 +2344,8 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       }
   }
   ```
-- [ ] 2. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` — падает: изменённые фрагменты не найдены.
-- [ ] 3. Минимальный код. Объявления:
+- [x] 2. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` — падает: изменённые фрагменты не найдены.
+- [x] 3. Минимальный код. Объявления:
   ```kotlin
   // TaxRates.kt
   package io.github.nakulov.kotestkit.readme
@@ -2512,9 +2512,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       }
   })
   ```
-- [ ] 4. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*' --tests '*FragmentsExample*'` — `BUILD SUCCESSFUL`, 1 + 17.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `FragmentsExample`, `TaxRates`, `TaxCalculator`, `TaskQueue`, `Discount`, `GetPricePerKilo` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «Фрагменты README в форме банка».
+- [x] 4. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*' --tests '*FragmentsExample*'` — `BUILD SUCCESSFUL`, 1 + 17.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `FragmentsExample`, `TaxRates`, `TaxCalculator`, `TaskQueue`, `Discount`, `GetPricePerKilo` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «Фрагменты README в форме банка».
 
 ### Задача 30: `ReadmeSyncSpec`
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/readme/ReadmeSyncSpec.kt` — на `BehaviorSpec`, логика сверки прежняя

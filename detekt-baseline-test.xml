@@ -4,40 +4,7 @@
   <CurrentIssues>
     <ID>BehaviorSpecOnly:ReadmeSyncSpec.kt:ReadmeSyncSpec : StringSpec</ID>
     <ID>ImportOrdering:JsonExample.kt:import io.github.nakulov.kotestkit.serialization.DefaultTestJson import io.github.nakulov.kotestkit.serialization.withJson import io.kotest.core.spec.style.BehaviorSpec import java.math.BigDecimal import kotlinx.serialization.Contextual import kotlinx.serialization.KSerializer import kotlinx.serialization.Serializable import kotlinx.serialization.descriptors.PrimitiveKind import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor import kotlinx.serialization.encoding.Decoder import kotlinx.serialization.encoding.Encoder import kotlinx.serialization.json.Json import kotlinx.serialization.modules.SerializersModule</ID>
-    <ID>MagicNumber:FragmentsExample.kt:Discount$100</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$0.333</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$100</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$180</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$1e-12</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$1e-3</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$2.5</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$20</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$200</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$3.0</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$5.0</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$50</ID>
-    <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$90</ID>
-    <ID>MagicNumber:FragmentsExample.kt:TaxCalculator$100</ID>
     <ID>MagicNumber:JsonExample.kt:PaymentDtoTest$7</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$"RU"</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$"Скидка должна быть от 0 до 100: 150"</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$"заполненный кэш"</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$"пустой кэш"</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$"скидка 50%"</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$0</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$1</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$1.0</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$100</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$180</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$2</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$2.0</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$2.5</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$20</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$200</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$3.0</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$5.0</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$50</ID>
-    <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$90</ID>
     <ID>NamedLiteralArgument:JsonExample.kt:BigDecimalSerializer$"BigDecimal"</ID>
     <ID>NamedLiteralArgument:JsonExample.kt:PaymentDtoTest$"199.90"</ID>
     <ID>NamedLiteralArgument:JsonExample.kt:PaymentDtoTest$"dto/payment/card.json"</ID>
@@ -54,17 +21,11 @@
     <ID>NamedLiteralArgument:ReadmeSyncSpec.kt:ReadmeSyncSpec$"\n"</ID>
     <ID>NamedLiteralArgument:ReadmeSyncSpec.kt:ReadmeSyncSpec$"```kotlin\\n(.*?)```"</ID>
     <ID>NamedLiteralArgument:ReadmeSyncSpec.kt:ReadmeSyncSpec$"src/test/kotlin/io/github/nakulov/kotestkit/readme"</ID>
-    <ID>NoImplicitIt:FragmentsExample.kt:FragmentsExample${ "цена: ${it.arg2}" }</ID>
-    <ID>NoImplicitIt:FragmentsExample.kt:FragmentsExample${ "цена: ${it.arg2}, вес: ${it.arg3}" }</ID>
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ it.extension == "kt" &amp;&amp; it.name != "ReadmeSyncSpec.kt" }</ID>
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ it.groupValues[1] }</ID>
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ it.trim() }</ID>
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ normalize(it) in examples }</ID>
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ normalize(it.readText()) }</ID>
-    <ID>OneClassPerFile:FragmentsExample.kt:Discount</ID>
-    <ID>OneClassPerFile:FragmentsExample.kt:FragmentsExample : BehaviorSpec</ID>
-    <ID>OneClassPerFile:FragmentsExample.kt:TaskQueue</ID>
-    <ID>OneClassPerFile:FragmentsExample.kt:TaxCalculator</ID>
     <ID>OneClassPerFile:JsonExample.kt:BigDecimalSerializer : KSerializer</ID>
     <ID>OneClassPerFile:JsonExample.kt:PaymentDto</ID>
     <ID>OneClassPerFile:JsonExample.kt:PaymentDtoTest : BehaviorSpec</ID>
