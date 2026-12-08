@@ -7,28 +7,13 @@
     <ID>ArgumentListWrapping:CallSite.kt:("*S KotlinDebug", "")</ID>
     <ID>ArgumentListWrapping:CallSite.kt:(frame.lineNumber)</ID>
     <ID>ArgumentListWrapping:CallSite.kt:(it.trim())</ID>
-    <ID>ArgumentListWrapping:JsonTest.kt:(TestNameBuilder.builder(options.name ?: defaultName).build(), TestType.Test)</ID>
-    <ID>ArgumentListWrapping:JsonTest.kt:(options.name ?: defaultName)</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:CallSite.kt:val (inputStart, repeat, outputStart, increment) = destructured</ID>
     <ID>FunctionLiteral:CallSite.kt:&lt;anonymous&gt;</ID>
-    <ID>FunctionSignature:JsonTest.kt:@OptIn(KotestInternal::class) private fun register</ID>
-    <ID>FunctionSignature:JsonTest.kt:@PublishedApi internal fun roundTripTest</ID>
-    <ID>LongParameterList:JsonTest.kt:@PublishedApi internal fun decodeTest</ID>
-    <ID>LongParameterList:JsonTest.kt:@PublishedApi internal fun roundTripTest</ID>
-    <ID>LongParameterList:JsonTest.kt:@Suppress("UNCHECKED_CAST") @PublishedApi internal fun encodeTest</ID>
-    <ID>LongParameterList:JsonTest.kt:@Suppress("UNCHECKED_CAST") private fun roundTripTest</ID>
     <ID>MaxLineLength:CallSite.kt:*</ID>
     <ID>MaxLineLength:CallSite.kt:return section.lineSequence().firstNotNullOfOrNull { KOTLIN_DEBUG_LINE.matchEntire(it.trim())?.inputLine(frame.lineNumber) }</ID>
     <ID>MaxLineLength:CallSite.kt:val section = classFile.use { it.readBytes().decodeToString() }.substringAfter("*S KotlinDebug", "").substringAfter("*L\n").substringBefore("*E")</ID>
-    <ID>MaxLineLength:JsonTest.kt:internal</ID>
-    <ID>MaxLineLength:JsonTest.kt:private</ID>
-    <ID>MaxLineLength:JsonTest.kt:val</ID>
     <ID>MaximumLineLength:CallSite.kt:)</ID>
     <ID>MaximumLineLength:CallSite.kt:}</ID>
-    <ID>MaximumLineLength:JsonTest.kt:)</ID>
-    <ID>MaximumLineLength:JsonTest.kt:{</ID>
-    <ID>NamedArguments:JsonTest.kt:roundTripTest(spec, json, resource, typeName, options) { json.serializersModule.serializer(type) }</ID>
-    <ID>NamedArguments:JsonTest.kt:roundTripTest(spec, json, resource, typeName, options) { serializer }</ID>
     <ID>NamedLiteralArgument:CallSite.kt:""</ID>
     <ID>NamedLiteralArgument:CallSite.kt:"""(\d+)#\d+(?:,(\d+))?:(\d+)(?:,(\d+))?"""</ID>
     <ID>NamedLiteralArgument:CallSite.kt:"*E"</ID>
@@ -37,20 +22,11 @@
     <ID>NamedLiteralArgument:CallSite.kt:'$'</ID>
     <ID>NamedLiteralArgument:CallSite.kt:'.'</ID>
     <ID>NamedLiteralArgument:CallSite.kt:'/'</ID>
-    <ID>NamedLiteralArgument:JsonTest.kt:"$resource -&gt; ${typeName ?: "&lt;anonymous&gt;"}"</ID>
-    <ID>NamedLiteralArgument:JsonTest.kt:"$resource &lt;-&gt; ${typeName ?: "&lt;anonymous&gt;"}"</ID>
-    <ID>NamedLiteralArgument:JsonTest.kt:"${typeName ?: "&lt;anonymous&gt;"} -&gt; $resource"</ID>
-    <ID>NamedLiteralArgument:JsonTest.kt:"/"</ID>
-    <ID>NamedLiteralArgument:JsonTest.kt:"resource $path not found"</ID>
     <ID>NoImplicitIt:CallSite.kt:{ KOTLIN_DEBUG_LINE.matchEntire(it.trim())?.inputLine(frame.lineNumber) }</ID>
     <ID>NoImplicitIt:CallSite.kt:{ it.className.substringBefore('$') !in LIBRARY_CLASSES }</ID>
     <ID>NoImplicitIt:CallSite.kt:{ it.readBytes().decodeToString() }</ID>
-    <ID>NoImplicitIt:JsonTest.kt:{ it.readBytes().decodeToString() }</ID>
     <ID>NoMultipleSpaces:DefaultTestJson.kt: </ID>
-    <ID>ParameterListWrapping:JsonTest.kt:(spec: BehaviorSpecRootScope, json: Json, resource: String, typeName: String, options: TestOptions, serializer: KSerializer&lt;*&gt;)</ID>
-    <ID>ParameterListWrapping:JsonTest.kt:(spec: BehaviorSpecRootScope, options: TestOptions, defaultName: String, test: suspend TestScope.() -&gt; Unit)</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:CallSite.kt:Throwable()</ID>
-    <ID>TooGenericExceptionCaught:JsonTest.kt:e: Throwable</ID>
     <ID>UnusedParameter:WithJson.kt:block: JsonTestScope.() -&gt; Unit</ID>
     <ID>UnusedParameter:WithJson.kt:json: Json = DefaultTestJson</ID>
     <ID>Wrapping:CallSite.kt:KOTLIN_DEBUG_LINE.matchEntire(it.trim())?.inputLine(frame.lineNumber)</ID>

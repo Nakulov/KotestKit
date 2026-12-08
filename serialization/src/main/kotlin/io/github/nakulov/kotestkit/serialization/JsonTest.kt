@@ -17,6 +17,8 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import kotlin.reflect.KType
 
+// @PublishedApi: сигнатура встроена в код потребителя, сократить параметры — сломать собранные спеки.
+@Suppress("LongParameterList")
 @PublishedApi
 internal fun decodeTest(
     spec: BehaviorSpecRootScope,
@@ -27,12 +29,18 @@ internal fun decodeTest(
     options: TestOptions,
     serializer: () -> KSerializer<*>,
 ) {
-    register(spec, options, "$resource -> ${typeName ?: "<anonymous>"}") {
+    register(
+        spec,
+        options,
+        defaultName = "$resource -> ${typeName ?: "<anonymous>"}",
+    ) {
         json.decodeFromString(serializer(), readResource(resource)) shouldBe expected
     }
 }
 
-@Suppress("UNCHECKED_CAST")
+// @PublishedApi: сигнатура встроена в код потребителя, сократить параметры — сломать собранные спеки.
+// UNCHECKED_CAST: сериализатор приходит как KSerializer<*>, тип значения знает только вызывающий код.
+@Suppress("UNCHECKED_CAST", "LongParameterList")
 @PublishedApi
 internal fun encodeTest(
     spec: BehaviorSpecRootScope,
@@ -43,11 +51,17 @@ internal fun encodeTest(
     options: TestOptions,
     serializer: () -> KSerializer<*>,
 ) {
-    register(spec, options, "${typeName ?: "<anonymous>"} -> $resource") {
+    register(
+        spec,
+        options,
+        defaultName = "${typeName ?: "<anonymous>"} -> $resource",
+    ) {
         json.encodeToString(serializer() as KSerializer<Any>, value) shouldEqualJson readResource(resource)
     }
 }
 
+// @PublishedApi: сигнатура встроена в код потребителя, сократить параметры — сломать собранные спеки.
+@Suppress("LongParameterList")
 @PublishedApi
 internal fun roundTripTest(
     spec: BehaviorSpecRootScope,
@@ -58,15 +72,38 @@ internal fun roundTripTest(
     type: KType,
 ) {
     // Сериализатор ищется в тесте: нет сериализатора у одного типа — падает его тест, а не вся спека.
-    roundTripTest(spec, json, resource, typeName, options) { json.serializersModule.serializer(type) }
+    roundTripTest(
+        spec = spec,
+        json = json,
+        resource = resource,
+        typeName = typeName,
+        options = options,
+    ) { json.serializersModule.serializer(type) }
 }
 
+// @PublishedApi: сигнатура встроена в код потребителя, сократить параметры — сломать собранные спеки.
+@Suppress("LongParameterList")
 @PublishedApi
-internal fun roundTripTest(spec: BehaviorSpecRootScope, json: Json, resource: String, typeName: String, options: TestOptions, serializer: KSerializer<*>) {
-    roundTripTest(spec, json, resource, typeName, options) { serializer }
+internal fun roundTripTest(
+    spec: BehaviorSpecRootScope,
+    json: Json,
+    resource: String,
+    typeName: String,
+    options: TestOptions,
+    serializer: KSerializer<*>,
+) {
+    roundTripTest(
+        spec = spec,
+        json = json,
+        resource = resource,
+        typeName = typeName,
+        options = options,
+    ) { serializer }
 }
 
-@Suppress("UNCHECKED_CAST")
+// Общая часть двух @PublishedApi перегрузок: параметры приходят из их сигнатур как есть.
+// UNCHECKED_CAST: сериализатор приходит как KSerializer<*>, тип значения знает только вызывающий код.
+@Suppress("UNCHECKED_CAST", "LongParameterList")
 private fun roundTripTest(
     spec: BehaviorSpecRootScope,
     json: Json,
@@ -80,7 +117,11 @@ private fun roundTripTest(
         encodeDefaults = true
         explicitNulls = true
     }
-    register(spec, options, "$resource <-> ${typeName ?: "<anonymous>"}") {
+    register(
+        spec,
+        options,
+        defaultName = "$resource <-> ${typeName ?: "<anonymous>"}",
+    ) {
         val source = readResource(resource)
         // Запись тем же сериализатором, что и разбор: у полиморфного корня иначе пропадёт дискриминатор.
         val rootSerializer = serializer() as KSerializer<Any>
@@ -95,17 +136,25 @@ private fun roundTripTest(
 
 /** Ставит место вызова первым в стек: ошибки kotlinx и сравнения иначе не ведут к строке спеки. */
 @OptIn(KotestInternal::class)
-private fun register(spec: BehaviorSpecRootScope, options: TestOptions, defaultName: String, test: suspend TestScope.() -> Unit) {
+private fun register(
+    spec: BehaviorSpecRootScope,
+    options: TestOptions,
+    defaultName: String,
+    test: suspend TestScope.() -> Unit,
+) {
     val site = callSite()
-    val definition = TestDefinitionBuilder.builder(TestNameBuilder.builder(options.name ?: defaultName).build(), TestType.Test)
+    val name = TestNameBuilder.builder(options.name ?: defaultName)
+        .build()
+    val definition = TestDefinitionBuilder.builder(name, TestType.Test)
         .withXmethod(TestXMethod.NONE)
         .withConfig(options.config)
         .build {
             try {
                 test()
-            } catch (e: Throwable) {
-                e.stackTrace = arrayOf(site) + e.stackTrace
-                throw e
+            } catch (@Suppress("TooGenericExceptionCaught") failure: Throwable) {
+                // Ловим и AssertionError: место вызова — к любому падению теста, исключение летит дальше.
+                failure.stackTrace = arrayOf(site) + failure.stackTrace
+                throw failure
             }
         }
     spec.add(definition)
@@ -113,7 +162,9 @@ private fun register(spec: BehaviorSpecRootScope, options: TestOptions, defaultN
 
 /** Ресурс classpath от корня `src/test/resources`; ведущий `/` допускается. */
 private fun readResource(path: String): String {
-    val stream = Thread.currentThread().contextClassLoader.getResourceAsStream(path.removePrefix("/"))
-        ?: throw AssertionError("resource $path not found")
-    return stream.use { it.readBytes().decodeToString() }
+    val stream = Thread.currentThread()
+        .contextClassLoader
+        .getResourceAsStream(path.removePrefix(prefix = "/"))
+        ?: throw AssertionError(/* detailMessage = */ "resource $path not found")
+    return stream.use { input -> input.readBytes().decodeToString() }
 }
