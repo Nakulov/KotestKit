@@ -225,7 +225,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 7: `JsonTestScope` — подавления, именованные аргументы
   - [x] Задача 8: `JsonTest` — подавления, именованные литералы
   - [x] Задача 9: `CallSite` — `StackWalker`, именованные группы
-  - [ ] Задача 10: `WithJson`, `DefaultTestJson`
+  - [x] Задача 10: `WithJson`, `DefaultTestJson`
   - [ ] Задача 11: бейзлайн main serialization удалён
   - [ ] Приёмка
 - PR 3: спеки `shouldReturnTest` на `BehaviorSpec`
@@ -1069,9 +1069,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Изменить: `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/WithJson.kt:15-21` — подавление заглушек
 - Изменить: `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/DefaultTestJson.kt:7-11` — одиночные пробелы перед комментарием
 
-- [ ] 1. Падающий тест: не применим — подавление и пробелы без поведения; проверка — `WithJsonSpec` (3 теста).
-- [ ] 2. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` до правки — `BUILD SUCCESSFUL`.
-- [ ] 3. Минимальный код. `WithJson.kt`:
+- [x] 1. Падающий тест: не применим — подавление и пробелы без поведения; проверка — `WithJsonSpec` (3 теста).
+- [x] 2. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` до правки — `BUILD SUCCESSFUL`.
+- [x] 3. Минимальный код. `WithJson.kt`:
   ```kotlin
   // Заглушка @Deprecated(ERROR): параметры нужны только для сигнатуры.
   @Deprecated(WITH_JSON_MESSAGE, level = DeprecationLevel.ERROR)
@@ -1096,9 +1096,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       coerceInputValues = true // новое значение enum или null — значение по умолчанию поля
   }
   ```
-- [ ] 4. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Шаг «Detekt задачи», набор serialization `src/main`; файлы `WithJson`, `DefaultTestJson` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «WithJson и DefaultTestJson по стандарту».
+- [x] 4. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Шаг «Detekt задачи», набор serialization `src/main`; файлы `WithJson`, `DefaultTestJson` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «WithJson и DefaultTestJson по стандарту».
 
 ### Задача 11: бейзлайн main serialization удалён
 - Удалить: `serialization/detekt-baseline-main.xml`
