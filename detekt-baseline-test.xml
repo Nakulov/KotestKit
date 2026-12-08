@@ -2,22 +2,8 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$("1", "2", "3", "4", "5")</ID>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$("1", "2", "3", "4", "5", "6")</ID>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$("1", "2", "3", "4", "5", "6", "7")</ID>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$("1", "2", "3", "4", "5", "6", "7", "8")</ID>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$("p", "q", "r", "s", "t")</ID>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$("p", "q", "r", "s", "t", "u")</ID>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$("p", "q", "r", "s", "t", "u", "v")</ID>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$("p", "q", "r", "s", "t", "u", "v", "w")</ID>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$(nameFn = { "$it" }, case("1", "2", "3", "4", "5"), case("p", "q", "r", "s", "t"))</ID>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6"), case("p", "q", "r", "s", "t", "u"))</ID>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6", "7"), case("p", "q", "r", "s", "t", "u", "v"))</ID>
-    <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6", "7", "8"), case("p", "q", "r", "s", "t", "u", "v", "w"))</ID>
-    <ID>BehaviorSpecOnly:GivenExtSpec.kt:GivenExtSpec : StringSpec</ID>
     <ID>BehaviorSpecOnly:ReadmeSyncSpec.kt:ReadmeSyncSpec : StringSpec</ID>
     <ID>BehaviorSpecOnly:RunSpecSpec.kt:RunSpecSpec : StringSpec</ID>
-    <ID>FunctionLiteral:GivenExtSpec.kt:GivenExtSpec$&lt;anonymous&gt;</ID>
     <ID>ImportOrdering:JsonExample.kt:import io.github.nakulov.kotestkit.serialization.DefaultTestJson import io.github.nakulov.kotestkit.serialization.withJson import io.kotest.core.spec.style.BehaviorSpec import java.math.BigDecimal import kotlinx.serialization.Contextual import kotlinx.serialization.KSerializer import kotlinx.serialization.Serializable import kotlinx.serialization.descriptors.PrimitiveKind import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor import kotlinx.serialization.encoding.Decoder import kotlinx.serialization.encoding.Encoder import kotlinx.serialization.json.Json import kotlinx.serialization.modules.SerializersModule</ID>
     <ID>MagicNumber:FragmentsExample.kt:Discount$100</ID>
     <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$0.333</ID>
@@ -33,24 +19,7 @@
     <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$50</ID>
     <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$90</ID>
     <ID>MagicNumber:FragmentsExample.kt:TaxCalculator$100</ID>
-    <ID>MagicNumber:GivenExtSpec.kt:GivenExtSpec$16</ID>
-    <ID>MagicNumber:GivenExtSpec.kt:GivenExtSpec$8</ID>
     <ID>MagicNumber:JsonExample.kt:PaymentDtoTest$7</ID>
-    <ID>MaxLineLength:GivenExtSpec.kt:GivenExtSpec$withGivens(nameFn = { "$it" }, case("1", "2", "3", "4", "5"), case("p", "q", "r", "s", "t")) { _, _, _, _, _ -&gt; }</ID>
-    <ID>MaxLineLength:GivenExtSpec.kt:GivenExtSpec$withGivens(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6"), case("p", "q", "r", "s", "t", "u")) { _, _, _, _, _, _ -&gt; }</ID>
-    <ID>MaxLineLength:GivenExtSpec.kt:GivenExtSpec$withGivens(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6", "7"), case("p", "q", "r", "s", "t", "u", "v")) { _, _, _, _, _, _, _ -&gt; }</ID>
-    <ID>MaxLineLength:GivenExtSpec.kt:GivenExtSpec$withGivens(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6", "7", "8"), case("p", "q", "r", "s", "t", "u", "v", "w")) { _, _, _, _, _, _, _, _ -&gt; }</ID>
-    <ID>MaximumLineLength:GivenExtSpec.kt:GivenExtSpec$}</ID>
-    <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("1", "2", "3", "4")</ID>
-    <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("1", "2", "3", "4", "5")</ID>
-    <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("1", "2", "3", "4", "5", "6")</ID>
-    <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("1", "2", "3", "4", "5", "6", "7")</ID>
-    <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("1", "2", "3", "4", "5", "6", "7", "8")</ID>
-    <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("p", "q", "r", "s")</ID>
-    <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("p", "q", "r", "s", "t")</ID>
-    <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("p", "q", "r", "s", "t", "u")</ID>
-    <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("p", "q", "r", "s", "t", "u", "v")</ID>
-    <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("p", "q", "r", "s", "t", "u", "v", "w")</ID>
     <ID>NamedLiteralArgument:DependencyCallsExample.kt:OrderServiceTest$"новый заказ"</ID>
     <ID>NamedLiteralArgument:FirstTestExample.kt:GreeterTest$"Аня"</ID>
     <ID>NamedLiteralArgument:FirstTestExample.kt:GreeterTest$"Привет, Аня!"</ID>
@@ -73,26 +42,6 @@
     <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$5.0</ID>
     <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$50</ID>
     <ID>NamedLiteralArgument:FragmentsExample.kt:FragmentsExample$90</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:")"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:", "</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:"Case${args.size}("</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"1"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"2"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"3"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"4"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"5"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"6"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"7"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"8"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"p"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"q"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"r"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"s"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"t"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"u"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"v"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$"w"</ID>
-    <ID>NamedLiteralArgument:GivenExtSpec.kt:GivenExtSpec$16</ID>
     <ID>NamedLiteralArgument:JsonExample.kt:BigDecimalSerializer$"BigDecimal"</ID>
     <ID>NamedLiteralArgument:JsonExample.kt:PaymentDtoTest$"199.90"</ID>
     <ID>NamedLiteralArgument:JsonExample.kt:PaymentDtoTest$"dto/payment/card.json"</ID>
@@ -115,9 +64,6 @@
     <ID>NamedLiteralArgument:RunSpecSpec.kt:RunSpecSpec$"w"</ID>
     <ID>NoImplicitIt:FragmentsExample.kt:FragmentsExample${ "цена: ${it.arg2}" }</ID>
     <ID>NoImplicitIt:FragmentsExample.kt:FragmentsExample${ "цена: ${it.arg2}, вес: ${it.arg3}" }</ID>
-    <ID>NoImplicitIt:GivenExtSpec.kt:GivenExtSpec${ "$it" }</ID>
-    <ID>NoImplicitIt:GivenExtSpec.kt:GivenExtSpec${ it.name }</ID>
-    <ID>NoImplicitIt:GivenExtSpec.kt:GivenExtSpec${ it.result.isSuccess }</ID>
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ it.extension == "kt" &amp;&amp; it.name != "ReadmeSyncSpec.kt" }</ID>
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ it.groupValues[1] }</ID>
     <ID>NoImplicitIt:ReadmeSyncSpec.kt:ReadmeSyncSpec${ it.trim() }</ID>
@@ -145,6 +91,5 @@
     <ID>RequiredSerialName:JsonExample.kt:UserDto$val id: Long</ID>
     <ID>RequiredSerialName:JsonExample.kt:UserDto$val name: String</ID>
     <ID>RequiredSerialName:JsonExample.kt:UserDto$val nickname: String?</ID>
-    <ID>Wrapping:GivenExtSpec.kt:GivenExtSpec$"$it"</ID>
   </CurrentIssues>
 </SmellBaseline>

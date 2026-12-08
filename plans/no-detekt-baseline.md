@@ -110,6 +110,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
     - `` `when` `` в `BehaviorSpecExt` — `FunctionNaming` — груминг 2/6;
     - класс `JsonTestScope` — `TooManyFunctions` (груминг 2/6) и `LargeClass` (изменено при плане, решение пользователя: после переноса параметров по KT-FMT-10 класс ≈ 500 строк при пороге 250, причина та же — заглушки обязаны быть членами);
     - класс `ReturnTestSpec` — `LargeClass` (изменено при плане, решение пользователя 2026-12-08: 8 тестов с проверкой 0–8 входов ≈ 295 строк кода при пороге 250; спеку не делить — тесты проверяют один файл, `ReturnTest.kt`);
+    - класс `GivenExtSpec` — `LargeClass` (изменено при плане, решение пользователя: тесты 1–8 входов и заглушек ≈ 300 строк кода при пороге 250; спеку не делить — тесты проверяют один файл, `GivenExt.kt`);
     - `JsonTest`: `decodeTest`, `encodeTest`, два `roundTripTest` с `@PublishedApi` и закрытый `roundTripTest` — `LongParameterList` (изменено при плане, решение пользователя: это не перегрузки по числу входов; сигнатура `@PublishedApi` встроена в код потребителя);
     - `catch` в `JsonTest.register` — `TooGenericExceptionCaught` — груминг 5/6;
     - компилятор, были до задачи, теперь с комментарием-причиной (изменено при плане, ревью В3): `UNCHECKED_CAST` у `encodeTest` и закрытого `roundTripTest` в `JsonTest`, `DEPRECATION` у заглушки `add(test: RootTest)` в `JsonTestScope`.
@@ -242,7 +243,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 18: `ShouldThrowTestContainerExtSpec`
   - [x] Задача 19: `ShouldThrowTestOptionsSpec`
   - [x] Задача 20: `ShouldThrowTestExtSpec` — корень
-  - [ ] Задача 21: `GivenExtSpec`
+  - [x] Задача 21: `GivenExtSpec`
   - [ ] Задача 22: `RunSpecSpec`
   - [ ] Приёмка
 - PR 5: тесты serialization по стандарту
@@ -1374,20 +1375,32 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/GivenExtSpec.kt` — на `BehaviorSpec`, ожидания из данных
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/GivenExtSpecData.kt` — ожидаемые аргументы и имена литералами (вместо `EXPECTED_NAMES`, `caseName`, `(1..8).map(Int::toString)`)
 
-- [ ] 1. Падающий тест: данные и спека:
+- [x] 1. Падающий тест: данные и спека:
   ```kotlin
   // GivenExtSpecData.kt
   package io.github.nakulov.kotestkit
 
   fun makeSeenArgs(): List<List<String>> {
+      return makeSeenArgsOneToThree() + makeSeenArgsFourToFive() + makeSeenArgsSixToEight()
+  }
+
+  fun makeSeenArgsOneToThree(): List<List<String>> {
       return listOf(
-          listOf("1"),
-          listOf("1", "2"),
+          listOf(element = "1"),
+          listOf(
+              "1",
+              "2",
+          ),
           listOf(
               "1",
               "2",
               "3",
           ),
+      )
+  }
+
+  fun makeSeenArgsFourToFive(): List<List<String>> {
+      return listOf(
           listOf(
               "1",
               "2",
@@ -1401,6 +1414,11 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
               "4",
               "5",
           ),
+      )
+  }
+
+  fun makeSeenArgsSixToEight(): List<List<String>> {
+      return listOf(
           listOf(
               "1",
               "2",
@@ -1460,6 +1478,8 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   import io.kotest.core.spec.style.BehaviorSpec
   import io.kotest.matchers.shouldBe
 
+  // Тесты 1–8 входов и заглушек: спека одного файла GivenExt.kt, делить нельзя.
+  @Suppress("LargeClass")
   class GivenExtSpec : BehaviorSpec({
       given(name = "1–8 входов: все аргументы доходят до блока в своём порядке") {
           val seen = mutableListOf<List<String>>()
@@ -1722,12 +1742,12 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       }
   })
   ```
-  `GivenExtSpec` больше 250 строк кода — ⚠️ и вопрос пользователю (оценка ≈ 230).
-- [ ] 2. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — падает только при расхождении литерала `makeCaseNames()` с выводом `Case…toString()`: расхождение — опечатка в литерале, сверить с текстом падения, не менять код.
-- [ ] 3. Минимальный код: код шага 1; старые `EXPECTED_NAMES`, `caseName` удалены.
-- [ ] 4. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — `BUILD SUCCESSFUL`, 2.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `GivenExtSpec`, `GivenExtSpecData` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «GivenExtSpec на BehaviorSpec».
+  `GivenExtSpec` больше 250 строк кода — согласованное `@Suppress("LargeClass")` («Обзор решения»).
+- [x] 2. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — падает только при расхождении литерала `makeCaseNames()` с выводом `Case…toString()`: расхождение — опечатка в литерале, сверить с текстом падения, не менять код.
+- [x] 3. Минимальный код: код шага 1; старые `EXPECTED_NAMES`, `caseName` удалены.
+- [x] 4. Запустить `./gradlew :test --tests '*GivenExtSpec*'` — `BUILD SUCCESSFUL`, 2.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `GivenExtSpec`, `GivenExtSpecData` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «GivenExtSpec на BehaviorSpec».
 
 ### Задача 22: `RunSpecSpec`
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/testing/RunSpecSpec.kt`
