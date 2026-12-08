@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
-    alias(libs.plugins.kover)
+    alias(libs.plugins.standards.kotlin)
     alias(libs.plugins.kotlin.serialization)
     `maven-publish`
     `java-test-fixtures`
@@ -41,15 +41,14 @@ tasks.test {
     inputs.dir("src/test/kotlin/io/github/nakulov/kotestkit/readme")
 }
 
+standards {
+    coverageMinBound = 100
+}
+
 kover {
     currentProject {
         sources {
             excludedSourceSets.add("testFixtures")
-        }
-    }
-    reports {
-        verify {
-            rule { minBound(100) }
         }
     }
 }

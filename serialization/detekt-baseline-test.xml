@@ -1,0 +1,94 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ArgumentListWrapping:JsonTestScopeSpec.kt:JsonTestScopeSpec$("explicit", TestConfig(enabled = false))</ID>
+    <ID>ArgumentListWrapping:JsonTestScopeSpec.kt:JsonTestScopeSpec$("samples/component/text.json &lt;-&gt; Component", "samples/point.json &lt;-&gt; Point")</ID>
+    <ID>ArgumentListWrapping:JsonTestScopeSpec.kt:JsonTestScopeSpec$("samples/point.json", PointAsArray, TestOptions("explicit", TestConfig(enabled = false)))</ID>
+    <ID>ArgumentListWrapping:JsonTestScopeSpec.kt:JsonTestScopeSpec$(enabled = false)</ID>
+    <ID>BehaviorSpecOnly:JsonTestScopeSpec.kt:JsonTestScopeSpec : StringSpec</ID>
+    <ID>BehaviorSpecOnly:WithJsonSpec.kt:WithJsonSpec : StringSpec</ID>
+    <ID>BinaryExpressionWrapping:JsonTestScopeSpec.kt:JsonTestScopeSpec$run.tests.map { it.name } shouldBe listOf("samples/component/text.json &lt;-&gt; Component", "samples/point.json &lt;-&gt; Point")</ID>
+    <ID>BinaryExpressionWrapping:WithJsonSpec.kt:WithJsonSpec$run.tests.single().result.errorOrNull?.message shouldContain "does not contain element with name 'OWNER' at path $.role"</ID>
+    <ID>FunctionLiteral:JsonTestScopeSpec.kt:JsonTestScopeSpec$&lt;anonymous&gt;</ID>
+    <ID>MagicNumber:JsonTestScopeSpec.kt:JsonTestScopeSpec$4</ID>
+    <ID>MaxLineLength:JsonTestScopeSpec.kt:JsonTestScopeSpec$run.tests.map { it.name } shouldBe listOf("samples/component/text.json &lt;-&gt; Component", "samples/point.json &lt;-&gt; Point")</ID>
+    <ID>MaxLineLength:JsonTestScopeSpec.kt:JsonTestScopeSpec$shouldRoundTripTest("samples/point.json", PointAsArray, TestOptions("explicit", TestConfig(enabled = false)))</ID>
+    <ID>MaxLineLength:JsonTestScopeSpecData.kt:UserDto$data</ID>
+    <ID>MaxLineLength:WithJsonSpec.kt:WithJsonSpec$run.tests.single().result.errorOrNull?.message shouldContain "does not contain element with name 'OWNER' at path $.role"</ID>
+    <ID>MaximumLineLength:JsonTestScopeSpec.kt:JsonTestScopeSpec$)</ID>
+    <ID>MaximumLineLength:JsonTestScopeSpecData.kt:UserDto$)</ID>
+    <ID>MaximumLineLength:WithJsonSpec.kt:WithJsonSpec$"</ID>
+    <ID>NamedArguments:JsonTestScopeSpec.kt:JsonTestScopeSpec$UserDto(1, "Аня", null, Role.USER)</ID>
+    <ID>NamedArguments:JsonTestScopeSpec.kt:UserDto(1, "Аня", "anya", Role.ADMIN, Profile("Москва"))</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:"anya"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:"Аня"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:"Москва"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:1</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"/dto/user/full.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"decode"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"dto/missing.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"dto/user/broken.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"dto/user/full.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"dto/user/new_server_fields.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"dto/user/reordered.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"encode"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"explicit"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"reified"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"samples/component/text.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"samples/component/video.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"samples/missing.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"samples/point.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"samples/size.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"samples/tags.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"samples/user/defaults_explicit.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"samples/user/defaults_omitted.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"samples/user/explicit_null.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"samples/user/lost_field.json"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"Аня"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$"Казань"</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$1</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$2</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$4</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpec.kt:JsonTestScopeSpec$null</ID>
+    <ID>NamedLiteralArgument:JsonTestScopeSpecData.kt:PointAsArray$"Point"</ID>
+    <ID>NamedLiteralArgument:WithJsonSpec.kt:WithJsonSpec$"dto/user/new_server_fields.json -&gt; UserDto"</ID>
+    <ID>NamedLiteralArgument:WithJsonSpec.kt:WithJsonSpec$"dto/user/new_server_fields.json"</ID>
+    <ID>NamedLiteralArgument:WithJsonSpec.kt:WithJsonSpec$"Аня"</ID>
+    <ID>NamedLiteralArgument:WithJsonSpec.kt:WithJsonSpec$1</ID>
+    <ID>NamedLiteralArgument:WithJsonSpec.kt:WithJsonSpec$null</ID>
+    <ID>NoImplicitIt:JsonTestScopeSpec.kt:JsonTestScopeSpec${ it.config?.enabled }</ID>
+    <ID>NoImplicitIt:JsonTestScopeSpec.kt:JsonTestScopeSpec${ it.errorMessage() }</ID>
+    <ID>NoImplicitIt:JsonTestScopeSpec.kt:JsonTestScopeSpec${ it.name }</ID>
+    <ID>NoImplicitIt:JsonTestScopeSpec.kt:JsonTestScopeSpec${ it.path.size }</ID>
+    <ID>NoImplicitIt:JsonTestScopeSpec.kt:JsonTestScopeSpec${ it.result.isSuccess }</ID>
+    <ID>NoImplicitIt:JsonTestScopeSpec.kt:{ "${it.fileName}:${it.lineNumber}" }</ID>
+    <ID>OneClassPerFile:JsonTestScopeSpecData.kt:Component</ID>
+    <ID>OneClassPerFile:JsonTestScopeSpecData.kt:Point</ID>
+    <ID>OneClassPerFile:JsonTestScopeSpecData.kt:PointAsArray : KSerializer</ID>
+    <ID>OneClassPerFile:JsonTestScopeSpecData.kt:Profile</ID>
+    <ID>OneClassPerFile:JsonTestScopeSpecData.kt:Role</ID>
+    <ID>OneClassPerFile:JsonTestScopeSpecData.kt:SizeDto</ID>
+    <ID>OneClassPerFile:JsonTestScopeSpecData.kt:TagsDto</ID>
+    <ID>OneClassPerFile:JsonTestScopeSpecData.kt:Text : Component</ID>
+    <ID>OneClassPerFile:JsonTestScopeSpecData.kt:UnknownComponent : Component</ID>
+    <ID>ParameterListWrapping:JsonTestScopeSpecData.kt:UserDto$(val id: Int, val name: String, val nickname: String?, val role: Role = Role.USER, val profile: Profile? = null)</ID>
+    <ID>ReifiedSerializer:JsonTestScopeSpec.kt:JsonTestScopeSpec$UserDto.serializer()</ID>
+    <ID>ReifiedSerializer:JsonTestScopeSpecData.kt:PointAsArray$Int.serializer()</ID>
+    <ID>ReifiedSerializer:JsonTestScopeSpecData.kt:UnknownComponent.serializer()</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:Profile$val city: String</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:Role$ADMIN</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:Role$USER</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:SizeDto$val width: Float</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:TagsDto$val tags: Set&lt;String&gt;</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:Text$val bold: Boolean = false</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:Text$val text: String</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:UserDto$val id: Int</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:UserDto$val name: String</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:UserDto$val nickname: String?</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:UserDto$val profile: Profile? = null</ID>
+    <ID>RequiredSerialName:JsonTestScopeSpecData.kt:UserDto$val role: Role = Role.USER</ID>
+    <ID>SpecDataContent:JsonTestScopeSpecData.kt:/** Полиморфный корень через модуль; незнакомый `type` читается как [UnknownComponent]. */ val ComponentJson: Json = Json(from = DefaultTestJson) { serializersModule = SerializersModule { polymorphic(Component::class) { subclass(Text::class) subclass(UnknownComponent::class) defaultDeserializer { UnknownComponent.serializer() } } } }</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:JsonTestScopeSpec.kt:Throwable()</ID>
+  </CurrentIssues>
+</SmellBaseline>
