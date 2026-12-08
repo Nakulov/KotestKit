@@ -2,11 +2,5 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>NamedLiteralArgument:TestReport.kt:"""\b(?:[a-z_]\w*\.)+([A-Z][\w$]*)(?:/0x[0-9a-f]+)?@[0-9a-f]+\b"""</ID>
-    <ID>NamedLiteralArgument:TestReport.kt:'$'</ID>
-    <ID>NoImplicitIt:TestReport.kt:{ it.className.substringBefore('$') !in LIBRARY_CLASSES }</ID>
-    <ID>NoImplicitIt:TestReport.kt:{ it::class.simpleName }</ID>
-    <ID>NoImplicitIt:TestReport.kt:{ shortClassName(it.groupValues[1]) }</ID>
-    <ID>ThrowingExceptionsWithoutMessageOrCause:TestReport.kt:Throwable()</ID>
   </CurrentIssues>
 </SmellBaseline>

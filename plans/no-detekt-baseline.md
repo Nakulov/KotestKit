@@ -218,7 +218,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 2: `withGivens` — заглушки в отдельный файл
   - [x] Задача 3: `shouldThrow*Test` — по файлам получателя
   - [x] Задача 4: `Case`, `case`, `` `when` `` — согласованные подавления
-  - [ ] Задача 5: `TestReport` — стек через `StackWalker`
+  - [x] Задача 5: `TestReport` — стек через `StackWalker`
   - [ ] Задача 6: бейзлайн main ядра удалён
   - [ ] Приёмка
 - PR 2: API serialization без находок detekt
@@ -651,9 +651,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ### Задача 5: `TestReport` — стек через `StackWalker`
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/TestReport.kt:7`, `:16-41` — `StackWalker`, именованные литералы, имена параметров лямбд
 
-- [ ] 1. Падающий тест: не применим — замена способа чтения стека без поведения (груминг 5/6: проверка — существующие тесты строки вызова и Kover).
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до правки — `BUILD SUCCESSFUL`.
-- [ ] 3. Минимальный код:
+- [x] 1. Падающий тест: не применим — замена способа чтения стека без поведения (груминг 5/6: проверка — существующие тесты строки вызова и Kover).
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до правки — `BUILD SUCCESSFUL`.
+- [x] 3. Минимальный код:
   ```kotlin
   private val OBJECT_ADDRESS = Regex(pattern = """\b(?:[a-z_]\w*\.)+([A-Z][\w$]*)(?:/0x[0-9a-f]+)?@[0-9a-f]+\b""")
 
@@ -694,9 +694,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
               .toStackTraceElement()
       }
   ```
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/main`; файл `TestReport` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`, Kover 100%.
-- [ ] 6. Коммит — «Строка вызова ядра через StackWalker».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/main`; файл `TestReport` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`, Kover 100%.
+- [x] 6. Коммит — «Строка вызова ядра через StackWalker».
 
 ### Задача 6: бейзлайн main ядра удалён
 - Удалить: `detekt-baseline-main.xml`
