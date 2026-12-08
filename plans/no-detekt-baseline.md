@@ -222,12 +222,12 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 6: бейзлайн main ядра удалён
   - [x] Приёмка
 - PR 2: API serialization без находок detekt
-  - [ ] Задача 7: `JsonTestScope` — подавления, именованные аргументы
-  - [ ] Задача 8: `JsonTest` — подавления, именованные литералы
-  - [ ] Задача 9: `CallSite` — `StackWalker`, именованные группы
-  - [ ] Задача 10: `WithJson`, `DefaultTestJson`
-  - [ ] Задача 11: бейзлайн main serialization удалён
-  - [ ] Приёмка
+  - [x] Задача 7: `JsonTestScope` — подавления, именованные аргументы
+  - [x] Задача 8: `JsonTest` — подавления, именованные литералы
+  - [x] Задача 9: `CallSite` — `StackWalker`, именованные группы
+  - [x] Задача 10: `WithJson`, `DefaultTestJson`
+  - [x] Задача 11: бейзлайн main serialization удалён
+  - [x] Приёмка
 - PR 3: спеки `shouldReturnTest` на `BehaviorSpec`
   - [ ] Задача 12: помощники стека и значения для показа — по файлам
   - [ ] Задача 13: `TestReportSpec`
@@ -724,9 +724,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Изменить: `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/JsonTestScope.kt:31-65` — подавление класса, именованные аргументы, сигнатуры по KT-FMT-10
 - Изменить: `JsonTestScope.kt:67-339` — подавления 68 заглушек, перенос параметров
 
-- [ ] 1. Падающий тест: не применим — подавления и форма без поведения; проверка — `JsonTestScopeSpec` (17 тестов) и `grep` шага 5.
-- [ ] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` до правки — `BUILD SUCCESSFUL`, 17 тестов.
-- [ ] 3. Минимальный код. Класс и рабочие функции:
+- [x] 1. Падающий тест: не применим — подавления и форма без поведения; проверка — `JsonTestScopeSpec` (17 тестов) и `grep` шага 5.
+- [x] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` до правки — `BUILD SUCCESSFUL`, 17 тестов.
+- [x] 3. Минимальный код. Класс и рабочие функции:
   ```kotlin
   /**
    * Приёмник блока [withJson]. Заглушки ниже — члены класса: член внутреннего приёмника перекрывает функции спеки,
@@ -839,16 +839,16 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - `FunctionNaming` — у двух `Given` и двух `Context`;
   - остальные — `@Suppress("UnusedParameter")`.
   Перенос параметров 68 заглушек — автоисправлением (шаг «Detekt задачи»), затем сверка: у каждой заглушки комментарий и аннотация на месте, строки не длиннее 120.
-- [ ] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`, 17 тестов.
-- [ ] 5. Шаг «Detekt задачи», набор serialization `src/main`; файл `JsonTestScope` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «JsonTestScope — согласованные подавления».
+- [x] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`, 17 тестов.
+- [x] 5. Шаг «Detekt задачи», набор serialization `src/main`; файл `JsonTestScope` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «JsonTestScope — согласованные подавления».
 
 ### Задача 8: `JsonTest` — подавления, именованные литералы
 - Изменить: `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/JsonTest.kt:20-119`
 
-- [ ] 1. Падающий тест: не применим — подавления и форма без поведения; проверка — `JsonTestScopeSpec` (место вызова, отсутствующий ресурс, ведущий `/`).
-- [ ] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` до правки — `BUILD SUCCESSFUL`.
-- [ ] 3. Минимальный код:
+- [x] 1. Падающий тест: не применим — подавления и форма без поведения; проверка — `JsonTestScopeSpec` (место вызова, отсутствующий ресурс, ведущий `/`).
+- [x] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` до правки — `BUILD SUCCESSFUL`.
+- [x] 3. Минимальный код:
   ```kotlin
   // @PublishedApi: сигнатура встроена в код потребителя, сократить параметры — сломать собранные спеки.
   @Suppress("LongParameterList")
@@ -1002,16 +1002,16 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       return stream.use { input -> input.readBytes().decodeToString() }
   }
   ```
-- [ ] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Шаг «Detekt задачи», набор serialization `src/main`; файл `JsonTest` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «JsonTest — согласованные подавления».
+- [x] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Шаг «Detekt задачи», набор serialization `src/main`; файл `JsonTest` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «JsonTest — согласованные подавления».
 
 ### Задача 9: `CallSite` — `StackWalker`, именованные группы
 - Изменить: `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/CallSite.kt:10-38`
 
-- [ ] 1. Падающий тест: не применим — замена способа чтения стека и разбора записи без поведения (груминг 5/6); проверка — тесты места вызова `JsonTestScopeSpec` («…первым в стеке место вызова») и Kover 100%.
-- [ ] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` до правки — `BUILD SUCCESSFUL`.
-- [ ] 3. Минимальный код:
+- [x] 1. Падающий тест: не применим — замена способа чтения стека и разбора записи без поведения (груминг 5/6); проверка — тесты места вызова `JsonTestScopeSpec` («…первым в стеке место вызова») и Kover 100%.
+- [x] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` до правки — `BUILD SUCCESSFUL`.
+- [x] 3. Минимальный код:
   ```kotlin
   /** `72#1:132,3` из раздела KotlinDebug: строки 132–134 класса — встроенный код вызова со строки 72. */
   private val KOTLIN_DEBUG_LINE = Regex(
@@ -1061,17 +1061,17 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   /** Число из именованной группы; `null` у необязательной группы без совпадения. */
   private fun MatchResult.numberOf(group: String): Int? = groups[group]?.value?.toInt()
   ```
-- [ ] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Шаг «Detekt задачи», набор serialization `src/main`; файл `CallSite` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`, Kover 100%.
-- [ ] 6. Коммит — «Строка вызова serialization через StackWalker».
+- [x] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Шаг «Detekt задачи», набор serialization `src/main`; файл `CallSite` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`, Kover 100%.
+- [x] 6. Коммит — «Строка вызова serialization через StackWalker».
 
 ### Задача 10: `WithJson`, `DefaultTestJson`
 - Изменить: `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/WithJson.kt:15-21` — подавление заглушек
 - Изменить: `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/DefaultTestJson.kt:7-11` — одиночные пробелы перед комментарием
 
-- [ ] 1. Падающий тест: не применим — подавление и пробелы без поведения; проверка — `WithJsonSpec` (3 теста).
-- [ ] 2. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` до правки — `BUILD SUCCESSFUL`.
-- [ ] 3. Минимальный код. `WithJson.kt`:
+- [x] 1. Падающий тест: не применим — подавление и пробелы без поведения; проверка — `WithJsonSpec` (3 теста).
+- [x] 2. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` до правки — `BUILD SUCCESSFUL`.
+- [x] 3. Минимальный код. `WithJson.kt`:
   ```kotlin
   // Заглушка @Deprecated(ERROR): параметры нужны только для сигнатуры.
   @Deprecated(WITH_JSON_MESSAGE, level = DeprecationLevel.ERROR)
@@ -1096,25 +1096,25 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       coerceInputValues = true // новое значение enum или null — значение по умолчанию поля
   }
   ```
-- [ ] 4. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Шаг «Detekt задачи», набор serialization `src/main`; файлы `WithJson`, `DefaultTestJson` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «WithJson и DefaultTestJson по стандарту».
+- [x] 4. Запустить `./gradlew :serialization:test --tests '*WithJsonSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Шаг «Detekt задачи», набор serialization `src/main`; файлы `WithJson`, `DefaultTestJson` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «WithJson и DefaultTestJson по стандарту».
 
 ### Задача 11: бейзлайн main serialization удалён
 - Удалить: `serialization/detekt-baseline-main.xml`
 
-- [ ] 1. Тест: не применим — файл бейзлайна; проверка — `check` без него.
-- [ ] 2. Запустить `grep -c '<ID>' serialization/detekt-baseline-main.xml` — `0`.
-- [ ] 3. Удалить `serialization/detekt-baseline-main.xml`.
-- [ ] 4. Запустить `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
-- [ ] 5. Проверки языка — не применимы.
-- [ ] 6. Коммит — «Бейзлайн main serialization удалён».
+- [x] 1. Тест: не применим — файл бейзлайна; проверка — `check` без него.
+- [x] 2. Запустить `grep -c '<ID>' serialization/detekt-baseline-main.xml` — `0`.
+- [x] 3. Удалить `serialization/detekt-baseline-main.xml`.
+- [x] 4. Запустить `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
+- [x] 5. Проверки языка — не применимы.
+- [x] 6. Коммит — «Бейзлайн main serialization удалён».
 
 ### Приёмка
-- [ ] API serialization прежний: `./gradlew :serialization:test` зелёный без правки тестов; smoke зелёный
-- [ ] Крайние случаи: место вызова при падении разбора, записи и round trip ведёт к строке спеки (`JsonTestScopeSpec`)
-- [ ] `@Suppress` — только из списка: `grep -rn '@Suppress' serialization/src/main`
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] API serialization прежний: `./gradlew :serialization:test` зелёный без правки тестов; smoke зелёный
+- [x] Крайние случаи: место вызова при падении разбора, записи и round trip ведёт к строке спеки (`JsonTestScopeSpec`)
+- [x] `@Suppress` — только из списка: `grep -rn '@Suppress' serialization/src/main`
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 3: спеки `shouldReturnTest` на `BehaviorSpec`
 **Объём:** `src/test/kotlin/io/github/nakulov/kotestkit/` — `NextLine.kt`, `FirstFrame.kt`, `Color.kt`, `User.kt`, `Repo.kt`, `Holder.kt`, `ThrowingToString.kt`, `CyclicToString.kt`, `TestReportSpec.kt`, `ReturnTestSpec.kt`, `ShouldReturnTestContainerExtSpec.kt`, `ShouldReturnTestContainerExtSpecData.kt`, `ShouldReturnTestOptionsSpec.kt`, `ShouldReturnTestOptionsSpecData.kt`, `ShouldReturnTestExtSpec.kt`, `ShouldThrowTestExtSpec.kt` (только `nextLine`); `detekt-baseline-test.xml`; ≈ 17 файлов (разрешено сверх лимита: одна цель — спеки `shouldReturnTest`).
