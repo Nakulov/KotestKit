@@ -216,7 +216,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - PR 1: публичный API ядра без находок detekt
   - [x] Задача 1: `shouldReturnTest` — по файлам получателя
   - [x] Задача 2: `withGivens` — заглушки в отдельный файл
-  - [ ] Задача 3: `shouldThrow*Test` — по файлам получателя
+  - [x] Задача 3: `shouldThrow*Test` — по файлам получателя
   - [ ] Задача 4: `Case`, `case`, `` `when` `` — согласованные подавления
   - [ ] Задача 5: `TestReport` — стек через `StackWalker`
   - [ ] Задача 6: бейзлайн main ядра удалён
@@ -485,9 +485,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `src/main/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestContainerExt.kt` — перегрузки `ContainerScope`
 - Создать: `src/main/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestForbiddenExt.kt` — заглушки
 
-- [ ] 1. Падающий тест: не применим — перенос без поведения; проверка — существующий `ShouldThrowTestExtSpec` (24 теста) и `grep` шага 5.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до правки — `BUILD SUCCESSFUL`, 24 теста.
-- [ ] 3. Минимальный код. `ShouldThrowTestExt.kt`:
+- [x] 1. Падающий тест: не применим — перенос без поведения; проверка — существующий `ShouldThrowTestExtSpec` (24 теста) и `grep` шага 5.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до правки — `BUILD SUCCESSFUL`, 24 теста.
+- [x] 3. Минимальный код. `ShouldThrowTestExt.kt`:
   ```kotlin
   @PublishedApi
   internal inline fun <reified T : Throwable> throwsTest(
@@ -553,9 +553,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   ): Unit = error(message = "unreachable")
   ```
   `shouldThrowWithMessageTest`, `shouldThrowExactlyTest` — так же.
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 24 теста.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `ShouldThrowTestExt`, `ShouldThrowTestContainerExt`, `ShouldThrowTestForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «shouldThrow*Test разнесён по файлам получателя».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 24 теста.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/main`; файлы `ShouldThrowTestExt`, `ShouldThrowTestContainerExt`, `ShouldThrowTestForbiddenExt` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «shouldThrow*Test разнесён по файлам получателя».
 
 ### Задача 4: `Case`, `case`, `` `when` `` — согласованные подавления
 - Изменить: `src/main/kotlin/io/github/nakulov/kotestkit/Case.kt` — подавления, висячие запятые, перевод строки в конце

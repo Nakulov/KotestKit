@@ -10,9 +10,6 @@
     <ID>FunctionSignature:BehaviorSpecExt.kt:suspend fun BehaviorSpecWhenContainerScope.then</ID>
     <ID>FunctionSignature:CaseExt.kt:fun &lt;A1, A2&gt; case: Case2&lt;A1, A2&gt;</ID>
     <ID>FunctionSignature:CaseExt.kt:fun &lt;A1&gt; case: Case1&lt;A1&gt;</ID>
-    <ID>FunctionSignature:ShouldThrowTestExt.kt:@PublishedApi internal inline fun &lt;reified T : Throwable&gt; throwsExactlyTest: TestDefinition</ID>
-    <ID>FunctionSignature:ShouldThrowTestExt.kt:@PublishedApi internal inline fun &lt;reified T : Throwable&gt; throwsTest: TestDefinition</ID>
-    <ID>FunctionSignature:ShouldThrowTestExt.kt:@PublishedApi internal inline fun &lt;reified T : Throwable&gt; throwsWithMessageTest: TestDefinition</ID>
     <ID>LongParameterList:CaseExt.kt:fun &lt;A1, A2, A3, A4, A5, A6, A7, A8&gt; case: Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;</ID>
     <ID>LongParameterList:CaseExt.kt:fun &lt;A1, A2, A3, A4, A5, A6, A7&gt; case: Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;</ID>
     <ID>LongParameterList:CaseExt.kt:fun &lt;A1, A2, A3, A4, A5, A6&gt; case: Case6&lt;A1, A2, A3, A4, A5, A6&gt;</ID>
@@ -23,7 +20,6 @@
     <ID>NamedArguments:CaseExt.kt:Case8(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)</ID>
     <ID>NamedLiteralArgument:BehaviorSpecExt.kt:"call test class"</ID>
     <ID>NamedLiteralArgument:BehaviorSpecExt.kt:"should verify result"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExt.kt:"unreachable"</ID>
     <ID>NamedLiteralArgument:TestReport.kt:"""\b(?:[a-z_]\w*\.)+([A-Z][\w$]*)(?:/0x[0-9a-f]+)?@[0-9a-f]+\b"""</ID>
     <ID>NamedLiteralArgument:TestReport.kt:'$'</ID>
     <ID>NewLineAtEndOfFile:BehaviorSpecExt.kt:io.github.nakulov.kotestkit.BehaviorSpecExt.kt</ID>
@@ -40,7 +36,6 @@
     <ID>OneClassPerFile:Case.kt:Case7&lt;A1, A2, A3, A4, A5, A6, A7&gt;</ID>
     <ID>OneClassPerFile:Case.kt:Case8&lt;A1, A2, A3, A4, A5, A6, A7, A8&gt;</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:TestReport.kt:Throwable()</ID>
-    <ID>TooManyFunctions:ShouldThrowTestExt.kt:io.github.nakulov.kotestkit.ShouldThrowTestExt.kt</ID>
     <ID>TrailingCommaOnDeclarationSite:BehaviorSpecExt.kt:( test: suspend BehaviorSpecWhenContainerScope.() -&gt; Unit )</ID>
     <ID>TrailingCommaOnDeclarationSite:BehaviorSpecExt.kt:( test: suspend TestScope.() -&gt; Unit )</ID>
     <ID>TrailingCommaOnDeclarationSite:Case.kt:Case1$( val arg1: A1 )</ID>
@@ -48,8 +43,5 @@
     <ID>TrailingCommaOnDeclarationSite:CaseExt.kt:( arg1: A1 )</ID>
     <ID>TrailingCommaOnDeclarationSite:CaseExt.kt:( arg1: A1, arg2: A2 )</ID>
     <ID>TrailingCommaOnDeclarationSite:CaseExt.kt:( arg1: A1, arg2: A2, arg3: A3 )</ID>
-    <ID>UnusedParameter:ShouldThrowTestExt.kt:block: suspend TestScope.() -&gt; Any?</ID>
-    <ID>UnusedParameter:ShouldThrowTestExt.kt:message: String</ID>
-    <ID>UnusedParameter:ShouldThrowTestExt.kt:options: TestOptions = TestOptions()</ID>
   </CurrentIssues>
 </SmellBaseline>
