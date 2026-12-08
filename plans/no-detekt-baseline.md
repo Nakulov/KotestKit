@@ -262,7 +262,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - PR 7: примеры JSON в README по стандарту
   - [x] Задача 31: `JsonExample` — по файлам
   - [x] Задача 32: бейзлайн test ядра удалён
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Выпуск (будущая задача как #52): в release notes — фасады `…Kt` разнесены по файлам, потребителю (ui-design-system) нужна пересборка; классы примеров README переименованы в `…Spec`.
@@ -2717,15 +2717,15 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - [x] 6. Коммит — «Бейзлайн test ядра удалён».
 
 ### Приёмка
-- [ ] Блоки JSON в README — по одному классу, в форме банка; `ReadmeSyncSpec` зелёный
-- [ ] Число тестов 7 сохранено (`UserDtoSpec` 3, `UserSamplesSpec` 2, `PaymentDtoSpec` 2)
-- [ ] Документация: `README.md` — обновлён в задаче 31
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам:
-  - [ ] `./gradlew check` зелёный; `ls detekt-baseline-*.xml serialization/detekt-baseline-*.xml` — файлов нет
-  - [ ] число тестов 114 (ядро 94, serialization 20)
-  - [ ] Kover 100% в обоих модулях
-  - [ ] `ReadmeSyncSpec` зелёный; smoke зелёный
-  - [ ] каждый `@Suppress` — из согласованного списка
+- [x] Блоки JSON в README — по одному классу, в форме банка; `ReadmeSyncSpec` зелёный
+- [x] Число тестов 7 сохранено (`UserDtoSpec` 3, `UserSamplesSpec` 2, `PaymentDtoSpec` 2)
+- [x] Документация: `README.md` — обновлён в задаче 31
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам:
+  - [x] `./gradlew check` зелёный; `ls detekt-baseline-*.xml serialization/detekt-baseline-*.xml` — файлов нет
+  - [x] число тестов 114 (ядро 94, serialization 20)
+  - [x] Kover 100% в обоих модулях
+  - [x] `ReadmeSyncSpec` зелёный; smoke зелёный
+  - [x] каждый `@Suppress` — из согласованного списка
 
 ## Открыто
 - нет
