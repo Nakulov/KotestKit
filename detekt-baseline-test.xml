@@ -119,15 +119,10 @@
     <ID>NamedLiteralArgument:RunSpecSpec.kt:RunSpecSpec$"t"</ID>
     <ID>NamedLiteralArgument:RunSpecSpec.kt:RunSpecSpec$"w"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$""</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"0"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"1"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"2"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"boom"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"c"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"exactly"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"g"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"name"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"tag"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"x"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$1</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$100</ID>
@@ -149,9 +144,6 @@
     <ID>NoImplicitIt:RunSpecSpec.kt:RunSpecSpec${ it.type }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ "$SPEC_FILE:$it" }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ "${it.fileName}:${it.lineNumber}" }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.config?.blockingTest }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.config?.coroutineDebugProbes }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.config?.coroutineTestScope }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.name }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.path == listOf("c") }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.result.isFailure }</ID>
@@ -176,7 +168,6 @@
     <ID>RequiredSerialName:JsonExample.kt:UserDto$val name: String</ID>
     <ID>RequiredSerialName:JsonExample.kt:UserDto$val nickname: String?</ID>
     <ID>TooGenericExceptionThrown:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$throw Exception("x")</ID>
-    <ID>UnsafeCallOnNullableType:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$test.config!!</ID>
     <ID>Wrapping:GivenExtSpec.kt:GivenExtSpec$"$it"</ID>
   </CurrentIssues>
 </SmellBaseline>

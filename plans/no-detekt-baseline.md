@@ -240,7 +240,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Приёмка
 - PR 4: спеки `shouldThrow*Test`, `withGivens`, `RunSpec` на `BehaviorSpec`
   - [x] Задача 18: `ShouldThrowTestContainerExtSpec`
-  - [ ] Задача 19: `ShouldThrowTestOptionsSpec`
+  - [x] Задача 19: `ShouldThrowTestOptionsSpec`
   - [ ] Задача 20: `ShouldThrowTestExtSpec` — корень
   - [ ] Задача 21: `GivenExtSpec`
   - [ ] Задача 22: `RunSpecSpec`
@@ -1343,9 +1343,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestOptionsSpecData.kt`
 - Изменить: `ShouldThrowTestExtSpec.kt` — шесть тестов удалены
 
-- [ ] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (6 + 9) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до переноса — 15 тестов.
-- [ ] 3. Минимальный код. `ShouldThrowTestOptionsSpecData.kt`:
+- [x] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (6 + 9) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до переноса — 15 тестов. — ✋ пропущен: 15 тестов зафиксированы задачей 18; запуск после переноса показал 6 + 9.
+- [x] 3. Минимальный код. `ShouldThrowTestOptionsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.kotestkit
 
@@ -1356,9 +1356,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   }
   ```
   Вложенная `fun options` удаляется, `options("0")` → `makeThrowTestOptions(name = "0")`; `test.config!!` → `test.config.shouldNotBeNull()`; тесты — по шаблону.
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestOptionsSpec*' --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 6 + 9.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `ShouldThrowTestOptionsSpec`, `ShouldThrowTestOptionsSpecData` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «ShouldThrowTestOptionsSpec на BehaviorSpec».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestOptionsSpec*' --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 6 + 9.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файлы `ShouldThrowTestOptionsSpec`, `ShouldThrowTestOptionsSpecData` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «ShouldThrowTestOptionsSpec на BehaviorSpec».
 
 ### Задача 20: `ShouldThrowTestExtSpec` — корень
 - Изменить: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestExtSpec.kt` — оставшиеся 9 тестов на `BehaviorSpec`
