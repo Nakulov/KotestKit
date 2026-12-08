@@ -25,7 +25,6 @@ import io.kotest.core.test.config.TestConfig
 import io.kotest.engine.test.TestResult
 import io.kotest.matchers.doubles.plusOrMinus
 import io.kotest.matchers.shouldBe
-import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.types.shouldBeSameInstanceAs
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration.Companion.minutes
@@ -417,72 +416,6 @@ class ShouldReturnTestExtSpec : StringSpec({
         run.tests.map { it.name } shouldBe listOf("\"a\" -> 1", "(1) \"a\" -> 1")
     }
 
-    "значения показываются без адресов объектов" {
-        val lambda: () -> Int = { 1 }
-        val suspendLambda: suspend () -> Int = { 1 }
-        val cases = listOf<Pair<Any?, String>>(
-            "abc" to "\"abc\"",
-            3 to "3",
-            Color.RED to "RED",
-            User(id = 1) to "User(id=1)",
-            listOf(1, 2) to "[1, 2]",
-            Repo() to "Repo",
-            Holder(repo = Repo()) to "Holder(repo=Repo)",
-            listOf(Repo()) to "[Repo]",
-            object {} to "<anonymous>",
-            lambda to "<lambda>",
-            "" to "<empty string>",
-            null to "<null>",
-            suspendLambda to "() -> kotlin.Int",
-            ::same to "fun same(kotlin.Int): kotlin.Int",
-            "user@abc" to "\"user@abc\"",
-            "com.acme.Foo@abc" to "\"com.acme.Foo@abc\"",
-        )
-
-        val run = runStringSpec {
-            cases.forEach { (value, _) -> shouldReturnTest(0, value) { _ -> 0 } }
-        }
-
-        lambda::class.java.name shouldContain "\$\$Lambda"
-        run.tests.map { it.name } shouldBe cases.map { (_, shown) -> "$shown -> 0" }
-    }
-
-    "значение длиннее 40 символов обрезается, кавычки считаются" {
-        val run = runStringSpec {
-            shouldReturnTest(0, "a".repeat(38)) { _ -> 0 }
-            shouldReturnTest(0, "a".repeat(39)) { _ -> 0 }
-            shouldReturnTest("b".repeat(100)) { "b".repeat(100) }
-        }
-
-        run.tests.map { it.name } shouldBe listOf(
-            "\"${"a".repeat(38)}\" -> 0",
-            "\"${"a".repeat(39)}… -> 0",
-            "expected \"${"b".repeat(39)}…",
-        )
-    }
-
-    "вход с бросающим toString: спека не падает, в имени имя класса, следующий тест выполняется" {
-        val throwing = object {
-            override fun toString(): String = error("x")
-        }
-
-        val run = runStringSpec {
-            shouldReturnTest(0, ThrowingToString()) { _ -> 0 }
-            shouldReturnTest(0, CyclicToString()) { _ -> 0 }
-            shouldReturnTest(0, throwing) { _ -> 0 }
-            shouldReturnTest(0, "следующий") { _ -> 0 }
-        }
-
-        run.specError shouldBe null
-        run.tests.map { it.name } shouldBe listOf(
-            "ThrowingToString -> 0",
-            "CyclicToString -> 0",
-            "<anonymous> -> 0",
-            "\"следующий\" -> 0",
-        )
-        run.tests.map { it.result.isSuccess } shouldBe List(4) { true }
-    }
-
     "падение в корне, 0–8 входов: первый кадр стека — файл спеки и строка вызова" {
         val lines = mutableListOf<Int>()
 
@@ -594,8 +527,6 @@ class ShouldReturnTestExtSpec : StringSpec({
 })
 
 private const val SPEC_FILE = "ShouldReturnTestExtSpec.kt"
-
-private fun same(value: Int): Int = value
 
 private val DEFAULT_NAMES = listOf(
     "expected <empty string>",

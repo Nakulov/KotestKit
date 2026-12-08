@@ -67,8 +67,6 @@
     <ID>MagicNumber:ShouldReturnTestExtSpec.kt:7</ID>
     <ID>MagicNumber:ShouldReturnTestExtSpec.kt:8</ID>
     <ID>MagicNumber:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$3</ID>
-    <ID>MagicNumber:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$38</ID>
-    <ID>MagicNumber:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$39</ID>
     <ID>MagicNumber:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$4</ID>
     <ID>MagicNumber:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$9</ID>
     <ID>MagicNumber:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$3</ID>
@@ -251,15 +249,11 @@
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"проверка в контейнере"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"проверка в корне"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"следующая"</ID>
-    <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"следующий"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$"упавшая"</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$0</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$1</ID>
-    <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$100</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$2</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$3</ID>
-    <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$38</ID>
-    <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$39</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$4</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$5</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$6</ID>
@@ -268,7 +262,6 @@
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$9</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$999</ID>
     <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec$null</ID>
-    <ID>NamedLiteralArgument:ShouldReturnTestExtSpec.kt:ShouldReturnTestExtSpec.&lt;no name provided&gt;$"x"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$""</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"0"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"1"</ID>

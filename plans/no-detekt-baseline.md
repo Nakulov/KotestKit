@@ -230,7 +230,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Приёмка
 - PR 3: спеки `shouldReturnTest` на `BehaviorSpec`
   - [x] Задача 12: помощники стека и значения для показа — по файлам
-  - [ ] Задача 13: `TestReportSpec`
+  - [x] Задача 13: `TestReportSpec`
   - [ ] Задача 14: `ReturnTestSpec`
   - [ ] Задача 15: `ShouldReturnTestContainerExtSpec`
   - [ ] Задача 16: `ShouldReturnTestOptionsSpec`
@@ -1214,12 +1214,12 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/TestReportSpec.kt` — три теста `TestReportSpec` из таблицы; закрытая `fun same(value: Int): Int = value` переезжает сюда (её ссылка `::same` — проверяемое значение, не вызов чужой функции)
 - Изменить: `ShouldReturnTestExtSpec.kt` — три теста и `same` удалены
 
-- [ ] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (3 + 30) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до переноса — 33 теста.
-- [ ] 3. Минимальный код: три теста по шаблону «Технические детали» с «Исправлениями detekt в тестах»; тела проверок без изменения смысла.
-- [ ] 4. Запустить `./gradlew :test --tests '*TestReportSpec*' --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`, 3 + 30.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `TestReportSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «TestReportSpec на BehaviorSpec».
+- [x] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (3 + 30) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldReturnTestExtSpec*'` до переноса — 33 теста. — ✋ пропущен: 33 теста зафиксированы задачей 12; запуск после переноса показал 30 + 3.
+- [x] 3. Минимальный код: три теста по шаблону «Технические детали» с «Исправлениями detekt в тестах»; тела проверок без изменения смысла.
+- [x] 4. Запустить `./gradlew :test --tests '*TestReportSpec*' --tests '*ShouldReturnTestExtSpec*'` — `BUILD SUCCESSFUL`, 3 + 30.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `TestReportSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «TestReportSpec на BehaviorSpec».
 
 ### Задача 14: `ReturnTestSpec`
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/ReturnTestSpec.kt` — восемь тестов `ReturnTestSpec` из таблицы; `private const val SPEC_FILE = "ReturnTestSpec.kt"`
