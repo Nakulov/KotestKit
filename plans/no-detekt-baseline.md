@@ -222,7 +222,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 6: бейзлайн main ядра удалён
   - [x] Приёмка
 - PR 2: API serialization без находок detekt
-  - [ ] Задача 7: `JsonTestScope` — подавления, именованные аргументы
+  - [x] Задача 7: `JsonTestScope` — подавления, именованные аргументы
   - [ ] Задача 8: `JsonTest` — подавления, именованные литералы
   - [ ] Задача 9: `CallSite` — `StackWalker`, именованные группы
   - [ ] Задача 10: `WithJson`, `DefaultTestJson`
@@ -724,9 +724,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Изменить: `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/JsonTestScope.kt:31-65` — подавление класса, именованные аргументы, сигнатуры по KT-FMT-10
 - Изменить: `JsonTestScope.kt:67-339` — подавления 68 заглушек, перенос параметров
 
-- [ ] 1. Падающий тест: не применим — подавления и форма без поведения; проверка — `JsonTestScopeSpec` (17 тестов) и `grep` шага 5.
-- [ ] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` до правки — `BUILD SUCCESSFUL`, 17 тестов.
-- [ ] 3. Минимальный код. Класс и рабочие функции:
+- [x] 1. Падающий тест: не применим — подавления и форма без поведения; проверка — `JsonTestScopeSpec` (17 тестов) и `grep` шага 5.
+- [x] 2. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` до правки — `BUILD SUCCESSFUL`, 17 тестов.
+- [x] 3. Минимальный код. Класс и рабочие функции:
   ```kotlin
   /**
    * Приёмник блока [withJson]. Заглушки ниже — члены класса: член внутреннего приёмника перекрывает функции спеки,
@@ -839,9 +839,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - `FunctionNaming` — у двух `Given` и двух `Context`;
   - остальные — `@Suppress("UnusedParameter")`.
   Перенос параметров 68 заглушек — автоисправлением (шаг «Detekt задачи»), затем сверка: у каждой заглушки комментарий и аннотация на месте, строки не длиннее 120.
-- [ ] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`, 17 тестов.
-- [ ] 5. Шаг «Detekt задачи», набор serialization `src/main`; файл `JsonTestScope` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «JsonTestScope — согласованные подавления».
+- [x] 4. Запустить `./gradlew :serialization:test --tests '*JsonTestScopeSpec*'` — `BUILD SUCCESSFUL`, 17 тестов.
+- [x] 5. Шаг «Detekt задачи», набор serialization `src/main`; файл `JsonTestScope` — `grep -c` → `0`; `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «JsonTestScope — согласованные подавления».
 
 ### Задача 8: `JsonTest` — подавления, именованные литералы
 - Изменить: `serialization/src/main/kotlin/io/github/nakulov/kotestkit/serialization/JsonTest.kt:20-119`
