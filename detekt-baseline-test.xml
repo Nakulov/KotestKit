@@ -14,19 +14,12 @@
     <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6"), case("p", "q", "r", "s", "t", "u"))</ID>
     <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6", "7"), case("p", "q", "r", "s", "t", "u", "v"))</ID>
     <ID>ArgumentListWrapping:GivenExtSpec.kt:GivenExtSpec$(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6", "7", "8"), case("p", "q", "r", "s", "t", "u", "v", "w"))</ID>
-    <ID>ArgumentListWrapping:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$("x")</ID>
-    <ID>ArgumentListWrapping:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$(TestOptions(config = TestConfig(blockingTest = true)))</ID>
-    <ID>ArgumentListWrapping:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$(blockingTest = true)</ID>
-    <ID>ArgumentListWrapping:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$(config = TestConfig(blockingTest = true))</ID>
     <ID>BehaviorSpecOnly:GivenExtSpec.kt:GivenExtSpec : StringSpec</ID>
     <ID>BehaviorSpecOnly:ReadmeSyncSpec.kt:ReadmeSyncSpec : StringSpec</ID>
     <ID>BehaviorSpecOnly:RunSpecSpec.kt:RunSpecSpec : StringSpec</ID>
     <ID>BehaviorSpecOnly:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec : StringSpec</ID>
     <ID>FunctionLiteral:GivenExtSpec.kt:GivenExtSpec$&lt;anonymous&gt;</ID>
-    <ID>FunctionLiteral:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$&lt;anonymous&gt;</ID>
     <ID>ImportOrdering:JsonExample.kt:import io.github.nakulov.kotestkit.serialization.DefaultTestJson import io.github.nakulov.kotestkit.serialization.withJson import io.kotest.core.spec.style.BehaviorSpec import java.math.BigDecimal import kotlinx.serialization.Contextual import kotlinx.serialization.KSerializer import kotlinx.serialization.Serializable import kotlinx.serialization.descriptors.PrimitiveKind import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor import kotlinx.serialization.encoding.Decoder import kotlinx.serialization.encoding.Encoder import kotlinx.serialization.json.Json import kotlinx.serialization.modules.SerializersModule</ID>
-    <ID>ImportOrdering:ShouldThrowTestExtSpec.kt:import io.github.nakulov.kotestkit.testing.BEHAVIOR_CONTAINERS import io.github.nakulov.kotestkit.testing.inEachContainer import io.github.nakulov.kotestkit.testing.runBehaviorSpec import io.github.nakulov.kotestkit.testing.runDescribeSpec import io.github.nakulov.kotestkit.testing.runExpectSpec import io.github.nakulov.kotestkit.testing.runFeatureSpec import io.github.nakulov.kotestkit.testing.runFreeSpec import io.github.nakulov.kotestkit.testing.runFunSpec import io.github.nakulov.kotestkit.testing.runShouldSpec import io.github.nakulov.kotestkit.testing.runStringSpec import io.github.nakulov.kotestkit.testing.runWordSpec import io.kotest.core.NamedTag import io.kotest.core.extensions.TestCaseExtension import io.kotest.core.spec.style.StringSpec import io.kotest.core.test.Enabled import io.kotest.core.test.EnabledIf import io.kotest.core.test.EnabledOrReasonIf import io.kotest.core.test.TestCase import io.kotest.core.test.TestCaseSeverityLevel import io.kotest.core.test.TestType import io.kotest.core.test.config.TestConfig import io.kotest.core.test.testCoroutineScheduler import io.kotest.engine.test.TestResult import io.kotest.matchers.shouldBe import io.kotest.matchers.types.shouldBeSameInstanceAs import java.util.concurrent.atomic.AtomicInteger import kotlinx.coroutines.ExperimentalCoroutinesApi import kotlinx.coroutines.delay import kotlin.time.Duration.Companion.hours import kotlin.time.Duration.Companion.minutes import kotlin.time.Duration.Companion.seconds</ID>
-    <ID>LargeClass:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec : StringSpec</ID>
     <ID>MagicNumber:FragmentsExample.kt:Discount$100</ID>
     <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$0.333</ID>
     <ID>MagicNumber:FragmentsExample.kt:FragmentsExample$100</ID>
@@ -51,10 +44,8 @@
     <ID>MaxLineLength:GivenExtSpec.kt:GivenExtSpec$withGivens(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6", "7"), case("p", "q", "r", "s", "t", "u", "v")) { _, _, _, _, _, _, _ -&gt; }</ID>
     <ID>MaxLineLength:GivenExtSpec.kt:GivenExtSpec$withGivens(nameFn = { "$it" }, case("1", "2", "3", "4", "5", "6", "7", "8"), case("p", "q", "r", "s", "t", "u", "v", "w")) { _, _, _, _, _, _, _, _ -&gt; }</ID>
     <ID>MaxLineLength:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"withGivens: shouldThrowTest и shouldThrowWithMessageTest роняют конечные тесты, а не контейнер, когда блок не бросает"</ID>
-    <ID>MaxLineLength:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$shouldThrowTest&lt;IllegalStateException&gt;(TestOptions(config = TestConfig(blockingTest = true))) { error("x") }</ID>
     <ID>MaximumLineLength:GivenExtSpec.kt:GivenExtSpec$}</ID>
     <ID>MaximumLineLength:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${</ID>
-    <ID>MaximumLineLength:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$}</ID>
     <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("1", "2", "3", "4")</ID>
     <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("1", "2", "3", "4", "5")</ID>
     <ID>NamedArguments:GivenExtSpec.kt:GivenExtSpec$case("1", "2", "3", "4", "5", "6")</ID>
@@ -138,12 +129,6 @@
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"name"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"tag"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"x"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"y"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"другое сообщение"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"наследник не подходит"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"наследник подходит"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"следующая"</ID>
-    <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$"упавшая"</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$1</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$100</ID>
     <ID>NamedLiteralArgument:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec$3</ID>
@@ -169,11 +154,9 @@
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.config?.coroutineTestScope }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.name }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.path == listOf("c") }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.prefix }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.result.isFailure }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.result.isSuccess }</ID>
     <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.type == TestType.Test }</ID>
-    <ID>NoImplicitIt:ShouldThrowTestExtSpec.kt:ShouldThrowTestExtSpec${ it.type }</ID>
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderRepository</ID>
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderService</ID>
     <ID>OneClassPerFile:DependencyCallsExample.kt:OrderServiceTest : BehaviorSpec</ID>

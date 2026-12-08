@@ -2,17 +2,8 @@
 
 package io.github.nakulov.kotestkit
 
-import io.github.nakulov.kotestkit.testing.BEHAVIOR_CONTAINERS
-import io.github.nakulov.kotestkit.testing.inEachContainer
 import io.github.nakulov.kotestkit.testing.runBehaviorSpec
-import io.github.nakulov.kotestkit.testing.runDescribeSpec
-import io.github.nakulov.kotestkit.testing.runExpectSpec
-import io.github.nakulov.kotestkit.testing.runFeatureSpec
-import io.github.nakulov.kotestkit.testing.runFreeSpec
-import io.github.nakulov.kotestkit.testing.runFunSpec
-import io.github.nakulov.kotestkit.testing.runShouldSpec
 import io.github.nakulov.kotestkit.testing.runStringSpec
-import io.github.nakulov.kotestkit.testing.runWordSpec
 import io.kotest.core.NamedTag
 import io.kotest.core.extensions.TestCaseExtension
 import io.kotest.core.spec.style.StringSpec
@@ -27,9 +18,9 @@ import io.kotest.core.test.testCoroutineScheduler
 import io.kotest.engine.test.TestResult
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeSameInstanceAs
-import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -201,120 +192,6 @@ class ShouldThrowTestExtSpec : StringSpec({
         run.tests.single { it.path == listOf("c") }.result.isSuccess shouldBe true
     }
 
-    "контейнеры BehaviorSpec: каждый вызов создаёт один успешный конечный тест" {
-        val run = runBehaviorSpec {
-            inEachContainer {
-                shouldThrowTest<IllegalStateException> { error("x") }
-                shouldThrowWithMessageTest<IllegalStateException>("x") { error("x") }
-                shouldThrowExactlyTest<IllegalStateException> { error("x") }
-            }
-        }
-
-        BEHAVIOR_CONTAINERS.forEach { path ->
-            val tests = run.childrenOf(path)
-            tests.map { it.name } shouldBe listOf(
-                "throws IllegalStateException",
-                "throws IllegalStateException: \"x\"",
-                "throws exactly IllegalStateException",
-            )
-            tests.map { it.result.isSuccess } shouldBe List(3) { true }
-            tests.map { it.type } shouldBe List(3) { TestType.Test }
-            tests.map { it.prefix } shouldBe List(3) { null }
-        }
-    }
-
-    "контейнер: options.name заменяет имя" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldThrowTest<IllegalStateException>(TestOptions("0")) { error("x") }
-                shouldThrowWithMessageTest<IllegalStateException>("x", TestOptions("1")) { error("x") }
-                shouldThrowExactlyTest<IllegalStateException>(TestOptions("2")) { error("x") }
-            }
-        }
-
-        run.childrenOf(listOf("g")).map { it.name } shouldBe listOf("0", "1", "2")
-    }
-
-    "контейнер: у каждого вызова своя проверка" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldThrowTest<RuntimeException>(TestOptions("наследник подходит")) { error("x") }
-                shouldThrowExactlyTest<RuntimeException>(TestOptions("наследник не подходит")) { error("x") }
-                shouldThrowWithMessageTest<IllegalStateException>("y", TestOptions("другое сообщение")) { error("x") }
-            }
-        }
-
-        run.childrenOf(listOf("g")).map { it.result.isSuccess } shouldBe listOf(true, false, false)
-    }
-
-    "контейнер: тест падает, если исключения нет" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldThrowTest<IllegalStateException> { }
-                shouldThrowWithMessageTest<IllegalStateException>("x") { }
-                shouldThrowExactlyTest<IllegalStateException> { }
-            }
-        }
-
-        run.childrenOf(listOf("g")).map { it.result.isFailure } shouldBe List(3) { true }
-    }
-
-    "контейнер: падение проверки не отменяет следующую" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldThrowTest<IllegalStateException>(TestOptions("упавшая")) { }
-                shouldThrowTest<IllegalStateException>(TestOptions("следующая")) { error("x") }
-            }
-        }
-
-        val tests = run.childrenOf(listOf("g"))
-        tests.map { it.name } shouldBe listOf("упавшая", "следующая")
-        tests.map { it.result.isFailure } shouldBe listOf(true, false)
-        tests.map { it.result.isSuccess } shouldBe listOf(false, true)
-    }
-
-    "контейнер: enabled = false отключает тест" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldThrowTest<IllegalStateException>(TestOptions(config = TestConfig(enabled = false))) { }
-            }
-        }
-
-        val test = run.childrenOf(listOf("g")).single()
-        test.config?.enabled shouldBe false
-        test.result.isIgnored shouldBe true
-    }
-
-    "контейнер: blockingTest доходит до Kotest" {
-        val run = runBehaviorSpec {
-            Given("g") {
-                shouldThrowTest<IllegalStateException>(TestOptions(config = TestConfig(blockingTest = true))) { error("x") }
-            }
-        }
-
-        run.childrenOf(listOf("g")).single().config?.blockingTest shouldBe true
-    }
-
-    "контейнер любого стиля: вызов создаёт один успешный конечный тест" {
-        val runs = listOf(
-            runFunSpec { context("c") { shouldThrowTest<IllegalStateException> { error("x") } } },
-            runDescribeSpec { describe("c") { shouldThrowTest<IllegalStateException> { error("x") } } },
-            runFreeSpec { "c" - { shouldThrowTest<IllegalStateException> { error("x") } } },
-            runWordSpec { "c" should { shouldThrowTest<IllegalStateException> { error("x") } } },
-            runShouldSpec { context("c") { shouldThrowTest<IllegalStateException> { error("x") } } },
-            runExpectSpec { context("c") { shouldThrowTest<IllegalStateException> { error("x") } } },
-            runFeatureSpec { feature("c") { shouldThrowTest<IllegalStateException> { error("x") } } },
-        )
-
-        runs.forEach { run ->
-            val test = run.childrenOf(listOf("c")).single()
-            test.name shouldBe "throws IllegalStateException"
-            test.result.isSuccess shouldBe true
-            test.type shouldBe TestType.Test
-            test.prefix shouldBe null
-        }
-    }
-
     "имя по умолчанию: сообщение показывается как значение и обрезается по лимиту" {
         val message = "m".repeat(100)
 
@@ -365,34 +242,6 @@ class ShouldThrowTestExtSpec : StringSpec({
 
         val frame = run.tests.single().result.errorOrNull?.stackTrace?.first()
         "${frame?.fileName}:${frame?.lineNumber}" shouldBe "$SPEC_FILE:${lines.single()}"
-    }
-
-    "контейнер: testCase в блоке — сам тест, а не контейнер" {
-        val names = mutableListOf<String>()
-
-        val run = runFunSpec {
-            context("c") {
-                shouldThrowTest<IllegalStateException> {
-                    names += testCase.name.name
-                    error("x")
-                }
-                shouldThrowWithMessageTest<IllegalStateException>("x") {
-                    names += testCase.name.name
-                    error("x")
-                }
-                shouldThrowExactlyTest<IllegalStateException> {
-                    names += testCase.name.name
-                    error("x")
-                }
-            }
-        }
-
-        run.childrenOf(listOf("c")).map { it.result.isSuccess } shouldBe List(3) { true }
-        names shouldBe listOf(
-            "throws IllegalStateException",
-            "throws IllegalStateException: \"x\"",
-            "throws exactly IllegalStateException",
-        )
     }
 
     "корень: testCoroutineScheduler работает при coroutineTestScope = true" {

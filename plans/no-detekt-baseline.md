@@ -239,7 +239,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 17: `ShouldReturnTestExtSpec` — корень
   - [x] Приёмка
 - PR 4: спеки `shouldThrow*Test`, `withGivens`, `RunSpec` на `BehaviorSpec`
-  - [ ] Задача 18: `ShouldThrowTestContainerExtSpec`
+  - [x] Задача 18: `ShouldThrowTestContainerExtSpec`
   - [ ] Задача 19: `ShouldThrowTestOptionsSpec`
   - [ ] Задача 20: `ShouldThrowTestExtSpec` — корень
   - [ ] Задача 21: `GivenExtSpec`
@@ -1331,12 +1331,12 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestContainerExtSpec.kt` — девять тестов контейнера
 - Изменить: `ShouldThrowTestExtSpec.kt` — девять тестов удалены
 
-- [ ] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (9 + 15) и зелёный запуск.
-- [ ] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до переноса — 24 теста.
-- [ ] 3. Минимальный код: перенос по шаблону с «Исправлениями detekt в тестах».
-- [ ] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestContainerExtSpec*' --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 9 + 15.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ShouldThrowTestContainerExtSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «ShouldThrowTestContainerExtSpec на BehaviorSpec».
+- [x] 1. Падающий тест: не применим — перенос без поведения; проверка — число тестов (9 + 15) и зелёный запуск.
+- [x] 2. Запустить `./gradlew :test --tests '*ShouldThrowTestExtSpec*'` до переноса — 24 теста.
+- [x] 3. Минимальный код: перенос по шаблону с «Исправлениями detekt в тестах».
+- [x] 4. Запустить `./gradlew :test --tests '*ShouldThrowTestContainerExtSpec*' --tests '*ShouldThrowTestExtSpec*'` — `BUILD SUCCESSFUL`, 9 + 15.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; файл `ShouldThrowTestContainerExtSpec` — `grep -c` → `0`; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «ShouldThrowTestContainerExtSpec на BehaviorSpec».
 
 ### Задача 19: `ShouldThrowTestOptionsSpec`
 - Создать: `src/test/kotlin/io/github/nakulov/kotestkit/ShouldThrowTestOptionsSpec.kt` — шесть тестов опций
