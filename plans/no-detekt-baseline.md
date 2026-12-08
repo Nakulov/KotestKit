@@ -227,7 +227,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 9: `CallSite` — `StackWalker`, именованные группы
   - [x] Задача 10: `WithJson`, `DefaultTestJson`
   - [x] Задача 11: бейзлайн main serialization удалён
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: спеки `shouldReturnTest` на `BehaviorSpec`
   - [ ] Задача 12: помощники стека и значения для показа — по файлам
   - [ ] Задача 13: `TestReportSpec`
@@ -1111,10 +1111,10 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - [x] 6. Коммит — «Бейзлайн main serialization удалён».
 
 ### Приёмка
-- [ ] API serialization прежний: `./gradlew :serialization:test` зелёный без правки тестов; smoke зелёный
-- [ ] Крайние случаи: место вызова при падении разбора, записи и round trip ведёт к строке спеки (`JsonTestScopeSpec`)
-- [ ] `@Suppress` — только из списка: `grep -rn '@Suppress' serialization/src/main`
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] API serialization прежний: `./gradlew :serialization:test` зелёный без правки тестов; smoke зелёный
+- [x] Крайние случаи: место вызова при падении разбора, записи и round trip ведёт к строке спеки (`JsonTestScopeSpec`)
+- [x] `@Suppress` — только из списка: `grep -rn '@Suppress' serialization/src/main`
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 3: спеки `shouldReturnTest` на `BehaviorSpec`
 **Объём:** `src/test/kotlin/io/github/nakulov/kotestkit/` — `NextLine.kt`, `FirstFrame.kt`, `Color.kt`, `User.kt`, `Repo.kt`, `Holder.kt`, `ThrowingToString.kt`, `CyclicToString.kt`, `TestReportSpec.kt`, `ReturnTestSpec.kt`, `ShouldReturnTestContainerExtSpec.kt`, `ShouldReturnTestContainerExtSpecData.kt`, `ShouldReturnTestOptionsSpec.kt`, `ShouldReturnTestOptionsSpecData.kt`, `ShouldReturnTestExtSpec.kt`, `ShouldThrowTestExtSpec.kt` (только `nextLine`); `detekt-baseline-test.xml`; ≈ 17 файлов (разрешено сверх лимита: одна цель — спеки `shouldReturnTest`).
