@@ -1,30 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>ImportOrdering:JsonExample.kt:import io.github.nakulov.kotestkit.serialization.DefaultTestJson import io.github.nakulov.kotestkit.serialization.withJson import io.kotest.core.spec.style.BehaviorSpec import java.math.BigDecimal import kotlinx.serialization.Contextual import kotlinx.serialization.KSerializer import kotlinx.serialization.Serializable import kotlinx.serialization.descriptors.PrimitiveKind import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor import kotlinx.serialization.encoding.Decoder import kotlinx.serialization.encoding.Encoder import kotlinx.serialization.json.Json import kotlinx.serialization.modules.SerializersModule</ID>
-    <ID>MagicNumber:JsonExample.kt:PaymentDtoTest$7</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:BigDecimalSerializer$"BigDecimal"</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:PaymentDtoTest$"199.90"</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:PaymentDtoTest$"dto/payment/card.json"</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:PaymentDtoTest$7</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:UserDtoTest$"anya"</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:UserDtoTest$"dto/user/full.json"</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:UserDtoTest$"dto/user/without_nickname.json"</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:UserDtoTest$"Аня"</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:UserDtoTest$1</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:UserDtoTest$null</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:UserSamplesTest$"dto/user/full.json"</ID>
-    <ID>NamedLiteralArgument:JsonExample.kt:UserSamplesTest$"dto/user/without_nickname.json"</ID>
-    <ID>OneClassPerFile:JsonExample.kt:BigDecimalSerializer : KSerializer</ID>
-    <ID>OneClassPerFile:JsonExample.kt:PaymentDto</ID>
-    <ID>OneClassPerFile:JsonExample.kt:PaymentDtoTest : BehaviorSpec</ID>
-    <ID>OneClassPerFile:JsonExample.kt:UserDtoTest : BehaviorSpec</ID>
-    <ID>OneClassPerFile:JsonExample.kt:UserSamplesTest : BehaviorSpec</ID>
-    <ID>RequiredSerialName:JsonExample.kt:PaymentDto$@Contextual val amount: BigDecimal</ID>
-    <ID>RequiredSerialName:JsonExample.kt:PaymentDto$val id: Long</ID>
-    <ID>RequiredSerialName:JsonExample.kt:UserDto$val id: Long</ID>
-    <ID>RequiredSerialName:JsonExample.kt:UserDto$val name: String</ID>
-    <ID>RequiredSerialName:JsonExample.kt:UserDto$val nickname: String?</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>

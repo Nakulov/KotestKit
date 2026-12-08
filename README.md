@@ -288,17 +288,37 @@ withContexts(first = 1, second = 2) { n ->
 образца и тип, например `dto/user/full.json -> UserDto`. Своё имя и `TestConfig` задаются через `options`, как у
 `shouldReturnTest`.
 
-Целый файл, образцы лежат в `src/test/resources/dto/user/`:
+Два файла, образцы лежат в `src/test/resources/dto/user/`. DTO:
 
 ```kotlin
 @Serializable
-data class UserDto(val id: Long, val name: String, val nickname: String?)
+data class UserDto(
+    @SerialName("id")
+    val id: Long,
+    @SerialName("name")
+    val name: String,
+    @SerialName("nickname")
+    val nickname: String? = null,
+)
+```
 
-class UserDtoTest : BehaviorSpec({
+Тест:
+
+```kotlin
+class UserDtoSpec : BehaviorSpec({
     withJson {
-        shouldDecodeTest("dto/user/full.json", UserDto(1, "Аня", "anya"))
-        shouldDecodeTest("dto/user/without_nickname.json", UserDto(1, "Аня", null))
-        shouldEncodeTest(UserDto(1, "Аня", "anya"), "dto/user/full.json")
+        shouldDecodeTest(
+            resource = "dto/user/full.json",
+            expected = UserDto(id = 1, name = "Аня", nickname = "anya"),
+        )
+        shouldDecodeTest(
+            resource = "dto/user/without_nickname.json",
+            expected = UserDto(id = 1, name = "Аня"),
+        )
+        shouldEncodeTest(
+            value = UserDto(id = 1, name = "Аня", nickname = "anya"),
+            resource = "dto/user/full.json",
+        )
     }
 })
 ```
@@ -319,8 +339,14 @@ class UserDtoTest : BehaviorSpec({
 
 ```kotlin
 withJson(Json(DefaultTestJson) { serializersModule = appModule }) {
-    shouldDecodeTest("dto/payment/card.json", PaymentDto(7, BigDecimal("199.90")))
-    shouldEncodeTest(PaymentDto(7, BigDecimal("199.90")), "dto/payment/card.json")
+    shouldDecodeTest(
+        resource = "dto/payment/card.json",
+        expected = PaymentDto(id = 7, amount = "199.90".toBigDecimal()),
+    )
+    shouldEncodeTest(
+        value = PaymentDto(id = 7, amount = "199.90".toBigDecimal()),
+        resource = "dto/payment/card.json",
+    )
 }
 ```
 
@@ -334,10 +360,10 @@ withJson(Json(DefaultTestJson) { serializersModule = appModule }) {
 тип, например `dto/user/full.json <-> UserDto`.
 
 ```kotlin
-class UserSamplesTest : BehaviorSpec({
+class UserSamplesSpec : BehaviorSpec({
     withJson {
-        shouldRoundTripTest<UserDto>("dto/user/full.json")
-        shouldRoundTripTest<UserDto>("dto/user/without_nickname.json")
+        shouldRoundTripTest<UserDto>(resource = "dto/user/full.json")
+        shouldRoundTripTest<UserDto>(resource = "dto/user/without_nickname.json")
     }
 })
 ```

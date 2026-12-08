@@ -260,7 +260,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 30: `ReadmeSyncSpec`
   - [x] Приёмка
 - PR 7: примеры JSON в README по стандарту
-  - [ ] Задача 31: `JsonExample` — по файлам
+  - [x] Задача 31: `JsonExample` — по файлам
   - [ ] Задача 32: бейзлайн test ядра удалён
   - [ ] Приёмка
 
@@ -2573,7 +2573,7 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 - Создать: семь файлов `readme/` (ниже)
 - Изменить: `README.md` — блоки раздела «JSON и DTO»: после «Целый файл, образцы лежат в `src/test/resources/dto/user/`:», после «`Json(DefaultTestJson) { ... }` сохраняет флаги по умолчанию:», в «Образец без ожидаемого значения»
 
-- [ ] 1. Падающий тест: правка README (форма банка KT-KIT-10, KT-KIT-11, KT-KIT-12). Абзац «Целый файл, образцы лежат в `src/test/resources/dto/user/`:» и блок под ним:
+- [x] 1. Падающий тест: правка README (форма банка KT-KIT-10, KT-KIT-11, KT-KIT-12). Абзац «Целый файл, образцы лежат в `src/test/resources/dto/user/`:» и блок под ним:
   ````markdown
   Два файла, образцы лежат в `src/test/resources/dto/user/`. DTO:
 
@@ -2632,8 +2632,8 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` — падает: новые блоки JSON не найдены.
-- [ ] 3. Минимальный код (`package io.github.nakulov.kotestkit.readme` в каждом файле):
+- [x] 2. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*'` — падает: новые блоки JSON не найдены.
+- [x] 3. Минимальный код (`package io.github.nakulov.kotestkit.readme` в каждом файле):
   - `UserDto.kt` — импорты `kotlinx.serialization.SerialName`, `kotlinx.serialization.Serializable`; блок «DTO» шага 1;
   - `UserDtoSpec.kt` — импорты `io.github.nakulov.kotestkit.serialization.withJson`, `io.kotest.core.spec.style.BehaviorSpec`; блок «Тест»;
   - `UserSamplesSpec.kt` — те же импорты; блок «Образец без ожидаемого значения»;
@@ -2702,9 +2702,9 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
     })
     ```
   `JsonExample.kt` удалить.
-- [ ] 4. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*' --tests '*UserDtoSpec*' --tests '*UserSamplesSpec*' --tests '*PaymentDtoSpec*'` — `BUILD SUCCESSFUL`, 1 + 3 + 2 + 2.
-- [ ] 5. Шаг «Detekt задачи», набор ядро `src/test`; семь файлов — `grep -c` → `0`; записей `JsonExample.kt` нет; `./gradlew :check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — «Примеры JSON в README — файл на класс».
+- [x] 4. Запустить `./gradlew :test --tests '*ReadmeSyncSpec*' --tests '*UserDtoSpec*' --tests '*UserSamplesSpec*' --tests '*PaymentDtoSpec*'` — `BUILD SUCCESSFUL`, 1 + 3 + 2 + 2.
+- [x] 5. Шаг «Detekt задачи», набор ядро `src/test`; семь файлов — `grep -c` → `0`; записей `JsonExample.kt` нет; `./gradlew :check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — «Примеры JSON в README — файл на класс».
 
 ### Задача 32: бейзлайн test ядра удалён
 - Удалить: `detekt-baseline-test.xml`
