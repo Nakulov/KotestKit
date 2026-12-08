@@ -251,8 +251,8 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
   - [x] Задача 23: тестовые модели по файлам с `@SerialName`
   - [x] Задача 24: `JsonTestScopeSpec`
   - [x] Задача 25: `WithJsonSpec`
-  - [ ] Задача 26: бейзлайн test serialization удалён
-  - [ ] Приёмка
+  - [x] Задача 26: бейзлайн test serialization удалён
+  - [x] Приёмка
 - PR 6: примеры ядра в README по стандарту
   - [ ] Задача 27: первый тест — `Greeter`, `GreeterSpec`
   - [ ] Задача 28: вызовы зависимостей — `Order`, `OrderRepository`, `OrderService`, `OrderServiceSpec`
@@ -2129,17 +2129,17 @@ Serialization, основной код (`serialization/src/main/kotlin/io/github
 ### Задача 26: бейзлайн test serialization удалён
 - Удалить: `serialization/detekt-baseline-test.xml`
 
-- [ ] 1. Тест: не применим — файл бейзлайна; проверка — `check` без него.
-- [ ] 2. Запустить `grep -c '<ID>' serialization/detekt-baseline-test.xml` — `0`.
-- [ ] 3. Удалить `serialization/detekt-baseline-test.xml`.
-- [ ] 4. Запустить `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
-- [ ] 5. Проверки языка — не применимы.
-- [ ] 6. Коммит — «Бейзлайн test serialization удалён».
+- [x] 1. Тест: не применим — файл бейзлайна; проверка — `check` без него.
+- [x] 2. Запустить `grep -c '<ID>' serialization/detekt-baseline-test.xml` — `0`.
+- [x] 3. Удалить `serialization/detekt-baseline-test.xml`.
+- [x] 4. Запустить `./gradlew :serialization:check` — `BUILD SUCCESSFUL`.
+- [x] 5. Проверки языка — не применимы.
+- [x] 6. Коммит — «Бейзлайн test serialization удалён».
 
 ### Приёмка
-- [ ] Тесты serialization на `BehaviorSpec`, модели по файлам с `@SerialName`; бейзлайнов serialization нет
-- [ ] Число тестов 20 сохранено, Kover 100%
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Тесты serialization на `BehaviorSpec`, модели по файлам с `@SerialName`; бейзлайнов serialization нет
+- [x] Число тестов 20 сохранено, Kover 100%
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 6: примеры ядра в README по стандарту
 **Объём:** `src/test/kotlin/io/github/nakulov/kotestkit/readme/` — `FirstTestExample.kt` (удалить), `Greeter.kt`, `GreeterSpec.kt`, `DependencyCallsExample.kt` (удалить), `Order.kt`, `OrderRepository.kt`, `OrderService.kt`, `OrderServiceSpec.kt`, `FragmentsExample.kt`, `TaxRates.kt`, `TaxCalculator.kt`, `TaskQueue.kt`, `Discount.kt`, `GetPricePerKilo.kt`, `ReadmeSyncSpec.kt`; `README.md`; `detekt-baseline-test.xml`; ≈ 17 файлов (разрешено сверх лимита: одна цель — примеры ядра).
