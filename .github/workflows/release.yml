@@ -1,61 +1,64 @@
-name: release
+# Выпуск по тегу vX.Y.Z: тег ставит task release, в его тексте — заметки выпуска. Шаги «Общее» — для всех проектов,
+# «Проектное» — свои; договор — docs/commands/release.md стандарта, «Общее и проектное». Тесты не запускаются:
+# task release ставит тег только при зелёном check на этом коммите.
+name: Выпуск
+
 on:
   push:
-    tags: ['v*']
+    tags: ["v*"]
+
 permissions:
   contents: write
+  # Проектное: публикация в GitHub Packages.
   packages: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      # Общее: выпуск — только с коммита dev; номер — из тега.
+      - name: Тег на коммите dev
+        run: |
+          git fetch --quiet origin dev
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/dev
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+      # Общее: заметки — текст аннотированного тега; checkout мог сделать тег лёгким — забираем заново.
+      - name: Заметки из тега
+        run: |
+          git fetch --quiet --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          test "$(git cat-file -t "$TAG")" = tag
+          git tag --list --format='%(contents)' "$TAG" > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+      # Проектное: окружение сборки. Gradle — на 21 (последняя в списке): плагин standards.kotlin требует JVM 21;
+      # код компилируется под 17 (jvmToolchain).
       - uses: actions/setup-java@v6
         with:
           distribution: corretto
-          # Gradle — на 21 (последняя в списке): плагин standards.kotlin требует JVM 21; код компилируется под 17 (jvmToolchain).
           java-version: |
             17
             21
           cache: gradle
-      - name: Read version from the tag
-        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
-      - name: Tag commit is in dev
-        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/dev
-      - name: GitHub Packages credentials
-        # На чистом раннере ~/.gradle ещё нет: Gradle до этого шага не запускался.
+      # Проектное: плагины и зависимости сборки — из GitHub Packages. На чистом раннере ~/.gradle ещё нет.
+      - name: Учётные данные GitHub Packages
         run: |
           mkdir -p ~/.gradle
           printf 'gpr.user=%s\ngpr.key=%s\n' "$GPR_USER" "$GPR_KEY" >> ~/.gradle/gradle.properties
         env:
           GPR_USER: ${{ github.actor }}
           GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
-      - name: Tag matches the build version
-        run: |
-          BUILD_VERSION=$(./gradlew :properties -q | grep '^version:' | cut -d' ' -f2)
-          if [ "$BUILD_VERSION" != "$VERSION" ]; then
-            echo "::error::Tag version $VERSION does not match build version $BUILD_VERSION"
-            exit 1
-          fi
-      - name: README names this version
-        run: |
-          grep -qF "io.github.nakulov:kotestkit:$VERSION" README.md
-          grep -qF "io.github.nakulov:kotestkit-serialization:$VERSION" README.md
-      - name: Release notes exist
-        run: test -f "release-notes/$VERSION.md"
-      - run: ./gradlew build
-      - name: Smoke test on the published artifact
-        run: |
-          ./gradlew publishToMavenLocal
-          ./gradlew -p smoke test -PkotestkitVersion="$VERSION"
-      - name: Publish to GitHub Packages
-        run: ./gradlew publish
+      # Проектное: публикация только с VERSION — -Pversion перебивает 0.0.0-SNAPSHOT из gradle.properties.
+      - name: Публикация
+        run: ./gradlew publish -Pversion="$VERSION"
         env:
           ORG_GRADLE_PROJECT_GitHubPackagesUsername: ${{ github.actor }}
           ORG_GRADLE_PROJECT_GitHubPackagesPassword: ${{ github.token }}
-      - name: Create GitHub release
-        run: gh release create "$GITHUB_REF_NAME" --notes-file "release-notes/$VERSION.md"
+      # Общее: Release — только после успешной публикации.
+      - name: Release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

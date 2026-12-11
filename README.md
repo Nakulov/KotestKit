@@ -35,11 +35,12 @@ gpr.user=<логин GitHub>
 gpr.key=<токен>
 ```
 
-`build.gradle.kts`. `mockk` подключается отдельно, он нужен для тестов с вызовами зависимостей:
+`build.gradle.kts`, `<версия KotestKit>` — последний выпуск на [странице Releases](https://github.com/Nakulov/KotestKit/releases/latest).
+`mockk` подключается отдельно, он нужен для тестов с вызовами зависимостей:
 
 ```kts
 dependencies {
-    testImplementation("io.github.nakulov:kotestkit:2.3.0")
+    testImplementation("io.github.nakulov:kotestkit:<версия KotestKit>")
     testImplementation("io.mockk:mockk:1.14.9")
 }
 
@@ -58,7 +59,7 @@ plugins {
 }
 
 dependencies {
-    testImplementation("io.github.nakulov:kotestkit-serialization:2.3.0")
+    testImplementation("io.github.nakulov:kotestkit-serialization:<версия KotestKit>")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
 }
 ```

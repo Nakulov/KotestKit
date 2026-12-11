@@ -6,9 +6,9 @@ plugins {
     `java-test-fixtures`
 }
 
-// Одна версия на все артефакты: модули берут group и version отсюда.
+// Одна группа и версия на все артефакты: модули берут их у корня. Версия — 0.0.0-SNAPSHOT из gradle.properties,
+// выпуск перебивает её номером из тега: -Pversion в .github/workflows/release.yml.
 group = "io.github.nakulov"
-version = "2.3.0"
 
 dependencies {
     api(libs.kotest.runner.junit5)
